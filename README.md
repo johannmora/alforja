@@ -23,6 +23,35 @@ The screenshots use sample data.
 - Connect two phones that share the menu, recipes, stock and shopping list
 - Log weight, exercise, water and progress photos, with charts by day or week
 
+## Scan a supermarket receipt
+
+<p align="center">
+  <img src="docs/img/receipt-photo.png" width="24%" alt="A blurry, tilted photo of a made-up receipt">
+  <img src="docs/img/receipt-reading.png" width="24%" alt="Alforja reading the receipt">
+  <img src="docs/img/receipt-result.png" width="24%" alt="Seven products found, with package sizes and quantities">
+  <img src="docs/img/home.png" width="24%" alt="The products stored at home">
+</p>
+
+Take a photo or pick a PDF. Alforja finds the food, matches each item with a product, and works out package sizes and quantities. Detergent and other non-food items stay out. You check the list before saving it to your stock. PDFs are read on the phone; photos need [your own copy](#set-up-your-own-copy) of the service.
+
+The menu then takes ingredients from that stock, and the shopping list shows only what you are missing.
+
+## More features
+
+<p align="center">
+  <img src="docs/img/ideas.png" width="24%" alt="Dinner ideas for the calories and protein left">
+  <img src="docs/img/scanner.png" width="24%" alt="Barcode scanner adding a bag of rice">
+  <img src="docs/img/by-meal.png" width="24%" alt="The week grouped by meal">
+  <img src="docs/img/protein.png" width="24%" alt="Protein per day against the goal">
+</p>
+
+- **¿Qué como?** suggests meals for the calories and protein you have left, starting with what you eat often
+- The scanner adds one product after another without closing the camera
+- The week can be viewed by day or by meal
+- Charts compare each day with your goal
+
+[Tutorial with screenshots, in Spanish](docs/tutorial.md)
+
 ## Privacy
 
 Meals, weight and photos stay in the phone's storage. Alforja has no ads or tracking.
@@ -40,7 +69,7 @@ Meals, weight and photos stay in the phone's storage. Alforja has no ads or trac
 |---|---|
 | `app/` | The whole app in plain JavaScript, with no dependencies or build step |
 | `web/` | The sync and receipt service, security headers and the script that packs the site for Cloudflare Pages |
-| `docs/` | The Cloudflare guide and the screenshots |
+| `docs/` | The tutorial, the Cloudflare guide and the screenshots |
 | `android/` | A small Java WebView shell and the script that builds the APK without Gradle |
 
 ## Run it on your computer

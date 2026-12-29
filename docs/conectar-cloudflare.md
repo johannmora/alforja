@@ -16,23 +16,26 @@ Entra a [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up), crea
 
 ## 3. Sube la app
 
-1. Abre **Workers & Pages** y elige **Create application**.
-2. Busca la opción de Pages, **Drag and drop your files**. Si ves primero la pantalla de Workers, el enlace a Pages está al final.
-3. Escribe un nombre para el proyecto. Será parte de tu dirección, por ejemplo `https://mi-proyecto.pages.dev`. Usa uno que no revele tu nombre.
-4. Arrastra el zip y elige **Deploy site**.
+1. Abre **Workers & Pages** y elige **Create application**, **Upload your static files**.
+2. No subas el zip en esa pantalla, porque es la de Workers. Baja hasta "Need to use the legacy Pages workflow?" y elige **Continue to Pages**.
+3. En **Drag and drop your files**, elige **Get started**.
+4. Escribe un nombre para el proyecto y elige **Create project**. El nombre será parte de tu dirección, por ejemplo `https://mi-proyecto.pages.dev`. Usa uno que no revele el tuyo.
+5. Arrastra el zip, espera el mensaje "All files were successfully uploaded" y elige **Deploy site**.
+
+Si **Create project** muestra "An unknown error occurred", elígelo otra vez.
 
 Abre la dirección que te entrega Cloudflare. Alforja ya funciona, pero todavía no conecta teléfonos ni lee fotos.
 
 ## 4. Crea la base de datos
 
-1. Abre **D1 SQL database** y elige **Create Database**.
+1. En el menú, abre **Storage & databases**, **D1 SQLite Database** y elige **Create Database**.
 2. Ponle el nombre `alforja` y elige **Create**.
 
 Déjala vacía. Alforja crea sus tablas la primera vez que conectas un teléfono.
 
 ## 5. Une la base y el lector de fotos
 
-Vuelve a **Workers & Pages**, abre tu proyecto y entra a **Settings**, **Bindings**. Comprueba que estás en el ambiente **Production** y agrega estos dos con **Add**:
+Vuelve a **Workers & Pages**, abre tu proyecto y entra a **Settings**, **Bindings**. Comprueba que estás en el ambiente **Production**. Agrega estos dos con **Add** y guarda cada uno con **Save**:
 
 | Tipo | Variable name | Qué elegir |
 |---|---|---|
@@ -43,7 +46,7 @@ Escribe `DB` y `AI` en mayúsculas. Si no quieres enviar fotos de boletas a Clou
 
 ## 6. Sube el zip otra vez
 
-Cloudflare aplica los cambios del paso 5 en la siguiente publicación. En tu proyecto elige **Create a new deployment**, selecciona **Production** y sube el mismo zip.
+Cloudflare aplica los cambios del paso 5 en la siguiente publicación. En tu proyecto elige **Create deployment**, selecciona **Production**, sube el mismo zip y elige **Save and deploy**.
 
 ## 7. Instala y conecta los teléfonos
 
@@ -53,11 +56,11 @@ Cloudflare aplica los cambios del paso 5 en la siguiente publicación. En tu pro
 
 Los dos teléfonos deben usar la misma dirección. Quien tenga la invitación puede ver el menú, así que envíala solo a esa persona.
 
-Para probar las fotos, entra a **Casa** y carga la foto de una boleta.
+Para probar las fotos, entra a **Casa**, **Agregar**, **Boleta** y elige la foto de una boleta. El [tutorial](tutorial.md) muestra el resto de la app.
 
 ## 8. Cierra tu copia a otras personas
 
-Quien conozca tu dirección puede abrir la app y usar tu cupo. No puede ver tus comidas. Cuando tus teléfonos estén conectados, entra a **Settings**, **Variables and Secrets**, agrega `MAX_CASAS` con el valor `1` y sube el zip otra vez. Tu servicio dejará de aceptar conexiones nuevas.
+Quien conozca tu dirección puede abrir la app y usar tu cupo. No puede ver tus comidas. Cuando tus teléfonos estén conectados, entra a **Settings**, **Variables and secrets**, agrega `MAX_CASAS` con el valor `1` y sube el zip otra vez. Tu servicio dejará de aceptar conexiones nuevas.
 
 | Variable | Qué limita | Sin configurar |
 |---|---|---|
@@ -78,7 +81,7 @@ Necesitas las herramientas que indica el [README](../README.md#run-it-on-your-co
 
 ## Cuando salga una versión nueva
 
-Descarga el zip nuevo y súbelo con **Create a new deployment**, igual que en el paso 6. Los datos de los teléfonos y la base se conservan mientras uses el mismo proyecto. Si armaste el APK, ármalo de nuevo con la misma llave.
+Descarga el zip nuevo y súbelo con **Create deployment**, igual que en el paso 6. Los datos de los teléfonos y la base se conservan mientras uses el mismo proyecto. Si armaste el APK, ármalo de nuevo con la misma llave.
 
 ## Si algo falla
 
