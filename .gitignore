@@ -1,0 +1,9 @@
+# Signing keys never enter the repo
+*.jks
+*.keystore
+clave.txt
+# Build output goes to GitHub Releases
+*.apk
+*.idsig
+*.zip
+__pycache__/
