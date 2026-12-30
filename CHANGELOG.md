@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2
+
+- Repetir una semana del menú en las 1 a 4 semanas que siguen
+- La sección Semana pasa a llamarse **Plan** y tiene vista de semana y de mes
+
 ## 1.1.1
 
 - Menos, más y **Se acabó** en la ficha de cada producto de Casa

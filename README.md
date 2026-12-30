@@ -2,11 +2,11 @@
 
 # Alforja
 
-A food diary and weekly meal planner for one or two people. It runs on Android and iPhone from one codebase, with no account. The interface is in Spanish.
+A food diary and meal planner for one or two people. It runs on Android and iPhone from one codebase, with no account. The interface is in Spanish.
 
 <p align="center">
   <img src="docs/img/today.png" width="24%" alt="Today: calories left, macros and the meals of the day">
-  <img src="docs/img/week.png" width="24%" alt="Week: the menu for two people, with calories and protein for each one">
+  <img src="docs/img/week.png" width="24%" alt="Plan: the menu for two people, with calories and protein for each one">
   <img src="docs/img/dish.png" width="24%" alt="A dish split into two portions, with the raw amounts to cook">
   <img src="docs/img/shopping.png" width="24%" alt="Shopping list built from the menu">
 </p>
@@ -15,7 +15,7 @@ The screenshots use sample data.
 
 ## What you can do
 
-- Plan the week and log each meal against your calories
+- Plan a week, repeat it for up to four more, and log each meal against your calories
 - Split one dish into two portions, each sized to that person's calorie and protein goal
 - Scan a barcode, search Open Food Facts, or keep your own foods and recipes
 - Track what you have at home and get a shopping list for the menu
@@ -41,14 +41,14 @@ The menu then takes ingredients from that stock, and the shopping list shows onl
 <p align="center">
   <img src="docs/img/ideas.png" width="24%" alt="Dinner ideas for the calories and protein left">
   <img src="docs/img/scanner.png" width="24%" alt="Barcode scanner adding a bag of rice">
-  <img src="docs/img/by-meal.png" width="24%" alt="The week grouped by meal">
+  <img src="docs/img/month.png" width="24%" alt="Four weeks at a glance, with a dot for each planned meal">
   <img src="docs/img/exercise.png" width="24%" alt="Calories burned in the last seven days">
 </p>
 
 - **¿Qué como?** suggests meals for the calories and protein you have left, starting with what you eat often. It works for today or any planned day
 - If you ate something else, **Comí otra cosa** swaps the planned dish for what you had
 - The scanner adds one product after another without closing the camera
-- The week can be viewed by day or by meal
+- The plan can be viewed by day, by meal or by month
 - Charts show each day's total next to your goal, and the calories you burned
 
 [Tutorial with screenshots, in Spanish](docs/tutorial.md)

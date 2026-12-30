@@ -6,7 +6,7 @@ Reserva unos 20 minutos y un computador. El panel de Cloudflare está en inglés
 
 ## 1. Descarga la app
 
-Descarga `Alforja-web-1.1.1.zip` desde la página Releases de este repositorio. No lo descomprimas.
+Descarga `Alforja-web-1.2.zip` desde la página Releases de este repositorio. No lo descomprimas.
 
 Si prefieres armarlo tú, ejecuta `python web/armar_web.py` y el archivo queda en la carpeta del proyecto.
 
@@ -51,8 +51,8 @@ Cloudflare aplica los cambios del paso 5 en la siguiente publicación. En tu pro
 ## 7. Instala y conecta los teléfonos
 
 1. Abre tu dirección en cada teléfono, en Safari si es iPhone o en Chrome si es Android. Sigue los pasos para instalarla.
-2. En el primer teléfono entra a **Semana**, **Agregar persona**, **Invitar** y envía la invitación.
-3. En el segundo entra a **Semana**, **Agregar persona**, **Tengo una invitación** y pega el mensaje.
+2. En el primer teléfono entra a **Plan**, **Agregar persona**, **Invitar** y envía la invitación.
+3. En el segundo entra a **Plan**, **Agregar persona**, **Tengo una invitación** y pega el mensaje.
 
 Los dos teléfonos deben usar la misma dirección. Quien tenga la invitación puede ver el menú, así que envíala solo a esa persona.
 
@@ -89,7 +89,7 @@ Descarga el zip nuevo y súbelo con **Create deployment**, igual que en el paso 
 |---|---|
 | La app abre, pero no conecta teléfonos | La base debe llamarse `DB` en **Bindings**, dentro de **Production**. Después sube el zip otra vez |
 | Conecta teléfonos, pero no lee fotos | Falta `AI` en **Bindings**, o falta subir el zip después de agregarlo |
-| Pide crear una invitación antes de leer la foto | Entra a **Semana**, **Agregar persona**, **Invitar**. Basta con crearla |
+| Pide crear una invitación antes de leer la foto | Entra a **Plan**, **Agregar persona**, **Invitar**. Basta con crearla |
 | Se acabó el cupo de fotos | El contador se reinicia a las 00:00 UTC, a las 21:00 en Chile en verano y a las 20:00 en invierno |
 | "El servicio no admite más conexiones" | Llegaste al límite de `MAX_CASAS`. Las conexiones sin uso por 180 días se liberan solas |
 | El APK no conecta teléfonos | Lo armaste sin la dirección de tu copia |

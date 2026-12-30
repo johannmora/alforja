@@ -4,7 +4,7 @@ Requiere el SDK de Android (build-tools 35, platform 35) y un JDK 11 o superior.
 La llave de firma vive en ~/.android/alforja y se crea la primera vez. Respáldala: sin ella no hay actualizaciones."""
 import os,re,sys,subprocess,shutil,secrets,zipfile,pathlib,tempfile
 A=pathlib.Path(__file__).resolve().parent;APP=A.parent/'app';H=pathlib.Path.home()
-V=(3,'1.1.1')  # subir los dos en cada versión nueva
+V=(4,'1.2')  # subir los dos en cada versión nueva
 test='prueba' in sys.argv
 srv=next((x.rstrip('/') for x in sys.argv[1:] if '://' in x),'')
 if srv and not re.fullmatch(r'https://[a-z0-9.-]+',srv):sys.exit('La dirección debe ser como https://tu-proyecto.pages.dev, sin nada después')

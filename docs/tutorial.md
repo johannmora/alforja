@@ -6,13 +6,14 @@ Las capturas usan datos inventados.
 
 En **Progreso**, toca **Metas**. Escribe tus calorías del día o usa **Calcular meta**. También puedes repartir proteína, carbohidratos y grasas en porcentaje.
 
-## 2. Arma la semana
+## 2. Arma el plan
 
-<p><img src="img/week.png" width="30%" alt="Semana por día, con calorías y proteína de cada persona"> <img src="img/by-meal.png" width="30%" alt="Semana por comida, con los días de cada plato"></p>
+<p><img src="img/week.png" width="30%" alt="Semana por día, con calorías y proteína de cada persona"> <img src="img/by-meal.png" width="30%" alt="Semana por comida, con los días de cada plato"> <img src="img/month.png" width="30%" alt="Mes, con un punto por cada comida planificada"></p>
 
-1. En **Semana**, toca un día y elige qué comer en cada comida.
+1. En **Plan**, toca un día y elige qué comer en cada comida.
 2. El ícono junto al título cambia entre la vista por día y la vista por comida, que muestra qué días se repite cada plato.
 3. Si vives con alguien, **Los dos** cambia el menú de ambos y **Solo yo** cambia el tuyo.
+4. **Repetir esta semana**, al final, copia el menú en las 1 a 4 semanas que siguen. En **Mes** ves qué días tienen comidas y abres cualquiera con un toque.
 
 ## 3. Cocina una vez y sirve dos porciones
 
@@ -39,7 +40,7 @@ Al tocar proteína, carbos y grasas, cambian entre gramos y porcentaje.
 
 <p><img src="img/ideas.png" width="30%" alt="Ideas de cena según las calorías y la proteína que quedan"></p>
 
-Toca **¿Qué como?** en **Hoy** o en **Semana** y elige la comida. La lista parte por tu menú y lo que comes seguido. Cada idea muestra sus calorías y proteína, y qué productos te faltan. Puedes planificarla o registrarla.
+Toca **¿Qué como?** en **Hoy** o en **Plan** y elige la comida. La lista parte por tu menú y lo que comes seguido. Cada idea muestra sus calorías y proteína, y qué productos te faltan. Puedes planificarla o registrarla.
 
 ## 6. Carga la boleta del supermercado
 
@@ -70,8 +71,8 @@ Para corregir lo que hay, toca el producto en **Casa**. Cambia la cantidad con m
 
 ## 9. Conecta dos teléfonos
 
-1. En el primer teléfono entra a **Semana**, **Agregar persona**, **Invitar** y envía la invitación.
-2. En el segundo entra a **Semana**, **Agregar persona**, **Tengo una invitación** y pega el mensaje.
+1. En el primer teléfono entra a **Plan**, **Agregar persona**, **Invitar** y envía la invitación.
+2. En el segundo entra a **Plan**, **Agregar persona**, **Tengo una invitación** y pega el mensaje.
 
 Comparten el menú, las recetas, el stock y la lista de compras. También ven las calorías y la proteína del día de cada uno. El peso y las fotos no se comparten. Necesitas [tu copia en Cloudflare](conectar-cloudflare.md).
 
