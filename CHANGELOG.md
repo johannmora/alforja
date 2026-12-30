@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Menos, más y **Se acabó** en la ficha de cada producto de Casa
+- Los cambios de cantidad en Casa llegan siempre al otro teléfono
+
 ## 1.1
 
 - Diseño nuevo en vidrio oscuro. Los detalles suben en hojas que se cierran arrastrándolas

@@ -3,7 +3,7 @@ import assert from'node:assert';import fs from'node:fs';import http from'node:ht
 // Cada prueba usa su propia dirección, con datos separados, y corren a la vez
 const PT=+process.env.PUERTO||8797,url=h=>`http://${h}.localhost:${PT}/index.html?dev`,{s,env}=await servidor(PT),N=await navegador(),CAP=process.argv[2];if(CAP)fs.mkdirSync(CAP,{recursive:true});
 const HOY="(await import('./lib.js')).today()",ventana2=`await new Promise(r=>{const f=document.createElement('iframe');f.id='w2';f.src='/index.html?dev';f.onload=()=>setTimeout(r,900);document.body.append(f)})`;
-const hasta=async(f,m)=>{for(let i=0;i<60;i++){const v=await f();if(v)return v;await espera(100)}assert.fail(m)};
+const hasta=async(f,m)=>{const T=Date.now();for(let i=0;i<60&&Date.now()-T<15000;i++){const v=await f();if(v)return v;await espera(100)}assert.fail(m)};
 const nueva=async(h,o)=>{const a=await N.abre(url(h),o);await a.ev(SIEMBRA);await a.ir(url(h));return a};
 const P={
 async datos(){const U=url('datos'),a=await N.abre(U);await a.ev(SIEMBRA);await a.ir(U);const hoy=await a.ev(`return ${HOY}`),dia=()=>a.db('days',hoy),de=async m=>(await dia()).items.filter(x=>x.m===m&&x.ok).length;
@@ -26,6 +26,11 @@ await a.ev(`const o=IDBDatabase.prototype.transaction;let n=0;IDBDatabase.protot
 assert.deepEqual(a.err,[])},
 
 async flujos(){const U=url('flujos'),a=await nueva('flujos'),hoy=await a.ev(`return ${HOY}`),dia=()=>a.db('days',hoy),hay=q=>a.ev(`return!!document.querySelector(${JSON.stringify(q)})`),foco=()=>a.ev(`const e=document.activeElement;return e?.dataset?.fo||e?.dataset?.a||e?.dataset?.i||e?.id||''`);
+// Inventario: menos, más y Se acabó, con Deshacer
+{const hayEn=n=>a.ev(`return[...document.querySelectorAll('#app [data-v=prod]')].find(e=>e.innerText.startsWith('${n}'))?.innerText.replace(/\\s+/g,' ')`),val=()=>a.ev(`return document.querySelector('[data-i="c.h"]').value`);
+await a.toca('#nav [data-v=alimentos]');await a.toca('[data-v=prod]','Huevos');await a.toca('[data-a=casam][data-n="-1"]');await a.toca('[data-a=casam][data-n="-1"]');await a.toca('[data-a=casam][data-n="1"]');assert.equal(await val(),'11','de uno en uno');await a.toca('[data-a=prok]');await hasta(async()=>await hayEn('Huevos')==='Huevos 11 un.','guarda la cantidad nueva');
+await a.toca('[data-v=prod]','Pechuga');await a.toca('[data-a=casam][data-n="-1"]');assert.equal(await val(),'900','de 100 en 100 g');await a.pone('c.h','30');await a.toca('[data-a=casam][data-n="-1"]');assert.equal(await val(),'0','no baja de cero');await a.toca('#hoja .asa .ic');assert.equal(await hayEn('Pechuga'),'Pechuga de pollo 1 kg','cerrar no guarda');
+await a.toca('[data-v=prod]','Pechuga');await a.toca('[data-a=agoto]');await hasta(async()=>await hayEn('Pechuga')==='Pechuga de pollo','queda en Se acabó');assert.match(await a.aviso(),/^Se acabó Pechuga de pollo/);await a.toca('[data-v=prod]','Pechuga');assert(!await hay('[data-a=agoto]'));await a.toca('#hoja .asa .ic');await a.toca('#toast button');await hasta(async()=>await hayEn('Pechuga')==='Pechuga de pollo 1 kg','Deshacer devuelve la cantidad');await a.toca('#nav [data-v=hoy]')}
 // La pestaña Hoy vuelve a hoy desde cualquier día
 await a.toca('.cab [data-a=dia][data-n="-1"]');await a.toca('.cab [data-a=dia][data-n="-1"]');assert(await hay('[data-a=hoy]'));await a.toca('#nav [data-v=semana]');await a.toca('#nav [data-v=hoy]');assert.match(await a.texto(),/^Hoy/);
 // El foco queda en el mismo control después de registrar y al volver de una pantalla
@@ -91,6 +96,13 @@ await b.toca('#nav [data-v=semana]');await b.toca('[data-v=pareja]');await b.toc
 const mira=t=>t.ev(`document.dispatchEvent(new Event('visibilitychange'));await new Promise(r=>setTimeout(r,600))`);await mira(a);
 // Lo que elige una persona aparece en el otro teléfono
 await a.ir(url('uno'));await a.toca('#nav [data-v=semana]');await a.toca('#app [data-v=elegir][data-m=cen]');await a.toca('#res [data-a=elplato]');await espera(600);await hasta(async()=>{await mira(b);return(await b.db('menu')).some(x=>x.m.cen)},'llega el menú');await b.toca('#nav [data-v=semana]');const pl=(await a.db('menu')).find(x=>x.m.cen).m.cen.n;await hasta(async()=>(await b.texto()).includes(pl),'se ve en la semana del otro');
+// El inventario es uno solo: cantidades, cambios a la vez, Se acabó y Quitar llegan al otro teléfono
+{await a.ev(`const d=await new Promise(r=>{const q=indexedDB.open('alforja');q.onsuccess=()=>r(q.result)}),t=d.transaction('casa','readwrite');for(const[id,n]of[['huevos-x','Huevos de campo'],['salsa-x','Salsa']])t.objectStore('casa').put({id,n,u:'g',pz:50,c:1,al:{},q:600,d:'2026-12-01'});await new Promise(r=>t.oncomplete=r)`);await a.ir(url('uno'));
+const en=(t,n)=>t.ev(`return[...document.querySelectorAll('#app [data-v=prod]')].find(e=>e.innerText.startsWith('${n}'))?.innerText.replace(/\\s+/g,' ')||''`),ve=(t,n,x,m)=>hasta(async()=>{await mira(a);await mira(b);return await en(t,n)===x},m),resta=async(t,n)=>{await t.toca('[data-v=prod]','Huevos');for(let i=0;i<n;i++)await t.toca('[data-a=casam][data-n="-1"]');await t.toca('[data-a=prok]')};
+for(const t of[a,b])await t.toca('#nav [data-v=alimentos]');await ve(b,'Huevos','Huevos de campo 12 un.','llega el inventario');
+await resta(b,2);await ve(a,'Huevos','Huevos de campo 10 un.','llega la cantidad nueva');
+for(const t of[a,b])await t.ev(`window.red=fetch;window.fetch=()=>Promise.reject(new TypeError('sin internet'))`);await resta(a,1);await resta(b,3);for(const t of[a,b])await t.ev(`window.fetch=red`);await ve(a,'Huevos','Huevos de campo 6 un.','suma los cambios hechos sin internet');await ve(b,'Huevos','Huevos de campo 6 un.','quedan iguales');
+await a.toca('[data-v=prod]','Huevos');await a.toca('[data-a=agoto]');await ve(b,'Huevos','Huevos de campo','llega Se acabó');await a.toca('[data-v=prod]','Salsa');await a.toca('[data-a=prdel]');await ve(b,'Salsa','','llega Quitar')}
 // Restaurar un respaldo termina la conexión en los dos
 await a.toca('#nav [data-v=hoy]');const js=JSON.stringify(await a.ev(`return new Promise(r=>{const o=URL.createObjectURL;URL.createObjectURL=b=>{b.text().then(r);URL.createObjectURL=o;return'about:blank'};HTMLAnchorElement.prototype.click=()=>{};Object.defineProperty(navigator,'canShare',{value:()=>false,configurable:true});document.querySelector('.avb').click();setTimeout(()=>document.querySelector('[data-a=bk]').click(),300)})`));
 await a.ev(`const i=document.querySelector('[data-i=rest]'),d=new DataTransfer;d.items.add(new File([${js}],'r.json',{type:'application/json'}));i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}))`);await hasta(()=>a.ev(`return!!document.querySelector('dialog.pr[open] .del')`),'pide confirmar');assert.match(await a.ev(`return document.querySelector('dialog.pr').textContent`),/terminará la conexión con Dana/);await a.ev(`document.querySelector('dialog.pr .del').click()`);

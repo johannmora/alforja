@@ -60,6 +60,8 @@ El PDF se lee en el teléfono. La foto necesita [tu copia en Cloudflare](conecta
 
 En **Casa**, toca el ícono de escanear de la barra inferior y pasa los productos uno tras otro. Si repites un código, suma otro envase. Al terminar, toca **Guardar en Casa**.
 
+Para corregir lo que hay, toca el producto en **Casa**. Cambia la cantidad con menos y más, o toca **Se acabó** si no queda.
+
 ## 8. Compra lo que falta
 
 <p><img src="img/shopping.png" width="30%" alt="Lista de compras con el plato que usa cada producto"></p>
