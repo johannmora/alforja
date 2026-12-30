@@ -10,7 +10,7 @@ En **Progreso**, toca **Metas**. Escribe tus calorías del día o usa **Calcular
 
 <p><img src="img/week.png" width="30%" alt="Semana por día, con calorías y proteína de cada persona"> <img src="img/by-meal.png" width="30%" alt="Semana por comida, con los días de cada plato"> <img src="img/month.png" width="30%" alt="Mes, con un punto por cada comida planificada"></p>
 
-1. En **Plan**, toca un día y elige qué comer en cada comida.
+1. En **Plan**, toca un día y elige qué comer en cada comida. El buscador encuentra platos, alimentos y marcas, y **Buscar productos en internet** consulta Open Food Facts.
 2. El ícono junto al título cambia entre la vista por día y la vista por comida, que muestra qué días se repite cada plato.
 3. Si vives con alguien, **Los dos** cambia el menú de ambos y **Solo yo** cambia el tuyo.
 4. **Repetir esta semana**, al final, copia el menú en las 1 a 4 semanas que siguen. En **Mes** ves qué días tienen comidas y abres cualquiera con un toque.

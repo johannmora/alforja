@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Al elegir una comida en Plan también se buscan tus alimentos y productos en internet. El producto entra al menú con su cantidad, solo o sumado al plato que ya había
+
 ## 1.2
 
 - Repetir una semana del menú en las 1 a 4 semanas que siguen
