@@ -12,6 +12,7 @@ assert.equal(d.t,'f');assert.equal(d.o.rec.ings[0].n,'Arroz ñandú 🍚');asser
 assert.equal(l.decode(l.encode('c',{n:'Once',items:ings})).o.items.length,2);
 for(const bad of['','hola','P1.AAAAAAAAAAAA','P1.'+Buffer.from('["f","x","",0,-5,1,1,1,[],"",0]').toString('base64url'),'P1.'+Buffer.from('["c","x",[["a","",0,"1",1,1,1,1]]]').toString('base64url')])assert.equal(l.decode(bad),null);
 const o=l.fromOFF({code:'1',product_name:'Leche',brands:'Colun,Otra',nutriments:{energy_100g:250.7,proteins_100g:3.2}});assert.equal(o.k,60);assert.equal(o.b,'Colun');assert.equal(o.f,null);
+for(const[a,b]of[['1 vaso','vaso'],['un vaso','vaso'],['Una lámina','lámina'],['vaso','vaso'],['1','1'],['unidad','unidad'],['1/2 taza','1/2 taza']])assert.equal(l.pn(a),b);assert.deepEqual(l.cleanFood({n:'Leche',k:47,p:3,c:5,f:2,u:'ml',por:[{n:'1 vaso',g:200}]}).por,[{n:'vaso',g:200}]);
 assert.equal(l.CAT.length,47+(l.CAT.length-47));assert(l.CAT.every(x=>l.cleanFood(x)));
 assert.equal(l.avg7([{d:'2026-12-01',kg:80},{d:'2026-12-05',kg:78},{d:'2026-12-20',kg:70}])[1].kg,79);
 // Códigos sintéticos con desenfoque, ruido, sombra, inclinación y sentido inverso

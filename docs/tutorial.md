@@ -25,14 +25,14 @@ Abre un plato del menú. Alforja calcula la porción de cada persona según lo q
 
 <p><img src="img/today.png" width="30%" alt="Hoy, con las calorías restantes y las comidas marcadas"></p>
 
-En **Hoy**, toca el círculo de cada comida del menú. Las calorías se suman y los ingredientes se descuentan de **Casa**. Si te equivocaste, toca el círculo otra vez. La comida que sigue aparece aparte, con **Ya lo comí** a un toque.
+En **Hoy**, toca el círculo de cada comida cuando la comas. Las calorías se suman y los ingredientes se descuentan de **Casa**. Al tocarlo otra vez se restan, y la comida queda anotada con las mismas cantidades. La comida que sigue aparece aparte, con **Ya lo comí** a un toque.
 
 Si no comiste lo planificado, abre esa comida:
 
 - **Comí otra cosa** cambia lo planificado por lo que agregues.
 - **Quitar de hoy** la deja sin registro. Si el plato es de los dos, eliges si lo quitas solo para ti o para ambos.
 
-Para algo fuera del menú, usa el **+** de la barra inferior. En la lista, el **+** de cada alimento suma la porción que se muestra y su nombre abre la cantidad. El ícono de al lado escanea el código de barras.
+Para algo fuera del menú, usa el **+** de la barra inferior. En la lista, el **+** de cada alimento suma la porción que se muestra y su nombre abre la cantidad. Ahí puedes elegir **Aún no** para dejarlo anotado sin sumar. El ícono de al lado escanea el código de barras.
 
 Al tocar proteína, carbos y grasas, cambian entre gramos y porcentaje.
 
@@ -53,7 +53,7 @@ Toca **¿Qué como?** en **Hoy** o en **Plan** y elige la comida. La lista parte
 
 Los artículos que no son comida, como el detergente, aparecen en **Quedan fuera**. Puedes sumarlos con **+**.
 
-El PDF se lee en el teléfono. La foto necesita [tu copia en Cloudflare](conectar-cloudflare.md) y una invitación creada, y sale del teléfono para leerse.
+El PDF se lee en el teléfono. La foto necesita [tu copia en Cloudflare](conectar-cloudflare.md) y sale del teléfono para leerse. La primera vez, la app pide permiso y abre la cámara. Para usar el servicio también queda ahí una copia cifrada de tu menú, recetas, Casa, Compras y las kcal y proteína de cada día. Puedes borrarla en **Plan**, **Agregar persona**.
 
 ## 7. Escanea productos
 

@@ -34,8 +34,10 @@ export const avg7=ws=>ws.map(w=>{const l=ws.filter(x=>diff(w.d,x.d)>=0&&diff(w.d
 // Validación de lo que llega desde afuera
 const str=(s,n)=>typeof s==='string'?s.trim().slice(0,n):'';
 const nn=(x,max)=>typeof x==='number'&&isFinite(x)&&x>=0&&x<=max;
+// Nombre de una porción sin el 1 inicial: "1 vaso" y "un vaso" quedan como vaso
+export const pn=n=>String(n??'').trim().replace(/^(1|una?)\s+(?=\p{L})/iu,'');
 export const cleanFood=o=>{if(!o||typeof o!=='object')return null;const n=str(o.n,80);if(!n||!nn(o.k,950)||![o.p,o.c,o.f].every(x=>nn(x,101)))return null;
-const r={n,b:str(o.b,60),u:o.u==='ml'?'ml':'g',k:o.k,p:o.p,c:o.c,f:o.f,por:(Array.isArray(o.por)?o.por:[]).map(x=>({n:str(x?.n,30),g:x?.g})).filter(x=>x.n&&nn(x.g,1e4)&&x.g>0).slice(0,12)};
+const r={n,b:str(o.b,60),u:o.u==='ml'?'ml':'g',k:o.k,p:o.p,c:o.c,f:o.f,por:(Array.isArray(o.por)?o.por:[]).map(x=>({n:pn(str(x?.n,30)),g:x?.g})).filter(x=>x.n&&nn(x.g,1e4)&&x.g>0).slice(0,12)};
 const code=str(o.code,14);if(/^\d{8,14}$/.test(code))r.code=code;return r};
 export const cleanItem=o=>{if(!o||typeof o!=='object')return null;const n=str(o.n,80);if(!n||!nn(o.g,2e4)||!o.g||!nn(o.k,3e4)||![o.p,o.c,o.f].every(x=>nn(x,5e3)))return null;return{n,b:str(o.b,60),u:o.u==='ml'?'ml':'g',g:o.g,k:o.k,p:o.p,c:o.c,f:o.f,q:str(o.q,40)}};
 

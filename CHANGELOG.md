@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.2
+
+- **Sacar una foto** de la boleta pide permiso una vez y abre la cámara ahí mismo. Ya no exige crear una invitación
+- El círculo de cada comida dice si ya la comiste. Al desmarcarlo se restan sus kcal y macros, y la comida queda en su lugar con las mismas cantidades
+- Al agregar un alimento eliges **Ya lo comí** o **Aún no**. Lo que aún no comes queda anotado sin sumar
+- Porciones más claras: cada una se lee como **1 vaso = 200 ml**, con las kcal que suma y medidas listas para elegir
+- Las pantallas de agregar, escanear y cantidad mantienen la misma altura, y el paso entre ellas es continuo
+- La cantidad muestra su unidad y el total debajo del número. El teclado se abre al tocarlo
+- Con el teclado abierto, el título y el campo que se escribe quedan a la vista
+- Volver desde el escáner o desde Crear alimento conserva la búsqueda
+- Editar un alimento desde la cantidad ya no deja la pantalla detenida
+- El aviso con Deshacer no tapa las opciones de la comida
+
 ## 1.2.1
 
 - Al elegir una comida en Plan también se buscan tus alimentos y productos en internet. El producto entra al menú con su cantidad, solo o sumado al plato que ya había

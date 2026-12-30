@@ -61,7 +61,7 @@ Meals, weight and photos stay in the phone's storage. Alforja has no ads or trac
 |---|---|
 | Product search and barcode | The name or code goes to Open Food Facts |
 | Receipt as PDF | Nothing |
-| Receipt as photo | The photo goes to Cloudflare Workers AI. Your copy of the service does not store it, and only phones with an invitation can use it |
+| Receipt as photo | The photo goes to Cloudflare Workers AI. Your copy of the service does not store it. The app asks for permission the first time and leaves an encrypted copy of your menu, recipes, stock, shopping list and daily totals there, which you can delete |
 | Connected phones | Menu, recipes, stock, shopping list, and daily calories and protein, encrypted on the phone. Anyone holding the invitation can read them. The service sees how many records there are, their size and when they sync |
 
 ## Folders
