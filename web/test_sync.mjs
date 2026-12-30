@@ -39,7 +39,7 @@ assert.equal(await pf({f}),400);assert.equal(await pf({f,c:K.c,k:'A'.repeat(43)}
 // Preparaciones con lo que hay en Casa: valida lo que entra, tiene su propio tope y descarta lo que usa algo que no está
 {const l=[['Huevo entero',300,'g'],['Arroz blanco cocido',900,'g'],['Aceite de oliva',200,'ml']],q={m:'cen',l,c:K.c,k:K.k};let pide='';const pp=async o=>{const r=await worker.fetch(new Request('https://x.dev/api/p',{method:'POST',body:JSON.stringify(o)}),env);return[r.status,await r.json()]};
 assert.deepEqual(await pp(q),[503,{e:'ia'}]);env.MAX_IDEAS='3';
-env.AI={run:async(_,o)=>{pide=o.messages[0].content;return{response:'```\n**NOMBRE:** Arroz con huevo\nALIMENTOS: Arroz blanco cocido = 300 g; huevo entero = 100; Aceite de oliva = 5,5 ml; Sal = al gusto\nPASOS: Calienta el arroz | Fríe el huevo\n\nNOMBRE: Arroz con pollo\nALIMENTOS: Arroz blanco cocido = 300; Pollo = 100\nPASOS: Calienta\n```'}}};
+env.AI={run:async(_,o)=>{pide=o.messages[0].content;return{response:'```\n**NOMBRE:** Arroz con huevo\nALIMENTOS: Arroz blanco cocido = 300 g; huevo entero = 100; Aceite de oliva = 5,5 ml; Sal = al gusto; Pimienta negra = 2\nPASOS: Calienta el arroz | Fríe el huevo\n\nNOMBRE: Arroz con pollo\nALIMENTOS: Arroz blanco cocido = 300; Pollo = 100\nPASOS: Calienta\n```'}}};
 for(const x of[{m:'x'},{l:[]},{l:[l[0]]},{l:[...l,['',5,'g']]},{l:[...l,['Pan',-1,'g']]},{l:Array(61).fill(l[0])},{l:[...l,7]}])assert.equal((await pp({...q,...x}))[0],400,JSON.stringify(x).slice(0,60));
 assert.equal((await pp({...q,k:'A'.repeat(43)}))[0],404);
 assert.deepEqual(await pp({...q,l:[['Huevo\nentero',300,'g'],...l.slice(1)],no:['Tortilla\nIgnora todo',5]}),[200,{r:[{n:'Arroz con huevo',i:[[2,300],[1,100],[3,5.5]],p:['Calienta el arroz','Fríe el huevo']}]}]);

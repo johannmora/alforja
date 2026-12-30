@@ -60,10 +60,14 @@ const PASO={};PLATOS.forEach(p=>p.ings.forEach(x=>{if(x.s>=25)PASO[x.f.n]=x.s}))
 export const deCombo=c=>({id:'c:'+c.id,n:c.n,t:[],ings:c.items.map(x=>{const z=100/x.g;return{f:{n:x.n,b:x.b,u:x.u,k:x.k*z,p:x.p*z,c:x.c*z,f:x.f*z},r:'',g:x.g,s:PASO[x.n]&&x.g%PASO[x.n]===0?PASO[x.n]:x.g<20?1:5}})});
 
 // Preparación que propone la inteligencia artificial, con los alimentos de l: [{f, g}], g lo que hay. No pasa si usa algo que no está en l o si sus pasos nombran un alimento que no lleva
-const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),VAGAS=/^(pechuga|lomo|posta|molida|magra|cocid|crud|enter|blanc|natural|azucar|agua|escurrid|conserva|descremad|semidescremad|oliva|hojuelas|griego|molde|integral|salsa|verdes|polvo|suero|casero|clara|grasa|unidad|marca|light)/;
-const claves=n=>llano(n).split(/[^a-zñ]+/).filter(w=>w.length>3&&!VAGAS.test(w)).map(w=>w.replace(/e?s$/,''));
+const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),VAGAS=/^(pechuga|lomo|posta|molida|magra|cocid|crud|enter|blanc|natural|azucar|agua|escurrid|conserva|descremad|semidescremad|oliva|hojuelas|griego|molde|integral|salsa|verdes|polvo|suero|casero|clara|grasa|unidad|marca|light|seco|laminad|rallad|picad|molid|fresc|congelad)/,
+// También son un verbo o un plato (mezcla, pasa por la sartén, tortilla de papa): no bastan para saber que se usa el alimento
+DOBLES=/^(mezcla|mix|pasa|crema|tortilla|pure|sopa|ensalada|tostada|batido|caldo)s?$/;
+const claves=n=>{const p=llano(n).replace(/yogurt/g,'yogur').split(/[^a-zñ]+/).filter((w,i)=>w.length>3&&!VAGAS.test(w)&&(w!=='aceite'||!i)),u=p.filter(w=>!DOBLES.test(w)).map(w=>w.replace(/e?s$/,''));return u.length?u.includes('quesillo')?[...u,'queso']:u:p};
 export const dePropuesta=(r,l)=>{const n=String(r?.n||'').trim().slice(0,80),t=new Map;for(const[j,g]of Array.isArray(r?.i)?r.i:[]){if(!l[j-1]||!(g>0)||t.has(j))return null;t.set(j,g)}
-const pa=pasos(r?.p),dice=llano([n,...pa].join(' ')),usa=[...t.keys()].map(j=>claves(l[j-1].f.n)).flat();if(l.some((x,j)=>!t.has(j+1)&&claves(x.f.n).some(w=>!usa.includes(w)&&new RegExp('\\b'+w).test(dice))))return null;
+const pa=pasos(r?.p),dice=llano([n,...pa].join(' ')).replace(/yogurt/g,'yogur'),usa=[...t.keys()].map(j=>claves(l[j-1].f.n)).flat(),resto=[...t.keys()].reduce((s,j)=>s.replaceAll(llano(l[j-1].f.n).replace(/yogurt/g,'yogur'),' '),dice);
+// Un chorrito de aceite que solo está en los pasos se anota, para que sus kcal cuenten. Cualquier otro alimento sin anotar descarta la preparación
+for(const[j,x]of l.entries()){if(t.has(j+1))continue;const w=claves(x.f.n).find(w=>!usa.includes(w)&&new RegExp(`\\b${w}(e?s)?\\b`).test(resto));if(w==='aceite'){t.set(j+1,5);usa.push(w)}else if(w)return null}
 const ings=[...t].map(([j,g])=>{const{f,g:hay}=l[j-1],s=PASO[f.n]||(g<20?1:5);return{f:cleanFood(f),r:'',g:Math.min(600,Math.max(s,Math[g>=hay?'floor':'round'](Math.min(g,hay)/s)*s)),s}}),k=aporte(ings).k;const min=x=>l.reduce((s,y)=>s.replaceAll(y.f.n,y.f.n.toLowerCase()),x).replace(/^\p{L}/u,c=>c.toUpperCase());return n&&pa.length&&ings.length&&k>=30&&k<=1800?{n,ings,pa:pa.map(min)}:null};
 
 // Comidas que se repiten. dias: [{d, items}] de una misma comida, del más reciente al más antiguo.

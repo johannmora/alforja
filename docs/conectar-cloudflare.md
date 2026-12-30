@@ -6,7 +6,7 @@ Reserva unos 20 minutos y un computador. El panel de Cloudflare está en inglés
 
 ## 1. Descarga la app
 
-Descarga `Alforja-web-1.3.zip` desde la página Releases de este repositorio. No lo descomprimas.
+Descarga `Alforja-web-1.3.1.zip` desde la página Releases de este repositorio. No lo descomprimas.
 
 Si prefieres armarlo tú, ejecuta `python web/armar_web.py` y el archivo queda en la carpeta del proyecto.
 

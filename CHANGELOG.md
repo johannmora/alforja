@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- **Crear con lo que hay en Casa** muestra tres preparaciones también cuando tienes productos como mezcla de frutos secos, crema o tortillas
+- El aceite que aparece solo en los pasos se suma con 5 ml, así sus kcal cuentan
+
 ## 1.3
 
 - **Crear con lo que hay en Casa**, en ¿Qué como?, propone hasta tres preparaciones con los alimentos que tienes. Cada una trae cantidades, kcal y pasos, y se puede planificar o registrar
