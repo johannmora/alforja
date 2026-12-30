@@ -77,7 +77,7 @@ En Android puedes instalar la app desde Chrome con el paso 7. Si prefieres un AP
 python android/armar_apk.py https://mi-proyecto.pages.dev
 ```
 
-Necesitas las herramientas que indica el [README](../README.md#run-it-on-your-computer). La primera vez se crea una llave de firma en `~/.android/alforja`. Respáldala, porque sin ella no podrás actualizar la app.
+Necesitas las herramientas que indica el [README](../README.es.md#ejecútala-en-tu-computador). La primera vez se crea una llave de firma en `~/.android/alforja`. Respáldala, porque sin ella no podrás actualizar la app.
 
 ## Cuando salga una versión nueva
 

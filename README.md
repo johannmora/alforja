@@ -1,5 +1,7 @@
 <p align="center"><img src="app/icons/icon-192.png" width="96" alt="Alforja logo: a small Chilean sparrow standing on two forks"></p>
 
+<p align="center"><b>English</b> | <a href="README.es.md">Español</a></p>
+
 # Alforja
 
 A food diary and meal planner for one or two people. It runs on Android and iPhone from one codebase, with no account. The interface is in Spanish.

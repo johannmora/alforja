@@ -1,0 +1,116 @@
+<p align="center"><img src="app/icons/icon-192.png" width="96" alt="Logo de Alforja, un chincol parado sobre dos tenedores"></p>
+
+<p align="center"><a href="README.md">English</a> | <b>Español</b></p>
+
+# Alforja
+
+Diario de comidas y planificador de menú para una o dos personas. Funciona en Android y iPhone con el mismo código y no pide crear una cuenta.
+
+<p align="center">
+  <img src="docs/img/today.png" width="24%" alt="Hoy, con las calorías que quedan, los macros y las comidas del día">
+  <img src="docs/img/week.png" width="24%" alt="Plan, con el menú para dos personas y las calorías y proteína de cada una">
+  <img src="docs/img/dish.png" width="24%" alt="Un plato dividido en dos porciones, con las cantidades en crudo para cocinar">
+  <img src="docs/img/shopping.png" width="24%" alt="Lista de compras armada desde el menú">
+</p>
+
+Las capturas usan datos de ejemplo.
+
+## Qué puedes hacer
+
+- Planificar una semana, repetirla en hasta cuatro más y registrar cada comida contra tu meta de calorías
+- Dividir un plato en dos porciones, cada una según la meta de calorías y proteína de esa persona
+- Escanear un código de barras, buscar en Open Food Facts o guardar tus propios alimentos y recetas
+- Llevar lo que tienes en casa y obtener la lista de compras del menú
+- Cargar una boleta de supermercado desde un PDF o una foto
+- Conectar dos teléfonos que comparten el menú, las recetas, lo que hay en casa y las compras
+- Registrar peso, ejercicio, agua y fotos de avance, con gráficos por día o por semana
+
+## Lee una boleta de supermercado
+
+<p align="center">
+  <img src="docs/img/receipt-photo.png" width="24%" alt="Foto borrosa e inclinada de una boleta inventada">
+  <img src="docs/img/receipt-reading.png" width="24%" alt="Alforja leyendo la boleta">
+  <img src="docs/img/receipt-result.png" width="24%" alt="Siete productos encontrados, con el tamaño del envase y la cantidad">
+  <img src="docs/img/home.png" width="24%" alt="Los productos guardados en Casa">
+</p>
+
+Saca una foto o elige un PDF. Alforja reconoce los alimentos, busca el producto de cada línea y calcula el tamaño del envase y la cantidad. El detergente y otros artículos que no son comida quedan fuera. Tú revisas la lista antes de guardarla en Casa. El teléfono lee los PDF, y las fotos necesitan [tu propia copia](#configura-tu-propia-copia) del servicio.
+
+El menú descuenta los ingredientes de Casa, y la lista de compras muestra solo lo que falta.
+
+## Más funciones
+
+<p align="center">
+  <img src="docs/img/ideas.png" width="24%" alt="Ideas para la cena según las calorías y la proteína que quedan">
+  <img src="docs/img/scanner.png" width="24%" alt="El escáner agregando una bolsa de arroz">
+  <img src="docs/img/month.png" width="24%" alt="Cuatro semanas a la vista, con un punto por cada comida planificada">
+  <img src="docs/img/exercise.png" width="24%" alt="Calorías quemadas en los últimos siete días">
+</p>
+
+- **¿Qué como?** sugiere comidas para las calorías y la proteína que te quedan, y parte por lo que comes seguido. Sirve para hoy o para cualquier día del plan
+- **Comí otra cosa** cambia el plato planificado por lo que comiste
+- **Escáner** agrega un producto tras otro sin cerrar la cámara
+- **Plan** muestra el menú por día, por comida o por mes
+- **Gráficos** comparan el total de cada día con tu meta y muestran las calorías que quemaste
+
+[Tutorial con capturas](docs/tutorial.md)
+
+## Privacidad
+
+Tus comidas, tu peso y tus fotos quedan en el teléfono. Alforja no tiene publicidad ni seguimiento.
+
+| Función | Qué sale del teléfono |
+|---|---|
+| Búsqueda de productos y código de barras | El nombre o el código va a Open Food Facts |
+| Boleta en PDF | Nada |
+| Boleta en foto | La foto va a Cloudflare Workers AI. Tu copia del servicio no la guarda. La app pide permiso la primera vez y deja ahí una copia cifrada de tu menú, recetas, Casa, Compras y totales de cada día, que puedes borrar |
+| Teléfonos conectados | El menú, las recetas, Casa, Compras y las calorías y proteína de cada día, cifrados en el teléfono. Quien tenga la invitación puede leerlos. El servicio ve cuántos registros hay, su tamaño y cuándo se sincronizan |
+
+## Carpetas
+
+| Carpeta | Contenido |
+|---|---|
+| `app/` | La app completa en JavaScript puro, sin dependencias ni compilación |
+| `web/` | El servicio de sincronización y boletas, las cabeceras de seguridad y el script que arma el sitio para Cloudflare Pages |
+| `docs/` | El tutorial, la guía de Cloudflare y las capturas |
+| `android/` | Un WebView en Java y el script que arma el APK sin Gradle |
+
+## Ejecútala en tu computador
+
+Necesitas Node.js 22 o superior y Python 3.
+
+```sh
+node web/servidor_sync.mjs
+```
+
+Abre `http://127.0.0.1:8780/index.html?dev`, o `http://127.0.0.1:8780/dos` para ver dos teléfonos lado a lado.
+
+| Comando | Qué hace |
+|---|---|
+| `node app/test.mjs` | Prueba los cálculos |
+| `node web/test_sync.mjs` | Prueba la sincronización |
+| `node web/test_pantallas.mjs` | Abre la app en Chrome o Edge y prueba las pantallas |
+| `node web/capturas.mjs` | Genera las capturas otra vez |
+
+Para armar el APK, instala un JDK, las build-tools 35 y la platform 35 de Android. Después ejecuta este comando con la dirección de tu propia copia, que obtienes en la sección siguiente.
+
+```sh
+python android/armar_apk.py https://tu-proyecto.pages.dev
+```
+
+Sin esa dirección, el APK no conecta teléfonos ni lee fotos de boletas. La primera ejecución crea una llave de firma en `~/.android/alforja`. Respáldala, porque Android rechaza las actualizaciones firmadas con otra llave.
+
+## Configura tu propia copia
+
+Este proyecto no ofrece un servidor compartido. Para conectar teléfonos y leer fotos de boletas necesitas una copia en tu cuenta de Cloudflare, y el plan gratis alcanza. Subes un zip, creas una base de datos y agregas dos conexiones en el panel.
+
+[Guía paso a paso](docs/conectar-cloudflare.md)
+
+## Límites conocidos
+
+- Voluntarios mantienen Open Food Facts, así que revisa la etiqueta si un número parece equivocado.
+- El lector de boletas está pensado para supermercados chilenos.
+
+## Licencia
+
+[MIT](LICENSE). Los datos de productos vienen de [Open Food Facts](https://world.openfoodfacts.org) bajo la Open Database License.
