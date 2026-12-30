@@ -66,7 +66,8 @@ await a.toca('[data-a=pct]');assert.match(await a.texto(),/%/);await a.toca('[da
 // Agregar con un toque suma la porción que se muestra
 const n=(await dia()).items.length;await a.toca('#cap [data-a=anadir]');const fila=await a.ev(`return document.querySelector('#res .fi').innerText`);await a.toca('#res [data-a=add1]');await hasta(async()=>(await dia()).items.length===n+1,'agrega');const it=(await dia()).items.at(-1);assert(fila.includes(it.n)&&fila.includes(String(Math.round(it.k))),'kcal de la porción: '+fila);await a.toca('#toast button');await hasta(async()=>(await dia()).items.length===n,'deshace');
 // La hoja de cantidad: número enfocado, más y menos, porciones y cierre con el gesto de volver
-await a.toca('#res [data-a=pick]','Yogur');assert.equal(await foco(),'q');await a.toca('#hoja [data-a=qm1][data-n="1"]');assert.equal(await a.ev(`return document.querySelector('#hoja [data-i=q]').value`),'1,5');await a.toca('#hoja [data-a=uni][data-v="-1"]');assert.equal(await a.ev(`return document.querySelector('#hoja [data-i=q]').value`),'188');
+await a.toca('#res [data-a=pick]','Yogur');// Sin mouse, el cursor no entra al campo para que no se abra el teclado
+assert.equal(await foco(),await a.ev(`return matchMedia('(hover:hover) and (pointer:fine)').matches`)?'q':'hoja');await a.toca('#hoja [data-a=qm1][data-n="1"]');assert.equal(await a.ev(`return document.querySelector('#hoja [data-i=q]').value`),'1,5');await a.toca('#hoja [data-a=uni][data-v="-1"]');assert.equal(await a.ev(`return document.querySelector('#hoja [data-i=q]').value`),'188');
 await a.ev(`history.back()`);await hasta(()=>hay('#hoja [data-i=addq]'),'sigue en Agregar');
 await a.toca('#res [data-a=pick]','Yogur');await a.pone('q','2');await a.toca('#hoja [data-a=qok]');await hasta(async()=>(await dia()).items.length===n+1,'agrega desde la hoja');assert.equal((await dia()).items.at(-1).g,250);
 // La hoja no baja al avanzar entre comida, agregar, cantidad y alimento
