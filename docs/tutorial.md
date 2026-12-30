@@ -42,6 +42,8 @@ Al tocar proteína, carbos y grasas, cambian entre gramos y porcentaje.
 
 Toca **¿Qué como?** en **Hoy** o en **Plan** y elige la comida. La lista parte por tu menú y lo que comes seguido. Cada idea muestra sus calorías y proteína, y qué productos te faltan. Puedes planificarla o registrarla.
 
+Si en **Casa** hay al menos tres alimentos con sus calorías, **Crear con lo que hay en Casa** propone hasta tres preparaciones. Abre una para ver las cantidades y los pasos. **Mostrar otras** pide un grupo nuevo. Necesita [tu copia en Cloudflare](conectar-cloudflare.md), y la primera vez la app pide permiso para enviar los alimentos de Casa con sus cantidades. Las propone una inteligencia artificial, así que revisa los pasos antes de cocinar.
+
 ## 6. Carga la boleta del supermercado
 
 <p><img src="img/receipt-photo.png" width="24%" alt="Foto borrosa e inclinada de una boleta inventada"> <img src="img/receipt-reading.png" width="24%" alt="Alforja leyendo la boleta"> <img src="img/receipt-result.png" width="24%" alt="Siete productos leídos, con sus cantidades"> <img src="img/home.png" width="24%" alt="Los productos guardados en Casa"></p>

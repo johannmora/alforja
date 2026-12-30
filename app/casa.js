@@ -74,6 +74,8 @@ for(const x of CAT)if(!USA.has(x.n))throw Error('Alimento sin producto: '+x.n);
 const info=({n,c,u,pz,fm,fl})=>({n,c,u,...(pz?{pz}:{}),...(fm?{fm,fl}:{}),al:{}});
 export const deBase=id=>PID[id]?info(PID[id]):null;
 export const deAlimento=n=>USA.get(n)?.[0]||'';
+// Alimento con que se come un producto conocido, y cuánto producto se gasta por cada gramo
+export const seCome=id=>PID[id]?.usa[0]||null;
 export const slug=(n,b)=>{const s=fold(n+' '+(b||'')).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,56);return s?'n-'+s:''};
 // Producto conocido al que corresponde el nombre de una etiqueta, o vacío si no es claro
 export const adivina=n=>{const s=fold(n).replace(/\s+/g,' ').trim();return/galleta|bebida|helado|sopa|snack|papilla|postre|barra|cereal|harina|chips|sabor/.test(s)?'':PROD.find(p=>p.re.test(s))?.id||''};

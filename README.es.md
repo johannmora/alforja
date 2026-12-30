@@ -22,6 +22,7 @@ Las capturas usan datos de ejemplo.
 - Escanear un código de barras, buscar en Open Food Facts o guardar tus propios alimentos y recetas
 - Llevar lo que tienes en casa y obtener la lista de compras del menú
 - Cargar una boleta de supermercado desde un PDF o una foto
+- Pedir preparaciones con lo que hay en casa, propuestas por una inteligencia artificial
 - Conectar dos teléfonos que comparten el menú, las recetas, lo que hay en casa y las compras
 - Registrar peso, ejercicio, agua y fotos de avance, con gráficos por día o por semana
 
@@ -48,6 +49,7 @@ El menú descuenta los ingredientes de Casa, y la lista de compras muestra solo 
 </p>
 
 - **¿Qué como?** sugiere comidas para las calorías y la proteína que te quedan, y parte por lo que comes seguido. Sirve para hoy o para cualquier día del plan
+- **Crear con lo que hay en Casa** propone hasta tres preparaciones con sus pasos. Alforja calcula las calorías y descarta las que usan algo que no tienes. Necesita [tu propia copia](#configura-tu-propia-copia) del servicio
 - **Comí otra cosa** cambia el plato planificado por lo que comiste
 - **Escáner** agrega un producto tras otro sin cerrar la cámara
 - **Plan** muestra el menú por día, por comida o por mes
@@ -64,6 +66,7 @@ Tus comidas, tu peso y tus fotos quedan en el teléfono. Alforja no tiene public
 | Búsqueda de productos y código de barras | El nombre o el código va a Open Food Facts |
 | Boleta en PDF | Nada |
 | Boleta en foto | La foto va a Cloudflare Workers AI. Tu copia del servicio no la guarda. La app pide permiso la primera vez y deja ahí una copia cifrada de tu menú, recetas, Casa, Compras y totales de cada día, que puedes borrar |
+| Crear con lo que hay en Casa | Los alimentos de Casa, sus cantidades y qué comida es van a Cloudflare Workers AI. Tu copia del servicio no los guarda. La app pide permiso la primera vez y deja la misma copia cifrada que la foto |
 | Teléfonos conectados | El menú, las recetas, Casa, Compras y las calorías y proteína de cada día, cifrados en el teléfono. Quien tenga la invitación puede leerlos. El servicio ve cuántos registros hay, su tamaño y cuándo se sincronizan |
 
 ## Carpetas
@@ -71,7 +74,7 @@ Tus comidas, tu peso y tus fotos quedan en el teléfono. Alforja no tiene public
 | Carpeta | Contenido |
 |---|---|
 | `app/` | La app completa en JavaScript puro, sin dependencias ni compilación |
-| `web/` | El servicio de sincronización y boletas, las cabeceras de seguridad y el script que arma el sitio para Cloudflare Pages |
+| `web/` | El servicio de sincronización, boletas y preparaciones, las cabeceras de seguridad y el script que arma el sitio para Cloudflare Pages |
 | `docs/` | El tutorial, la guía de Cloudflare y las capturas |
 | `android/` | Un WebView en Java y el script que arma el APK sin Gradle |
 
@@ -98,11 +101,11 @@ Para armar el APK, instala un JDK, las build-tools 35 y la platform 35 de Androi
 python android/armar_apk.py https://tu-proyecto.pages.dev
 ```
 
-Sin esa dirección, el APK no conecta teléfonos ni lee fotos de boletas. La primera ejecución crea una llave de firma en `~/.android/alforja`. Respáldala, porque Android rechaza las actualizaciones firmadas con otra llave.
+Sin esa dirección, el APK no conecta teléfonos, no lee fotos de boletas ni propone preparaciones. La primera ejecución crea una llave de firma en `~/.android/alforja`. Respáldala, porque Android rechaza las actualizaciones firmadas con otra llave.
 
 ## Configura tu propia copia
 
-Este proyecto no ofrece un servidor compartido. Para conectar teléfonos y leer fotos de boletas necesitas una copia en tu cuenta de Cloudflare, y el plan gratis alcanza. Subes un zip, creas una base de datos y agregas dos conexiones en el panel.
+Este proyecto no ofrece un servidor compartido. Para conectar teléfonos, leer fotos de boletas y pedir preparaciones necesitas una copia en tu cuenta de Cloudflare, y el plan gratis alcanza. Subes un zip, creas una base de datos y agregas dos conexiones en el panel.
 
 [Guía paso a paso](docs/conectar-cloudflare.md)
 
@@ -110,6 +113,7 @@ Este proyecto no ofrece un servidor compartido. Para conectar teléfonos y leer 
 
 - Voluntarios mantienen Open Food Facts, así que revisa la etiqueta si un número parece equivocado.
 - El lector de boletas está pensado para supermercados chilenos.
+- La inteligencia artificial puede equivocarse, así que revisa los pasos y las cantidades antes de cocinar.
 
 ## Licencia
 

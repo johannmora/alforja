@@ -1,12 +1,12 @@
 # Conecta Alforja a tu Cloudflare
 
-Con esta guía tendrás tu propia copia de Alforja en internet, con teléfonos conectados y lectura de boletas por foto. Usas el plan gratis de Cloudflare. No necesitas programar ni registrar una tarjeta.
+Con esta guía tendrás tu propia copia de Alforja en internet, con teléfonos conectados, lectura de boletas por foto y preparaciones con lo que hay en Casa. Usas el plan gratis de Cloudflare. No necesitas programar ni registrar una tarjeta.
 
 Reserva unos 20 minutos y un computador. El panel de Cloudflare está en inglés, así que los nombres de los botones aparecen aquí tal como se ven. Cloudflare los cambia cada cierto tiempo.
 
 ## 1. Descarga la app
 
-Descarga `Alforja-web-1.2.2.zip` desde la página Releases de este repositorio. No lo descomprimas.
+Descarga `Alforja-web-1.3.zip` desde la página Releases de este repositorio. No lo descomprimas.
 
 Si prefieres armarlo tú, ejecuta `python web/armar_web.py` y el archivo queda en la carpeta del proyecto.
 
@@ -24,7 +24,7 @@ Entra a [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up), crea
 
 Si **Create project** muestra "An unknown error occurred", elígelo otra vez.
 
-Abre la dirección que te entrega Cloudflare. Alforja ya funciona, pero todavía no conecta teléfonos ni lee fotos.
+Abre la dirección que te entrega Cloudflare. Alforja ya funciona, pero todavía no conecta teléfonos, no lee fotos ni propone preparaciones.
 
 ## 4. Crea la base de datos
 
@@ -33,7 +33,7 @@ Abre la dirección que te entrega Cloudflare. Alforja ya funciona, pero todavía
 
 Déjala vacía. Alforja crea sus tablas la primera vez que conectas un teléfono.
 
-## 5. Une la base y el lector de fotos
+## 5. Une la base y la inteligencia artificial
 
 Vuelve a **Workers & Pages**, abre tu proyecto y entra a **Settings**, **Bindings**. Comprueba que estás en el ambiente **Production**. Agrega estos dos con **Add** y guarda cada uno con **Save**:
 
@@ -42,7 +42,7 @@ Vuelve a **Workers & Pages**, abre tu proyecto y entra a **Settings**, **Binding
 | D1 database | `DB` | La base `alforja` |
 | Workers AI | `AI` | Nada más |
 
-Escribe `DB` y `AI` en mayúsculas. Si no quieres enviar fotos de boletas a Cloudflare, omite `AI`. Las boletas en PDF se leen en el teléfono y funcionan igual.
+Escribe `DB` y `AI` en mayúsculas. Si no quieres enviar fotos de boletas ni la lista de Casa a Cloudflare, omite `AI`. Las boletas en PDF se leen en el teléfono y funcionan igual.
 
 ## 6. Sube el zip otra vez
 
@@ -66,8 +66,9 @@ Quien conozca tu dirección puede abrir la app y usar tu cupo. No puede ver tus 
 |---|---|---|
 | `MAX_CASAS` | Grupos de teléfonos conectados | 50 |
 | `MAX_FOTOS` | Fotos de boletas por día, entre todas las personas que usen tu dirección | 40 |
+| `MAX_IDEAS` | Veces por día que se piden preparaciones con lo que hay en Casa, entre todas las personas que usen tu dirección | 40 |
 
-Leer una foto crea una conexión en tu servicio, así que `MAX_CASAS` también limita quién las usa. Si aun así se gasta tu cupo, baja `MAX_FOTOS` (el mínimo es 1) o quita `AI`.
+Leer una foto o pedir preparaciones crea una conexión en tu servicio, así que `MAX_CASAS` también limita quién las usa. Si aun así se gasta tu cupo, baja `MAX_FOTOS` y `MAX_IDEAS` (el mínimo es 1) o quita `AI`.
 
 ## App de Android
 
@@ -88,7 +89,7 @@ Descarga el zip nuevo y súbelo con **Create deployment**, igual que en el paso 
 | Qué ves | Qué revisar |
 |---|---|
 | La app abre, pero no conecta teléfonos | La base debe llamarse `DB` en **Bindings**, dentro de **Production**. Después sube el zip otra vez |
-| Conecta teléfonos, pero no lee fotos | Falta `AI` en **Bindings**, o falta subir el zip después de agregarlo |
+| Conecta teléfonos, pero no lee fotos ni propone preparaciones | Falta `AI` en **Bindings**, o falta subir el zip después de agregarlo |
 | Al leer una foto dice que el servicio no admite más conexiones | Sube `MAX_CASAS`. Cada teléfono sin conectar que lee fotos ocupa una conexión |
 | Se acabó el cupo de fotos | El contador se reinicia a las 00:00 UTC, a las 21:00 en Chile en verano y a las 20:00 en invierno |
 | "El servicio no admite más conexiones" | Llegaste al límite de `MAX_CASAS`. Las conexiones sin uso por 180 días se liberan solas |
@@ -96,7 +97,7 @@ Descarga el zip nuevo y súbelo con **Create deployment**, igual que en el paso 
 
 ## Costo
 
-En el plan gratis, Cloudflare detiene el servicio al llegar al límite diario y no cobra. Las fotos usan [Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) y la conexión usa [D1](https://developers.cloudflare.com/d1/platform/pricing/). En un plan de pago, Cloudflare cobra lo que uses sobre el límite.
+En el plan gratis, Cloudflare detiene el servicio al llegar al límite diario y no cobra. Las fotos y las preparaciones usan [Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) y la conexión usa [D1](https://developers.cloudflare.com/d1/platform/pricing/). En un plan de pago, Cloudflare cobra lo que uses sobre el límite.
 
 ## Borrar todo
 

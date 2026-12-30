@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3
+
+- **Crear con lo que hay en Casa**, en ¿Qué como?, propone hasta tres preparaciones con los alimentos que tienes. Cada una trae cantidades, kcal y pasos, y se puede planificar o registrar
+- Las propone una inteligencia artificial en tu copia del servicio. La app pide permiso la primera vez y solo envía los alimentos de Casa, sus cantidades y qué comida es
+- `MAX_IDEAS` limita cuántas veces por día se piden
+
 ## 1.2.2
 
 - **Sacar una foto** de la boleta pide permiso una vez y abre la cámara ahí mismo. Ya no exige crear una invitación

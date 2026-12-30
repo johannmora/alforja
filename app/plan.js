@@ -1,5 +1,7 @@
 // Menú y porciones para una o dos personas, sin interfaz. Se prueba con: node test.mjs
 import{CAT,calc,sum,cleanFood}from'./lib.js';
+// Pasos de una preparación
+const pasos=l=>(Array.isArray(l)?l:[]).filter(x=>typeof x==='string'&&x.trim()).slice(0,8).map(x=>x.trim().slice(0,240));
 const POR=Object.fromEntries(CAT.map(x=>[x.n,x]));
 
 // Comidas caseras. Los ids salen de la posición: agregar solo al final.
@@ -57,6 +59,13 @@ export const deReceta=f=>({id:'r:'+f.id,n:f.n,t:[],ings:[{f,r:'',g:f.por[0].g,s:
 const PASO={};PLATOS.forEach(p=>p.ings.forEach(x=>{if(x.s>=25)PASO[x.f.n]=x.s}));
 export const deCombo=c=>({id:'c:'+c.id,n:c.n,t:[],ings:c.items.map(x=>{const z=100/x.g;return{f:{n:x.n,b:x.b,u:x.u,k:x.k*z,p:x.p*z,c:x.c*z,f:x.f*z},r:'',g:x.g,s:PASO[x.n]&&x.g%PASO[x.n]===0?PASO[x.n]:x.g<20?1:5}})});
 
+// Preparación que propone la inteligencia artificial, con los alimentos de l: [{f, g}], g lo que hay. No pasa si usa algo que no está en l o si sus pasos nombran un alimento que no lleva
+const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),VAGAS=/^(pechuga|lomo|posta|molida|magra|cocid|crud|enter|blanc|natural|azucar|agua|escurrid|conserva|descremad|semidescremad|oliva|hojuelas|griego|molde|integral|salsa|verdes|polvo|suero|casero|clara|grasa|unidad|marca|light)/;
+const claves=n=>llano(n).split(/[^a-zñ]+/).filter(w=>w.length>3&&!VAGAS.test(w)).map(w=>w.replace(/e?s$/,''));
+export const dePropuesta=(r,l)=>{const n=String(r?.n||'').trim().slice(0,80),t=new Map;for(const[j,g]of Array.isArray(r?.i)?r.i:[]){if(!l[j-1]||!(g>0)||t.has(j))return null;t.set(j,g)}
+const pa=pasos(r?.p),dice=llano([n,...pa].join(' ')),usa=[...t.keys()].map(j=>claves(l[j-1].f.n)).flat();if(l.some((x,j)=>!t.has(j+1)&&claves(x.f.n).some(w=>!usa.includes(w)&&new RegExp('\\b'+w).test(dice))))return null;
+const ings=[...t].map(([j,g])=>{const{f,g:hay}=l[j-1],s=PASO[f.n]||(g<20?1:5);return{f:cleanFood(f),r:'',g:Math.min(600,Math.max(s,Math[g>=hay?'floor':'round'](Math.min(g,hay)/s)*s)),s}}),k=aporte(ings).k;const min=x=>l.reduce((s,y)=>s.replaceAll(y.f.n,y.f.n.toLowerCase()),x).replace(/^\p{L}/u,c=>c.toUpperCase());return n&&pa.length&&ings.length&&k>=30&&k<=1800?{n,ings,pa:pa.map(min)}:null};
+
 // Comidas que se repiten. dias: [{d, items}] de una misma comida, del más reciente al más antiguo.
 // Dos días son la misma comida si comparten al menos el 60 % de los alimentos. Devuelve el día más reciente de cada grupo y cuántos días suma
 const clave=x=>(x.n+'|'+(x.b||'')).toLowerCase();
@@ -103,7 +112,7 @@ export const medida=(f,g)=>{for(const p of[...(f.por||[]),...(POR[f.n]?.por||[])
 // Validación del menú que llega en un respaldo
 const id=x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x),ref=x=>typeof x==='string'&&/^(h\d{1,3}|[rcx]:[\w-]{1,64}|u:\d{4}-\d\d-\d\d:[\w-]{1,20})$/.test(x),TT=['dos','once','cena'],nn=(x,m)=>typeof x==='number'&&x>=0&&x<=m;
 // Contenido de un plato que viene de otro teléfono. a es quien lo come seguido, para mantener su cantidad
-export const cleanPlato=x=>{if(!x||typeof x!=='object'||!Array.isArray(x.ings)||!x.ings.length||x.ings.length>60)return null;const n=String(x.n||'').trim().slice(0,80),ings=x.ings.map(i=>{const f=cleanFood(i?.f);return f&&nn(i.g,2e4)&&i.g>0?{f,g:Math.round(i.g*100)/100,s:nn(i.s,500)&&i.s>0?i.s:5,r:/^[a-z=]{0,3}$/.test(i.r)?i.r:''}:null});return!n||ings.includes(null)?null:{n,ings,...(id(x.a)?{a:x.a}:{})}};
+export const cleanPlato=x=>{if(!x||typeof x!=='object'||!Array.isArray(x.ings)||!x.ings.length||x.ings.length>60)return null;const n=String(x.n||'').trim().slice(0,80),ings=x.ings.map(i=>{const f=cleanFood(i?.f);return f&&nn(i.g,2e4)&&i.g>0?{f,g:Math.round(i.g*100)/100,s:nn(i.s,500)&&i.s>0?i.s:5,r:/^[a-z=]{0,3}$/.test(i.r)?i.r:''}:null});return!n||ings.includes(null)?null:{n,ings,...(id(x.a)?{a:x.a}:{}),...(pasos(x.pa).length?{pa:pasos(x.pa)}:{})}};
 export const cleanSlot=s=>{if(!s||!id(s.id)||!ref(s.pl))return null;const x=cleanPlato(s.x);return{id:s.id,pl:s.pl,n:String(s.n||'').slice(0,80),...(x?{x}:{})}};
 const slot=s=>cleanSlot(s)?{...cleanSlot(s),...(s.su&&nn(s.su.k,1e4)&&nn(s.su.p,1e3)?{su:{k:s.su.k,p:s.su.p}}:{})}:null;
 const lista=(o,nulos)=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).slice(0,12).map(([k,v])=>[k,v===null&&nulos?null:slot(v)||undefined]).filter(([k,v])=>id(k)&&v!==undefined));

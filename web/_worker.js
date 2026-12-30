@@ -26,23 +26,51 @@ q.push(db.prepare('SELECT id AS i,n,v FROM regs WHERE casa=?1 AND n>?2 ORDER BY 
 const r=await db.batch(q),f=r.at(-2).results,mas=f.length>PAG;if(mas)f.pop();return[200,{n:mas?f.at(-1).n:r.at(-1).results[0].seq,r:f,mas}]};
 
 // Transcribe la foto de una boleta. Solo atiende a teléfonos con una casa vigente. La imagen no se guarda. El tope diario cuida la cuota gratis de la cuenta
-const MODELO='@cf/google/gemma-4-26b-a4b-it',FOTOS=40;
+const MODELO='@cf/google/gemma-4-26b-a4b-it',FOTOS=40,IDEAS=40;
 const PIDE='Transcribe esta boleta de supermercado chilena. Copia cada línea impresa, de arriba hacia abajo, una por línea, con sus códigos, cantidades, pesos y precios tal como aparecen. Deja dos espacios entre el nombre y el precio. No traduzcas, no resumas, no corrijas abreviaturas y no agregues comentarios. Si algo no se lee, omite esa línea. Si la imagen no es una boleta, responde solo NADA.';
 export const leeFoto=async(o,env,dia=Math.floor(Date.now()/864e5))=>{if(typeof o?.f!=='string'||o.f.length>MAX_CUERPO||!/^data:image\/jpeg;base64,[\w+/]{100,}={0,2}$/.test(o.f)||!txt(o.c,20,30)||!txt(o.k,40,50))return[400,{e:'formato'}];if(!env.AI)return[503,{e:'ia'}];
-if((await env.DB.prepare('SELECT tok FROM casas WHERE id=?1').bind(o.c).first())?.tok!==await sha(o.k))return[404,{e:'casa'}];
-await env.DB.prepare('CREATE TABLE IF NOT EXISTS uso(dia INTEGER PRIMARY KEY,n INTEGER NOT NULL)').run();const u=await env.DB.prepare('INSERT INTO uso(dia,n) VALUES(?1,1) ON CONFLICT(dia) DO UPDATE SET n=n+1 WHERE n<?2 RETURNING n').bind(dia,+env.MAX_FOTOS||FOTOS).first();if(!u)return[429,{e:'cuota'}];
-let r;try{r=await env.AI.run(MODELO,{messages:[{role:'user',content:[{type:'text',text:PIDE},{type:'image_url',image_url:{url:o.f}}]}],max_tokens:3000,temperature:0,chat_template_kwargs:{enable_thinking:false}})}catch(e){const m=String(e?.message||e);return[/4006|neurons|allocation/i.test(m)?429:502,{e:/4006|neurons|allocation/i.test(m)?'cuota':'ia'}]}
-const t=r?.response??r?.choices?.[0]?.message?.content;if(typeof t!=='string')return[502,{e:'ia'}];return[200,{t:t.replace(/```\w*/g,'').trim().slice(0,2e4)}]};
+const[c,t]=await conIA(o,env,'uso',+env.MAX_FOTOS||FOTOS,dia,{messages:[{role:'user',content:[{type:'text',text:PIDE},{type:'image_url',image_url:{url:o.f}}]}],max_tokens:3000,temperature:0});return c===200?[200,{t:t.slice(0,2e4)}]:[c,t]};
+
+// Propone preparaciones con los alimentos de una casa. Recibe solo nombres y cantidades, y no los guarda. Las kcal las calcula el teléfono
+const COM={des:'el desayuno',col:'un snack liviano entre comidas',alm:'el almuerzo',onc:'la once, que es la comida chilena de la tarde con té y pan',cen:'la cena'},lin=(x,n)=>typeof x==='string'?x.replace(/\s+/g,' ').trim().slice(0,n):'';
+const PREP=(m,l,no)=>`Eres cocinero en una casa chilena. Propón 4 preparaciones distintas para ${COM[m]}, para una persona, usando solo estos alimentos que hay en casa:
+${l.map(x=>`- ${x[0]}: ${Math.round(x[1])} ${x[2]}`).join('\n')}
+
+Reglas:
+- Usa solo alimentos de la lista, con el nombre exacto de la lista. También puedes usar agua, té, sal y condimentos secos, que no se anotan.
+- Todo alimento que nombres en los pasos tiene que estar en ALIMENTOS, también el aceite.
+- Las cantidades van en gramos o ml, nunca en unidades, y son del alimento tal como aparece en la lista (ya cocido si dice cocido). Un huevo pesa 50.
+- Porciones normales para una persona. De 1 a 7 alimentos por preparación. No es obligatorio usar todo.
+- Comidas caseras chilenas, que combinen bien y sean propias de ${COM[m]}.
+- Nombre corto en español de Chile, sin adjetivos de propaganda.
+- De 2 a 5 pasos breves, en imperativo de tú (corta, muele, cocina, sirve). Si el alimento dice cocido, parte por cocerlo.${no.length?`\n- No repitas estas: ${no.join('; ')}.`:''}
+Escribe cada preparación así, sin nada antes ni después:
+NOMBRE: nombre
+ALIMENTOS: nombre exacto = cantidad; nombre exacto = cantidad
+PASOS: paso | paso | paso`;
+const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+// Lee la respuesta. Descarta la preparación que use algo que no está en la lista
+const leePrep=(t,l)=>{const N=l.map(x=>llano(x[0])),campo=(b,k)=>lin(b.match(new RegExp('(?:^|\\n)[\\s*#-]*'+k+'[\\s*]*:[\\s*]*([^\\n]+)','i'))?.[1],2e3);
+return t.split(/\n(?=[\s*#\d.-]*NOMBRE)/i).map(b=>{b=b.replace(/^[\s*#\d.-]+(?=NOMBRE)/i,'');const n=lin(campo(b,'NOMBRE').replace(/\*/g,''),80),i=campo(b,'ALIMENTOS').split(';').filter(x=>x.trim()).map(x=>{const m=x.match(/^(.+?)\s*[=:]\s*(\d+(?:[.,]\d+)?)\s*(?:g|gr|ml)?\.?\s*$/i);return m?[N.indexOf(llano(m[1]))+1,+m[2].replace(',','.')]:N.includes(llano(x.split(/[=:]/)[0]))?[0,0]:null}).filter(Boolean),p=campo(b,'PASOS').split('|').map(x=>lin(x,240)).filter(Boolean);return{n,i,p}}).filter(x=>x.n&&x.p.length&&x.i.length&&x.i.length<13&&x.i.every(([j,g])=>j>0&&g>0)).slice(0,5)};
+export const propone=async(o,env,dia=Math.floor(Date.now()/864e5))=>{const l=Array.isArray(o?.l)&&o.l.length<=60?o.l.map(x=>Array.isArray(x)&&lin(x[0],80)&&x[1]>0&&x[1]<=1e6?[lin(x[0],80),x[1],x[2]==='ml'?'ml':'g']:null):[];if(!Object.hasOwn(COM,o?.m)||l.length<2||l.includes(null)||!txt(o.c,20,30)||!txt(o.k,40,50))return[400,{e:'formato'}];if(!env.AI)return[503,{e:'ia'}];
+const no=(Array.isArray(o.no)?o.no:[]).slice(-12).map(x=>lin(x,80)).filter(Boolean),[c,t]=await conIA(o,env,'uso_ideas',+env.MAX_IDEAS||IDEAS,dia,{messages:[{role:'user',content:PREP(o.m,l,no)}],max_tokens:1800,temperature:.7});if(c!==200)return[c,t];
+const r=leePrep(t,l);return r.length?[200,{r}]:[502,{e:'ia'}]};
+
+// Pide algo al modelo por una casa vigente, dentro del tope diario de su tabla. Devuelve [200, texto] o el error
+const conIA=async(o,env,tabla,max,dia,q)=>{if((await env.DB.prepare('SELECT tok FROM casas WHERE id=?1').bind(o.c).first())?.tok!==await sha(o.k))return[404,{e:'casa'}];
+await env.DB.prepare(`CREATE TABLE IF NOT EXISTS ${tabla}(dia INTEGER PRIMARY KEY,n INTEGER NOT NULL)`).run();const u=await env.DB.prepare(`INSERT INTO ${tabla}(dia,n) VALUES(?1,1) ON CONFLICT(dia) DO UPDATE SET n=n+1 WHERE n<?2 RETURNING n`).bind(dia,max).first();if(!u)return[429,{e:'cuota'}];
+let r;try{r=await env.AI.run(MODELO,{...q,chat_template_kwargs:{enable_thinking:false}})}catch(e){const m=String(e?.message||e);return[/4006|neurons|allocation/i.test(m)?429:502,{e:/4006|neurons|allocation/i.test(m)?'cuota':'ia'}]}
+const t=r?.response??r?.choices?.[0]?.message?.content;return typeof t==='string'?[200,t.replace(/```\w*/g,'').trim()]:[502,{e:'ia'}]};
 
 const json=(c,o,h)=>new Response(JSON.stringify(o),{status:c,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...h}});
 export default{async fetch(req,env){const u=new URL(req.url);if(!u.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
 const og=req.headers.get('Origin'),h=og===ORIG?{'Access-Control-Allow-Origin':ORIG,Vary:'Origin'}:{};
-const foto=u.pathname==='/api/b';if(!foto&&u.pathname!=='/api/s')return json(404,{e:'ruta'},h);
+const foto={'/api/b':leeFoto,'/api/p':propone}[u.pathname];if(!foto&&u.pathname!=='/api/s')return json(404,{e:'ruta'},h);
 if(og&&og!==ORIG&&og!==u.origin)return json(403,{e:'origen'});
 if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{...h,'Access-Control-Allow-Methods':'POST','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400'}});
 if(req.method!=='POST')return json(405,{e:'metodo'},h);if(!env.DB)return json(503,{e:'base'},h);
 let o;try{if(+(req.headers.get('Content-Length')||0)>MAX_CUERPO)return json(413,{e:'grande'},h);const t=await req.text();if(t.length>MAX_CUERPO)return json(413,{e:'grande'},h);o=JSON.parse(t)}catch{return json(400,{e:'formato'},h)}
-if(foto){try{const[c,r]=await leeFoto(o,env);return json(c,r,h)}catch(e){return/no such table: casas/i.test(String(e?.message)+String(e?.cause?.message))?json(404,{e:'casa'},h):json(500,{e:'servicio'},h)}}
+if(foto){try{const[c,r]=await foto(o,env);return json(c,r,h)}catch(e){return/no such table: casas/i.test(String(e?.message)+String(e?.cause?.message))?json(404,{e:'casa'},h):json(500,{e:'servicio'},h)}}
 const max=+env.MAX_CASAS||50;
 try{const[c,r]=await atiende(o,env.DB,max);return json(c,r,h)}catch(e){if(/no such table/i.test(String(e?.message)+String(e?.cause?.message)))try{await env.DB.batch(TABLAS.map(t=>env.DB.prepare(t)));const[c,r]=await atiende(o,env.DB,max);return json(c,r,h)}catch{}
 return json(500,{e:'servicio'},h)}}};

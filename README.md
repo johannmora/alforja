@@ -22,6 +22,7 @@ The screenshots use sample data.
 - Scan a barcode, search Open Food Facts, or keep your own foods and recipes
 - Track what you have at home and get a shopping list for the menu
 - Load a supermarket receipt from a PDF or a photo
+- Ask an AI model for dishes you can cook with what you have at home
 - Connect two phones that share the menu, recipes, stock and shopping list
 - Log weight, exercise, water and progress photos, with charts by day or week
 
@@ -48,6 +49,7 @@ The menu then takes ingredients from that stock, and the shopping list shows onl
 </p>
 
 - **¿Qué como?** suggests meals for the calories and protein you have left, starting with what you eat often. It works for today or any planned day
+- **Crear con lo que hay en Casa** proposes up to three dishes from your stock, with steps. Alforja works out the calories and drops any dish that uses something you do not have. It needs [your own copy](#set-up-your-own-copy) of the service
 - If you ate something else, **Comí otra cosa** swaps the planned dish for what you had
 - The scanner adds one product after another without closing the camera
 - The plan can be viewed by day, by meal or by month
@@ -64,6 +66,7 @@ Meals, weight and photos stay in the phone's storage. Alforja has no ads or trac
 | Product search and barcode | The name or code goes to Open Food Facts |
 | Receipt as PDF | Nothing |
 | Receipt as photo | The photo goes to Cloudflare Workers AI. Your copy of the service does not store it. The app asks for permission the first time and leaves an encrypted copy of your menu, recipes, stock, shopping list and daily totals there, which you can delete |
+| Dishes from your stock | The foods you have, their amounts and which meal it is go to Cloudflare Workers AI. Your copy of the service does not store them. The app asks for permission the first time and leaves the same encrypted copy as receipt photos |
 | Connected phones | Menu, recipes, stock, shopping list, and daily calories and protein, encrypted on the phone. Anyone holding the invitation can read them. The service sees how many records there are, their size and when they sync |
 
 ## Folders
@@ -71,7 +74,7 @@ Meals, weight and photos stay in the phone's storage. Alforja has no ads or trac
 | Folder | Contents |
 |---|---|
 | `app/` | The whole app in plain JavaScript, with no dependencies or build step |
-| `web/` | The sync and receipt service, security headers and the script that packs the site for Cloudflare Pages |
+| `web/` | The sync, receipt and dish ideas service, security headers and the script that packs the site for Cloudflare Pages |
 | `docs/` | The tutorial, the Cloudflare guide and the screenshots |
 | `android/` | A small Java WebView shell and the script that builds the APK without Gradle |
 
@@ -85,11 +88,11 @@ node web/servidor_sync.mjs
 
 Open `http://127.0.0.1:8780/index.html?dev`, or `http://127.0.0.1:8780/dos` to see two phones side by side. Run the tests with `node app/test.mjs`, `node web/test_sync.mjs` and `node web/test_pantallas.mjs`. The last one opens the app in Chrome or Edge. `node web/capturas.mjs` rebuilds the screenshots.
 
-To build the APK, install a JDK, Android build-tools 35 and platform 35, then run `python android/armar_apk.py https://your-project.pages.dev`. Use the address of your own copy from the next section. Without it, the APK cannot connect phones or read receipt photos. The first run creates a signing key in `~/.android/alforja`. Back it up, because Android rejects updates signed with a different key.
+To build the APK, install a JDK, Android build-tools 35 and platform 35, then run `python android/armar_apk.py https://your-project.pages.dev`. Use the address of your own copy from the next section. Without it, the APK cannot connect phones, read receipt photos or propose dishes. The first run creates a signing key in `~/.android/alforja`. Back it up, because Android rejects updates signed with a different key.
 
 ## Set up your own copy
 
-This project does not run a shared server. Connected phones and receipt photos need a copy in your own Cloudflare account, and the free plan is enough. You upload one zip, create a database and add two bindings in the dashboard.
+This project does not run a shared server. Connected phones, receipt photos and dish ideas need a copy in your own Cloudflare account, and the free plan is enough. You upload one zip, create a database and add two bindings in the dashboard.
 
 [Step-by-step guide, in Spanish](docs/conectar-cloudflare.md)
 
@@ -97,6 +100,7 @@ This project does not run a shared server. Connected phones and receipt photos n
 
 - Open Food Facts depends on volunteers, so check the label when a number looks wrong.
 - The receipt reader targets Chilean supermarkets.
+- The AI model can make mistakes, so check the steps and amounts before cooking.
 
 ## License
 

@@ -1,10 +1,10 @@
 """Arma el APK de Alforja sin Gradle. Uso: python armar_apk.py [https://tu-proyecto.pages.dev] [prueba destino.apk]
-La dirección es tu copia en Cloudflare. Sin ella, la app no conecta teléfonos ni lee fotos de boletas.
+La dirección es tu copia en Cloudflare. Sin ella, la app no conecta teléfonos, no lee fotos de boletas ni propone preparaciones.
 Requiere el SDK de Android (build-tools 35, platform 35) y un JDK 11 o superior. Usa ANDROID_HOME y JAVA_HOME si existen.
 La llave de firma vive en ~/.android/alforja y se crea la primera vez. Respáldala: sin ella no hay actualizaciones."""
 import os,re,sys,subprocess,shutil,secrets,zipfile,pathlib,tempfile
 A=pathlib.Path(__file__).resolve().parent;APP=A.parent/'app';H=pathlib.Path.home()
-V=(6,'1.2.2')  # subir los dos en cada versión nueva
+V=(7,'1.3')  # subir los dos en cada versión nueva
 test='prueba' in sys.argv
 srv=next((x.rstrip('/') for x in sys.argv[1:] if '://' in x),'')
 if srv and not re.fullmatch(r'https://[a-z0-9.-]+',srv):sys.exit('La dirección debe ser como https://tu-proyecto.pages.dev, sin nada después')
