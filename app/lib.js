@@ -1,4 +1,5 @@
 // Cálculos puros, sin interfaz. Se prueban con: node test.mjs
+import{canon}from'./sync.js';
 const N0=new Intl.NumberFormat('es-CL',{maximumFractionDigits:0,useGrouping:'always'}),N1=new Intl.NumberFormat('es-CL',{maximumFractionDigits:1,useGrouping:'always'});
 export const f0=x=>N0.format(Math.round(x||0)+0),f1=x=>N1.format(x||0);
 export const num=s=>{s=String(s??'').replace(/\s/g,'');if(!s)return NaN;if(/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');return Number(s.replace(',','.'))};
@@ -19,7 +20,8 @@ export const isKey=k=>/^\d{4}-\d\d-\d\d$/.test(k)&&key(day(k))===k;
 // Macros
 export const calc=(f,g)=>({k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100});
 export const sum=l=>l.reduce((a,x)=>({k:a.k+(x.k||0),p:a.p+(x.p||0),c:a.c+(x.c||0),f:a.f+(x.f||0)}),{k:0,p:0,c:0,f:0});
-export const goalFor=(s,k)=>{const w=s.wk?.[dow(k)]||s.goals.k,r=w/s.goals.k;return{k:w,p:s.goals.p*r,c:s.goals.c*r,f:s.goals.f*r}};
+// Las metas anteriores quedan en hist, del día más antiguo al más nuevo. Cada una vale hasta el día h
+export const goalFor=(s,k)=>{const{goals:g,wk}=s.hist?.find(x=>k<=x.h)||s,w=wk?.[dow(k)]||g.k,r=w/g.k;return{k:w,p:g.p*r,c:g.c*r,f:g.f*r}};
 export const mealGoal=(s,m,k)=>{const t=s.meals.reduce((a,x)=>a+(x.pct||0),0);return t?goalFor(s,k).k*(m.pct||0)/t:0};
 // Receta: valores por 100 g del plato terminado y porción
 export const recipe=(ings,serv,cooked)=>{const t=sum(ings),raw=ings.reduce((a,x)=>a+x.g,0),w=cooked>0?cooked:raw;if(!w)return null;const z=100/w;return{k:t.k*z,p:t.p*z,c:t.c*z,f:t.f*z,w,por:[{n:'porción',g:w/(serv>0?serv:1)}]}};
@@ -160,3 +162,10 @@ export const split=k=>({k,p:Math.round(k*.25/4),c:Math.round(k*.45/4),f:Math.rou
 export const MEALS=[{id:'des',n:'Desayuno',pct:20},{id:'col',n:'Snack',pct:10},{id:'alm',n:'Almuerzo',pct:35},{id:'onc',n:'Once',pct:15},{id:'cen',n:'Cena',pct:20}];
 export const meals5=l=>{if(l.some(m=>m.id==='cen'))return l;const v={des:['Desayuno',25],alm:['Almuerzo',35],onc:['Once',25],col:['Colaciones',15]},same=l.every(m=>v[m.id]?.[1]===m.pct);
 return MEALS.map(b=>{const m=l.find(x=>x.id===b.id);return m?{...m,n:m.id==='col'&&m.n==='Colaciones'?'Snack':m.n,pct:same?b.pct:m.pct}:{...b}})};
+
+// Junta dos cambios hechos a la vez sobre un mismo registro. b: como estaba, m: como lo dejo yo, t: como está ahora.
+// Lo que no cambié queda como está ahora. El agua y las cantidades suman la diferencia y las listas se juntan por id.
+// Con b y m al revés sirve para deshacer: quita solo lo que hizo ese cambio
+const eq=(a,b)=>canon(a)===canon(b),porId=(b,m,t)=>{const B=new Map(b.map(x=>[x.id,x])),T=new Map(t.map(x=>[x.id,x])),M=new Set(m.map(x=>x.id)),mio=x=>!B.has(x.id)||!eq(B.get(x.id),x);return[...m.filter(x=>T.has(x.id)||mio(x)).map(x=>mio(x)?x:T.get(x.id)),...t.filter(x=>!M.has(x.id)&&!B.has(x.id))]};
+export const une=(b,m,t)=>{if(!m||!t||eq(b,t))return m;b||={};const r={...t};for(const k of new Set([...Object.keys(b),...Object.keys(m)])){if(k in b===k in m&&eq(b[k],m[k]))continue;const v=m[k],n=t[k];
+if((k==='w'||k==='q')&&typeof v==='number'&&typeof n==='number')r[k]=Math.round((n+v-(b[k]||0))*100)/100;else if(Array.isArray(v)&&Array.isArray(n)&&(k==='items'||k==='ex'))r[k]=porId(b[k]||[],v,n);else if((k==='m'||k==='yo')&&v&&n)r[k]=une(b[k]||{},v,n);else if(v===undefined)delete r[k];else r[k]=v}return r};

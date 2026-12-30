@@ -19,6 +19,10 @@ jobs:
       - name: Unit tests
         run: node test.mjs
         working-directory: app
+      - name: Sync tests
+        run: node web/test_sync.mjs
+      - name: Browser tests
+        run: node web/test_pantallas.mjs
       - name: Web package
         run: python3 web/armar_web.py
       - name: Android package, signed with a throwaway key

@@ -4,60 +4,67 @@ Las capturas usan datos inventados.
 
 ## 1. Define tu meta
 
-Entra a **Progreso**, **Metas**. Escribe tus calorías del día o usa **Calcular meta**. También puedes repartir proteína, carbohidratos y grasas en porcentaje.
+En **Progreso**, toca **Metas**. Escribe tus calorías del día o usa **Calcular meta**. También puedes repartir proteína, carbohidratos y grasas en porcentaje.
 
 ## 2. Arma la semana
 
 <p><img src="img/week.png" width="30%" alt="Semana por día, con calorías y proteína de cada persona"> <img src="img/by-meal.png" width="30%" alt="Semana por comida, con los días de cada plato"></p>
 
 1. En **Semana**, toca un día y elige qué comer en cada comida.
-2. Con **Por comida** ves qué días se repite cada plato.
+2. El ícono junto al título cambia entre la vista por día y la vista por comida, que muestra qué días se repite cada plato.
 3. Si vives con alguien, **Los dos** cambia el menú de ambos y **Solo yo** cambia el tuyo.
 
 ## 3. Cocina una vez y sirve dos porciones
 
 <p><img src="img/dish.png" width="30%" alt="Cazuela de pollo con la porción de cada persona"></p>
 
-Abre un plato del menú. Alforja calcula la porción de cada persona según lo que le queda en el día. En **Para cocinar** aparecen las cantidades en crudo y lo que ya tienes en casa.
+Abre un plato del menú. Alforja calcula la porción de cada persona según lo que le queda en el día. En **Para cocinar, en crudo** aparecen las cantidades y lo que ya tienes en casa. Cuando coman, toca **Ya lo comimos** o **Solo yo**.
 
 ## 4. Marca lo que comiste
 
 <p><img src="img/today.png" width="30%" alt="Hoy, con las calorías restantes y las comidas marcadas"></p>
 
-En **Hoy**, toca el círculo de cada comida del menú. Las calorías se suman y los ingredientes se descuentan de **Casa**. Si te equivocaste, toca el círculo otra vez.
+En **Hoy**, toca el círculo de cada comida del menú. Las calorías se suman y los ingredientes se descuentan de **Casa**. Si te equivocaste, toca el círculo otra vez. La comida que sigue aparece aparte, con **Ya lo comí** a un toque.
 
-Para algo fuera del menú, usa **Añadir** o escanea el código de barras.
+Si no comiste lo planificado, abre esa comida:
+
+- **Comí otra cosa** cambia lo planificado por lo que agregues.
+- **Quitar de hoy** la deja sin registro. Si el plato es de los dos, eliges si lo quitas solo para ti o para ambos.
+
+Para algo fuera del menú, usa el **+** de la barra inferior. En la lista, el **+** de cada alimento suma la porción que se muestra y su nombre abre la cantidad. El ícono de al lado escanea el código de barras.
+
+Al tocar proteína, carbos y grasas, cambian entre gramos y porcentaje.
 
 ## 5. Pregunta qué comer
 
 <p><img src="img/ideas.png" width="30%" alt="Ideas de cena según las calorías y la proteína que quedan"></p>
 
-Entra a una comida y toca **¿Qué como?**. La lista parte por tu menú y lo que comes seguido. Cada idea muestra sus calorías y proteína, y qué productos te faltan.
+Toca **¿Qué como?** en **Hoy** o en **Semana** y elige la comida. La lista parte por tu menú y lo que comes seguido. Cada idea muestra sus calorías y proteína, y qué productos te faltan. Puedes planificarla o registrarla.
 
 ## 6. Carga la boleta del supermercado
 
 <p><img src="img/receipt-photo.png" width="24%" alt="Foto borrosa e inclinada de una boleta inventada"> <img src="img/receipt-reading.png" width="24%" alt="Alforja leyendo la boleta"> <img src="img/receipt-result.png" width="24%" alt="Siete productos leídos, con sus cantidades"> <img src="img/home.png" width="24%" alt="Los productos guardados en Casa"></p>
 
-1. En **Casa**, toca **Agregar** y después **Boleta**.
-2. Saca una foto o elige una foto o un PDF.
+1. En **Casa** o en **Compras**, toca **Leer boleta**.
+2. Saca una foto, o elige una foto o un PDF guardado.
 3. Revisa los productos y las cantidades. Toca uno para cambiar el nombre, el tamaño del envase o cuántos compraste.
 4. Toca **Guardar en Casa**.
 
 Los artículos que no son comida, como el detergente, aparecen en **Quedan fuera**. Puedes sumarlos con **+**.
 
-El PDF se lee en el teléfono. La foto necesita [tu copia en Cloudflare](conectar-cloudflare.md) y sale del teléfono para leerse.
+El PDF se lee en el teléfono. La foto necesita [tu copia en Cloudflare](conectar-cloudflare.md) y una invitación creada, y sale del teléfono para leerse.
 
 ## 7. Escanea productos
 
 <p><img src="img/scanner.png" width="30%" alt="Escáner con un paquete de arroz agregado a la lista"></p>
 
-En **Casa**, toca **Escanear** y pasa los productos uno tras otro. Si repites un código, suma otro envase. Al terminar, toca **Guardar en Casa**.
+En **Casa**, toca el ícono de escanear de la barra inferior y pasa los productos uno tras otro. Si repites un código, suma otro envase. Al terminar, toca **Guardar en Casa**.
 
 ## 8. Compra lo que falta
 
 <p><img src="img/shopping.png" width="30%" alt="Lista de compras con el plato que usa cada producto"></p>
 
-**Compras** resta lo que tienes en casa a lo que pide el menú, y muestra para qué plato es cada producto. Marca lo que pongas en el carro y después toca **Pasar lo comprado a Casa**.
+**Compras** resta lo que tienes en casa a lo que pide el menú, y muestra para qué plato es cada producto. Toca la fila de lo que pongas en el carro. Al final de la lista, **Pasar a Casa** lo guarda en tu inventario.
 
 ## 9. Conecta dos teléfonos
 
@@ -68,6 +75,6 @@ Comparten el menú, las recetas, el stock y la lista de compras. También ven la
 
 ## 10. Revisa tu progreso
 
-<p><img src="img/weight.png" width="30%" alt="Gráfico de peso con promedio de siete días"> <img src="img/protein.png" width="30%" alt="Proteína por día contra la meta"></p>
+<p><img src="img/weight.png" width="30%" alt="Gráfico de peso con promedio de siete días"> <img src="img/protein.png" width="30%" alt="Proteína por día contra la meta"> <img src="img/exercise.png" width="30%" alt="Kcal quemadas en los últimos siete días"></p>
 
-**Progreso** muestra tu peso, calorías y macros por día o por semana. En **Metas** puedes guardar un respaldo de todo en un archivo.
+**Progreso** muestra tu peso, y tus calorías y macros por día o por semana. **Ejercicio** suma las kcal que quemaste en los últimos siete días. En tu perfil puedes guardar un respaldo de todo en un archivo.

@@ -5,9 +5,12 @@ import android.app.Activity;
 import android.content.*;
 import android.content.pm.*;
 import android.net.Uri;
-import android.os.Bundle;
+import android.os.*;
+import android.provider.MediaStore;
 import android.util.Base64;
+import android.view.WindowInsets;
 import android.webkit.*;
+import android.widget.FrameLayout;
 import java.io.*;
 import java.util.*;
 import java.util.regex.*;
@@ -15,18 +18,34 @@ import java.util.regex.*;
 /** Muestra la app web incluida en el APK. No carga páginas externas. */
 public class Main extends Activity {
   static final String HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/index.html";
-  static final int CAM = 1, FILE = 2, SAVE = 3;
+  static final int CAM = 1, FILE = 2, SAVE = 3, FOTO = 4;
   WebView w;
   ValueCallback<Uri[]> pick;
   PermissionRequest cam;
   byte[] out;
+  volatile String bordes = "0,0";
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     w = new WebView(this);
-    w.setBackgroundColor(0xFF101113);
+    w.setBackgroundColor(getColor(R.color.bg));
     w.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
-    setContentView(w);
+    FrameLayout f = new FrameLayout(this);
+    f.addView(w);
+    setContentView(f);
+    if (Build.VERSION.SDK_INT >= 30) {
+      // La app ocupa toda la pantalla y deja libre el espacio de las barras del sistema
+      getWindow().setDecorFitsSystemWindows(false);
+      f.setOnApplyWindowInsetsListener((v, i) -> {
+        android.graphics.Insets s = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+        int k = i.getInsets(WindowInsets.Type.ime()).bottom;
+        float d = getResources().getDisplayMetrics().density;
+        v.setPadding(s.left, 0, s.right, k);
+        String n = Math.round(s.top / d) + "," + (k > 0 ? 0 : Math.round(s.bottom / d));
+        if (!n.equals(bordes)) { bordes = n; w.evaluateJavascript("window.bordes&&bordes()", null); }
+        return WindowInsets.CONSUMED;
+      });
+    }
     if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
     WebSettings s = w.getSettings();
     s.setJavaScriptEnabled(true);
@@ -59,6 +78,11 @@ public class Main extends Activity {
       @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
         if (pick != null) pick.onReceiveValue(null);
         pick = cb;
+        if (p.isCaptureEnabled()) {
+          if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) foto();
+          else requestPermissions(new String[]{Manifest.permission.CAMERA}, FOTO);
+          return true;
+        }
         String acc = Arrays.toString(p.getAcceptTypes());
         boolean img = acc.contains("image"), pdf = acc.contains("pdf");
         Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(img && !pdf ? "image/*" : "*/*");
@@ -69,6 +93,14 @@ public class Main extends Activity {
     });
     if (b == null || w.restoreState(b) == null) w.loadUrl(HOME + shared(getIntent()));
   }
+
+  /** Abre la cámara del teléfono. La foto queda en un archivo temporal de la app. */
+  void foto() {
+    Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, Foto.URI).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+    try { Foto.archivo(this).delete(); startActivityForResult(i, FOTO); } catch (ActivityNotFoundException | SecurityException e) { elegida(null); }
+  }
+
+  void elegida(Uri u) { if (pick != null) pick.onReceiveValue(u == null ? null : new Uri[]{u}); pick = null; }
 
   void grant(PermissionRequest r) { r.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE}); }
 
@@ -107,14 +139,17 @@ public class Main extends Activity {
   }
 
   @Override public void onRequestPermissionsResult(int c, String[] p, int[] g) {
+    boolean si = g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED;
+    if (c == FOTO) { if (si) foto(); else { elegida(null); android.widget.Toast.makeText(this, "Permite la cámara en los ajustes del teléfono, o elige una foto guardada", 1).show(); } }
     if (c != CAM || cam == null) return;
-    if (g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) grant(cam); else cam.deny();
+    if (si) grant(cam); else cam.deny();
     cam = null;
   }
 
   @Override protected void onActivityResult(int c, int r, Intent d) {
     Uri u = r == RESULT_OK && d != null ? d.getData() : null;
-    if (c == FILE && pick != null) { pick.onReceiveValue(u == null ? null : new Uri[]{u}); pick = null; }
+    if (c == FILE) elegida(u);
+    if (c == FOTO) elegida(r == RESULT_OK && Foto.archivo(this).length() > 0 ? Foto.URI : null);
     if (c == SAVE) {
       String res = "0";
       if (u != null && out != null) try (OutputStream o = getContentResolver().openOutputStream(u, "wt")) { o.write(out); res = "1"; } catch (Exception e) { res = "-1"; }
@@ -130,6 +165,7 @@ public class Main extends Activity {
   @Override public void onBackPressed() { if (w.canGoBack()) w.goBack(); else moveTaskToBack(true); }
 
   class Puente {
+    @JavascriptInterface public String bordes() { return bordes; }
     @JavascriptInterface public void compartir(String t) {
       runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), null)));
     }

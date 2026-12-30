@@ -7,20 +7,24 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Alforja</title>
-<meta name="theme-color" content="#101113">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#24262B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Alforja">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<div id="fondo" aria-hidden="true"></div>
 <main id="app" tabindex="-1"></main>
 <nav id="nav" aria-label="Secciones"></nav>
+<div id="velo"></div>
+<div id="hoja" class="hj" role="dialog" aria-modal="true" aria-labelledby="hjt" tabindex="-1" inert></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <noscript>Alforja necesita JavaScript para funcionar.</noscript>
 <script type="module" src="app.js"></script>

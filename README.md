@@ -42,13 +42,14 @@ The menu then takes ingredients from that stock, and the shopping list shows onl
   <img src="docs/img/ideas.png" width="24%" alt="Dinner ideas for the calories and protein left">
   <img src="docs/img/scanner.png" width="24%" alt="Barcode scanner adding a bag of rice">
   <img src="docs/img/by-meal.png" width="24%" alt="The week grouped by meal">
-  <img src="docs/img/protein.png" width="24%" alt="Protein per day against the goal">
+  <img src="docs/img/exercise.png" width="24%" alt="Calories burned in the last seven days">
 </p>
 
-- **¿Qué como?** suggests meals for the calories and protein you have left, starting with what you eat often
+- **¿Qué como?** suggests meals for the calories and protein you have left, starting with what you eat often. It works for today or any planned day
+- If you ate something else, **Comí otra cosa** swaps the planned dish for what you had
 - The scanner adds one product after another without closing the camera
 - The week can be viewed by day or by meal
-- Charts compare each day with your goal
+- Charts show each day's total next to your goal, and the calories you burned
 
 [Tutorial with screenshots, in Spanish](docs/tutorial.md)
 
@@ -60,8 +61,8 @@ Meals, weight and photos stay in the phone's storage. Alforja has no ads or trac
 |---|---|
 | Product search and barcode | The name or code goes to Open Food Facts |
 | Receipt as PDF | Nothing |
-| Receipt as photo | The photo goes to Cloudflare Workers AI. Your copy of the service does not store it |
-| Connected phones | Menu, recipes, stock, shopping list, and daily calories and protein, encrypted on the phone. Anyone holding the invitation can read them |
+| Receipt as photo | The photo goes to Cloudflare Workers AI. Your copy of the service does not store it, and only phones with an invitation can use it |
+| Connected phones | Menu, recipes, stock, shopping list, and daily calories and protein, encrypted on the phone. Anyone holding the invitation can read them. The service sees how many records there are, their size and when they sync |
 
 ## Folders
 
@@ -80,7 +81,7 @@ You need Node.js 22 or later and Python 3.
 node web/servidor_sync.mjs
 ```
 
-Open `http://127.0.0.1:8780/index.html?dev`, or `http://127.0.0.1:8780/dos` to see two phones side by side. Run the tests with `node app/test.mjs` and `node web/test_sync.mjs`.
+Open `http://127.0.0.1:8780/index.html?dev`, or `http://127.0.0.1:8780/dos` to see two phones side by side. Run the tests with `node app/test.mjs`, `node web/test_sync.mjs` and `node web/test_pantallas.mjs`. The last one opens the app in Chrome or Edge. `node web/capturas.mjs` rebuilds the screenshots.
 
 To build the APK, install a JDK, Android build-tools 35 and platform 35, then run `python android/armar_apk.py https://your-project.pages.dev`. Use the address of your own copy from the next section. Without it, the APK cannot connect phones or read receipt photos. The first run creates a signing key in `~/.android/alforja`. Back it up, because Android rejects updates signed with a different key.
 
@@ -97,4 +98,4 @@ This project does not run a shared server. Connected phones and receipt photos n
 
 ## License
 
-[MIT](LICENSE). The Public Sans font uses the [SIL Open Font License](app/fonts/OFL.txt). Product data comes from [Open Food Facts](https://world.openfoodfacts.org) under the Open Database License.
+[MIT](LICENSE). Product data comes from [Open Food Facts](https://world.openfoodfacts.org) under the Open Database License.

@@ -72,3 +72,10 @@ assert.deepEqual(f('AV.EJEMPLO # 1001\n7802900000011 CHOCOLATE  989\n2 X $1.890\
 assert.deepEqual(f('4X690  ZAPALLO ITAL  $  2.760\nTOCINO $ 0.100 KG  $ 1.396\nTOTAL  4.156'),['Zapallo ital,,4,0','Tocino,,1,100'])}
 const c=z.deflateSync(Buffer.from('BT /F1 10 Tf 20 300 Td (AZ\\332CAR 1KG) Tj 200 0 Td (1.190) Tj ET','latin1')),pdf=Buffer.concat([Buffer.from(`%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]>>endobj 3 0 obj<</Type/Page/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj 5 0 obj<</Subtype/Type1>>endobj 4 0 obj<</Length ${c.length}/Filter/FlateDecode>>stream\n`),c,Buffer.from('\nendstream endobj')]);
 assert.equal(await b.pdfTexto(new Uint8Array(pdf)),'AZÚCAR 1KG  1.190');await assert.rejects(b.pdfTexto(new Uint8Array(Buffer.from('hola'))),/nopdf/);await assert.rejects(b.pdfTexto(new Uint8Array(Buffer.from('%PDF-1.4 /Encrypt 7 0 R'))),/clave/);console.log('Boletas correctas')}
+// Metas con fecha y cambios hechos a la vez
+{const g=k=>({k,p:100,c:200,f:60}),s={goals:g(1800),wk:Array(7).fill(0),hist:[{h:'2026-12-10',goals:g(2200),wk:Array(7).fill(0)},{h:'2026-12-20',goals:g(2000),wk:[0,0,0,0,0,0,2500]}]},k=d=>l.goalFor(s,d).k;assert.deepEqual(['2026-12-01','2026-12-10','2026-12-11','2026-12-20','2026-12-21'].map(k),[2200,2200,2000,2500,1800]);
+const i=(id,ok)=>({id,ok}),b={d:'x',w:200,items:[i('a',false),i('b',false)]},m={d:'x',w:400,items:[i('a',true),i('b',false),i('m')]},t={d:'x',w:700,items:[i('a',false),i('t')],ex:[i('e')]};
+assert.deepEqual(l.une(b,m,t),{d:'x',w:900,items:[i('a',true),i('m'),i('t')],ex:[i('e')]});assert.equal(l.une(b,m,{...b}),m);assert.equal(l.une(b,m,undefined),m);
+// Deshacer: vuelve lo mío y conserva lo que llegó después
+assert.deepEqual(l.une(m,b,{...m,w:600,items:[...m.items,i('z')]}),{d:'x',w:400,items:[i('a',false),i('b',false),i('z')]});
+assert.deepEqual(l.une({m:{alm:1},yo:{m:{}}},{m:{alm:1},yo:{m:{cen:null}}},{m:{alm:2,des:3},yo:{m:{}}}),{m:{alm:2,des:3},yo:{m:{cen:null}}});assert.deepEqual(l.une({q:5},{q:2},{q:9,n:'x'}),{q:6,n:'x'});console.log('Cambios simultáneos correctos')}

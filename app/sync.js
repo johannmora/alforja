@@ -17,7 +17,7 @@ abre:async(r,t)=>{const u=de(t);return JSON.parse(td.decode(await S.decrypt({nam
 // mio(id): si este teléfono puede borrar ese registro. limpia(id, v): valida lo recibido, undefined si no sirve. aplica(l): lo lleva a la app
 export const motor=({y,pide,proj,mio,limpia,aplica,guarda,ahora=Date.now})=>{let K,cola=null,otra=0;
 const diff=()=>{const P=proj();for(const[id,{v,x}]of P){const h=canon(v);if(y.base[id]?.h===h)delete y.pend[id];else if(y.pend[id]?.h!==h)y.pend[id]={h,t:ahora(),x:x||0}}
-for(const id in y.base)if(!P.has(id)&&mio(id)&&!['null','x'].includes(y.base[id].h)&&y.pend[id]?.h!=='null')y.pend[id]={h:'null',t:ahora(),x:Math.floor(ahora()/864e5)+90};
+for(const id in y.base)if(!P.has(id)&&mio(id)&&!['null','x'].includes(y.base[id].h)&&y.pend[id]?.h!=='null')y.pend[id]={h:'null',t:ahora(),x:Math.ceil((ahora()/864e5+90)/30)*30};
 for(const id in y.pend)if(!P.has(id)&&(y.pend[id].h!=='null'||!mio(id)||!y.base[id]||y.base[id].h==='null'))delete y.pend[id]};
 const vuelta=async nueva=>{K??=await llaves(y.s);for(let i=0;i<60;i++){if(!y.fresco)diff();
 const env=y.fresco?[]:await Promise.all(Object.entries(y.pend).slice(0,40).map(async([id,p])=>{const r=await K.rid(id);return{id,h:p.h,w:{i:r,b:y.base[id]?.n||0,v:await K.cifra(r,{i:id,t:p.t,a:y.me,v:JSON.parse(p.h)}),x:p.x}}}));
@@ -34,4 +34,6 @@ if(R.mas||fr)continue;if(!Object.keys(y.pend).length||!R.r.length&&env.length)br
 return{diff,sync:nueva=>{if(cola){otra=1;return cola}return cola=(async()=>{try{do{otra=0;await vuelta(nueva);nueva=0}while(otra)}finally{cola=null}})()},llaves:async()=>K??=await llaves(y.s)}};
 // Quiénes están en una casa, sin unirse. Devuelve [{id, n}]
 export const quienes=async(sec,pide)=>{const K=await llaves(sec),l={};let n=0,R;do{R=await pide({c:K.c,k:K.k,s:n,w:[]});for(const f of R.r)try{const o=await K.abre(f.i,f.v);if(/^p:/.test(o.i))l[o.i.slice(2)]=o.v&&String(o.v.n||'').slice(0,30)}catch{}n=R.n}while(R.mas);return Object.entries(l).filter(x=>x[1]).map(([id,n])=>({id,n}))};
+// Lo que identifica a una casa ante el servicio, sin la llave que abre su contenido
+export const credencial=async sec=>{const{c,k}=await llaves(sec);return{c,k}};
 export const borraCasa=async(sec,pide)=>{const K=await llaves(sec);await pide({c:K.c,k:K.k,s:0,w:[],borrar:true})};

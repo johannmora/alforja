@@ -6,7 +6,7 @@ Reserva unos 20 minutos y un computador. El panel de Cloudflare está en inglés
 
 ## 1. Descarga la app
 
-Descarga `Alforja-web-1.0.zip` desde la página Releases de este repositorio. No lo descomprimas.
+Descarga `Alforja-web-1.1.zip` desde la página Releases de este repositorio. No lo descomprimas.
 
 Si prefieres armarlo tú, ejecuta `python web/armar_web.py` y el archivo queda en la carpeta del proyecto.
 
@@ -56,7 +56,7 @@ Cloudflare aplica los cambios del paso 5 en la siguiente publicación. En tu pro
 
 Los dos teléfonos deben usar la misma dirección. Quien tenga la invitación puede ver el menú, así que envíala solo a esa persona.
 
-Para probar las fotos, entra a **Casa**, **Agregar**, **Boleta** y elige la foto de una boleta. El [tutorial](tutorial.md) muestra el resto de la app.
+Para probar las fotos, entra a **Casa**, toca **Leer boleta** y saca o elige la foto de una boleta. Solo funciona en teléfonos conectados o con una invitación creada. El [tutorial](tutorial.md) muestra el resto de la app.
 
 ## 8. Cierra tu copia a otras personas
 
@@ -67,7 +67,7 @@ Quien conozca tu dirección puede abrir la app y usar tu cupo. No puede ver tus 
 | `MAX_CASAS` | Grupos de teléfonos conectados | 50 |
 | `MAX_FOTOS` | Fotos de boletas por día, entre todas las personas que usen tu dirección | 40 |
 
-`MAX_CASAS` no limita las fotos. Si alguien gasta tu cupo, baja `MAX_FOTOS` (el mínimo es 1) o quita `AI`.
+Las fotos necesitan una invitación, así que `MAX_CASAS` también limita quién las usa. Si aun así se gasta tu cupo, baja `MAX_FOTOS` (el mínimo es 1) o quita `AI`.
 
 ## App de Android
 
@@ -89,8 +89,9 @@ Descarga el zip nuevo y súbelo con **Create deployment**, igual que en el paso 
 |---|---|
 | La app abre, pero no conecta teléfonos | La base debe llamarse `DB` en **Bindings**, dentro de **Production**. Después sube el zip otra vez |
 | Conecta teléfonos, pero no lee fotos | Falta `AI` en **Bindings**, o falta subir el zip después de agregarlo |
+| Pide crear una invitación antes de leer la foto | Entra a **Semana**, **Agregar persona**, **Invitar**. Basta con crearla |
 | Se acabó el cupo de fotos | El contador se reinicia a las 00:00 UTC, a las 21:00 en Chile en verano y a las 20:00 en invierno |
-| "El servicio no admite más conexiones" | Llegaste al límite de `MAX_CASAS` |
+| "El servicio no admite más conexiones" | Llegaste al límite de `MAX_CASAS`. Las conexiones sin uso por 180 días se liberan solas |
 | El APK no conecta teléfonos | Lo armaste sin la dirección de tu copia |
 
 ## Costo

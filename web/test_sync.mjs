@@ -31,5 +31,13 @@ assert.equal((await worker.fetch(new Request('https://x.dev/api/s',{method:'POST
 // Límite de casas, vencimiento y borrado
 env.MAX_CASAS='1';await assert.rejects(tel(secreto(),'q').sync(true),/lleno/);env.MAX_CASAS='';
 const rv=await K.rid('viejo');await pide({c:K.c,k:K.k,s:0,w:[{i:rv,b:0,v:'A'.repeat(30),x:5}]});await env.DB.prepare('UPDATE casas SET dia=0').run();await pide({c:K.c,k:K.k,s:0,w:[{i:await K.rid('q'),b:0,v:'A'.repeat(30),x:0}]});assert.equal((await env.DB.prepare('SELECT COUNT(*) AS t FROM regs WHERE id=?1').bind(rv).first()).t,0);
+// Tope de 10 MB por casa, aunque los registros sean pocos
+{const l=n=>Promise.all(Array.from({length:20},async(_,i)=>({i:await K.rid(`g${n}-${i}`),b:0,v:'A'.repeat(6e4),x:0})));let lleno=0;for(let n=0;n<12&&!lleno;n++)lleno=await est({c:K.c,k:K.k,s:0,w:await l(n)})===413?n:0;assert(lleno>5&&lleno<10,'tope por tamaño');assert((await env.DB.prepare('SELECT SUM(LENGTH(v)) AS b FROM regs').first()).b<=1e7)}
+// Las fotos solo se leen con una casa vigente
+{const f='data:image/jpeg;base64,'+'A'.repeat(200),pf=(o,e=env)=>worker.fetch(new Request('https://x.dev/api/b',{method:'POST',body:JSON.stringify(o)}),e).then(r=>r.status);env.AI={run:async()=>({response:'PAN 990'})};env.MAX_FOTOS='2';
+assert.equal(await pf({f}),400);assert.equal(await pf({f,c:K.c,k:'A'.repeat(43)}),404);assert.equal(await pf({f,c:K.c,k:K.k}),200);assert.equal(await pf({f,c:K.c,k:K.k}),200);assert.equal(await pf({f,c:K.c,k:K.k}),429);delete env.AI}
 await borraCasa(sec,pide);assert.equal((await env.DB.prepare('SELECT COUNT(*) AS t FROM regs').first()).t,0);await assert.rejects(a.sync(),/casa/);
+// Una casa sin uso por 180 días libera su cupo. Leer también cuenta como uso
+{env.MAX_CASAS='1';const v=tel(secreto(),'v');await v.sync(true);await env.DB.prepare('UPDATE casas SET dia=dia-179').run();await assert.rejects(tel(secreto(),'n').sync(true),/lleno/);await v.sync();assert.equal((await env.DB.prepare('SELECT dia AS d FROM casas').first()).d,Math.floor(Date.now()/864e5));
+await env.DB.prepare('UPDATE casas SET dia=dia-181').run();const n=tel(secreto(),'n');n.D.a=1;await n.sync(true);await assert.rejects(v.sync(),/casa/);assert.equal((await env.DB.prepare('SELECT COUNT(*) AS t FROM casas').first()).t,1);env.MAX_CASAS=''}
 console.log(`Sincronización correcta, ${pedidos} solicitudes`)}finally{s.close();env.DB.cierra()}

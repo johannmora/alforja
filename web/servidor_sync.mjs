@@ -2,7 +2,7 @@
 // En /dos se ven dos teléfonos lado a lado, cada uno con sus propios datos
 import http from'node:http';import fs from'node:fs';import path from'node:path';import{spawn}from'node:child_process';import{createInterface}from'node:readline';import{webcrypto}from'node:crypto';import{fileURLToPath}from'node:url';
 globalThis.crypto??=webcrypto;const W=path.dirname(fileURLToPath(import.meta.url)),APP=path.join(W,'../app');
-export const baseLocal=(f=':memory:')=>{const p=spawn('python',['-I',path.join(W,'sqlite.py'),f],{stdio:['pipe','pipe','inherit']}),q=[];createInterface({input:p.stdout}).on('line',l=>{const o=JSON.parse(l),[ok,no]=q.shift();o.e?no(Error(o.e)):ok(o.r)});
+export const baseLocal=(f=':memory:')=>{const p=spawn(process.platform==='win32'?'python':'python3',['-I',path.join(W,'sqlite.py'),f],{stdio:['pipe','pipe','inherit']}),q=[];createInterface({input:p.stdout}).on('line',l=>{const o=JSON.parse(l),[ok,no]=q.shift();o.e?no(Error(o.e)):ok(o.r)});
 const corre=l=>new Promise((ok,no)=>{q.push([ok,no]);p.stdin.write(JSON.stringify(l)+'\n')}),st=(s,v=[])=>({s,v,bind:(...v)=>st(s,v),first:async()=>(await corre([[s,v]]))[0][0]??null,run:async()=>({results:(await corre([[s,v]]))[0]})});
 return{prepare:s=>st(s),batch:async l=>(await corre(l.map(x=>[x.s,x.v]))).map(results=>({results})),cierra:()=>p.kill()}};
 const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
