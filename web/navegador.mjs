@@ -18,7 +18,7 @@ texto:()=>T.ev(`return document.querySelector(document.body.classList.contains('
 db:(s,k)=>T.ev(`const o=await new Promise(r=>{const q=indexedDB.open('alforja');q.onsuccess=()=>r(q.result)}),q=o.transaction('${s}').objectStore('${s}')${k?`.get('${k}')`:'.getAll()'};return new Promise(r=>q.onsuccess=()=>{o.close();r(q.result)})`),
 foto:async f=>fs.writeFileSync(f,Buffer.from((await c('Page.captureScreenshot',{format:'png'})).data,'base64'))};
 await T.mide(w,h);await T.tema('dark');await T.ir(url);return T};
-return{abre,cierra:async()=>{try{await manda('Browser.close')}catch{}p.kill();await espera(300);fs.rmSync(ud,{recursive:true,force:true,maxRetries:5,retryDelay:200})}}};
+return{abre,cierra:async()=>{try{await manda('Browser.close')}catch{}p.kill();await espera(300);try{fs.rmSync(ud,{recursive:true,maxRetries:9,retryDelay:200,force:true,maxRetries:5,retryDelay:200})}catch{}}}};
 // Persona, días, pesos y menú de ejemplo
 export const SIEMBRA=`const L=await import('./lib.js'),P=(await import('./plan.js')).PLATOS,d=await new Promise(r=>{const q=indexedDB.open('alforja');q.onsuccess=()=>r(q.result)}),t=d.transaction(['days','weights','menu','set','foods','casa'],'readwrite'),S=s=>t.objectStore(s);
 S('set').put({id:'main',goals:{k:2100,p:131,c:236,f:70},wk:Array(7).fill(0),meals:L.MEALS,water:2000,ready:true,ob:true,name:'Bruno',par:{n:"D'Angelo",k:1500,p:90}});
