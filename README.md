@@ -118,6 +118,10 @@ To build the APK, install a JDK, Android build-tools 35 and platform 35, then ru
 - The receipt reader targets Chilean supermarkets.
 - The AI model can make mistakes, so check the steps and amounts before cooking.
 
+## Support Alforja
+
+Alforja is free. If it helps you, you can [sponsor it on GitHub](https://github.com/sponsors/johannmora). Sponsors and non-sponsors get the same app.
+
 ## License
 
 [MIT](LICENSE). Product data comes from [Open Food Facts](https://world.openfoodfacts.org) under the Open Database License.

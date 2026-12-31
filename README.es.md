@@ -133,6 +133,10 @@ Sin esa dirección, el APK no conecta teléfonos, no lee fotos de boletas ni pro
 - El lector de boletas está pensado para supermercados chilenos.
 - La inteligencia artificial puede equivocarse, así que revisa los pasos y las cantidades antes de cocinar.
 
+## Apoya a Alforja
+
+Alforja es gratis. Si te sirve, puedes [apoyarla en GitHub Sponsors](https://github.com/sponsors/johannmora). La app es la misma con o sin aporte.
+
 ## Licencia
 
 [MIT](LICENSE). Los datos de productos vienen de [Open Food Facts](https://world.openfoodfacts.org) bajo la Open Database License.
