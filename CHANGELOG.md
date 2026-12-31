@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6
+
+- La app está en español e inglés. Parte en el idioma del teléfono y se cambia en **Perfil**, **Idioma**. Si ya la usabas, sigue en español
+- Los alimentos y platos incluidos también se traducen. Los nombres que escribiste quedan igual
+- Con dos teléfonos conectados, cada persona usa su idioma con el mismo menú y las mismas compras
+- **Crear con lo que hay en Casa** responde en el idioma elegido. Requiere subir el zip a tu copia de Cloudflare
+- **¿Qué como?** aparece al tocar una comida en Hoy, bajo el buscador
+- La lista de alimentos parte de inmediato, sin el texto sobre valores aproximados
+
 ## 1.5
 
 - Colores nuevos, con fondo negro y verde limón para las acciones. Los gráficos pasan a blanco y gris

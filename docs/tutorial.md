@@ -44,7 +44,7 @@ Toca las cifras de proteína, carbos y grasas para ver cuánto te queda de cada 
 
 <p><img src="img/ideas.png" width="30%" alt="Ideas de cena según las calorías y la proteína que quedan"></p>
 
-Toca **¿Qué como?** en **Hoy** o en **Plan** y elige la comida. La lista parte por tu menú y lo que comes seguido. Cada idea muestra sus calorías y proteína, y qué productos te faltan. Puedes planificarla o registrarla.
+Toca **¿Qué como?** en **Hoy** o en **Plan** y elige la comida. También está bajo el buscador cuando agregas algo a una comida. La lista parte por tu menú y lo que comes seguido. Cada idea muestra sus calorías y proteína, y qué productos te faltan. Puedes planificarla o registrarla.
 
 Si en **Casa** hay al menos tres alimentos con sus calorías, **Crear con lo que hay en Casa** propone hasta tres preparaciones según las kcal y los macros que te quedan para esa comida. Son aproximados, porque dependen de lo que hay en Casa. Abre una para ver las cantidades y los pasos. **Mostrar otras** pide un grupo nuevo. Necesita [la copia en Cloudflare](conectar-cloudflare.md), y la primera vez la app pide permiso para enviar los alimentos de Casa con sus cantidades y las kcal y macros de la comida. Las propone una inteligencia artificial, así que revisa los pasos antes de cocinar. Es una función opcional, y el interruptor **Inteligencia artificial** de Perfil la apaga junto con la foto de la boleta. El resto de la app funciona igual.
 
@@ -90,3 +90,7 @@ Comparten el menú, las recetas, el stock y la lista de compras. También ven la
 <p><img src="img/weight.png" width="30%" alt="Gráfico de peso con promedio de siete días"> <img src="img/protein.png" width="30%" alt="Proteína por día contra la meta"> <img src="img/exercise.png" width="30%" alt="Kcal quemadas en los últimos siete días"></p>
 
 **Progreso** muestra tu peso, y tus calorías y macros por día o por semana. **Ejercicio** suma las kcal que quemaste en los últimos siete días. En tu perfil puedes guardar un respaldo de todo en un archivo.
+
+## Cambia el idioma
+
+La app parte en el idioma de tu teléfono. Para cambiarlo, entra a **Perfil** y elige **Español** o **English** en **Idioma**. Con dos teléfonos conectados, cada persona usa el suyo.

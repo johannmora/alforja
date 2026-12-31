@@ -4,7 +4,7 @@
 
 # Alforja
 
-Diario de comidas y planificador de menú para una o dos personas. Funciona en Android y iPhone con el mismo código y no pide crear una cuenta.
+Diario de comidas y planificador de menú para una o dos personas. Funciona en Android y iPhone con el mismo código, en español o inglés, y no pide crear una cuenta.
 
 https://github.com/user-attachments/assets/07cfcc0e-72fb-4e5c-83ae-0b11cad66850
 
@@ -28,6 +28,7 @@ Las capturas usan datos de ejemplo.
 - Cargar una boleta de supermercado desde un PDF o una foto
 - Pedir preparaciones con lo que hay en casa, propuestas por una inteligencia artificial, si quieres usarla
 - Conectar dos teléfonos que comparten el menú, las recetas, lo que hay en casa y las compras
+- Usar la app en español o inglés, cada persona en su teléfono
 - Registrar peso, ejercicio, agua y fotos de avance, con gráficos por día o por semana
 
 ## Configura tu propia copia
@@ -112,6 +113,7 @@ Abre `http://127.0.0.1:8780/index.html?dev`, o `http://127.0.0.1:8780/dos` para 
 | Comando | Qué hace |
 |---|---|
 | `node app/test.mjs` | Prueba los cálculos |
+| `node app/test_en.mjs` | Prueba la app en inglés |
 | `node web/test_sync.mjs` | Prueba la sincronización |
 | `node web/test_pantallas.mjs` | Abre la app en Chrome o Edge y prueba las pantallas |
 | `node web/test_casos.mjs` | Revisa que las pantallas y dos teléfonos digan lo mismo, también con acciones al azar |

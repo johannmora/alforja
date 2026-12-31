@@ -2,8 +2,9 @@
 import{spawn}from'node:child_process';import fs from'node:fs';import os from'node:os';import path from'node:path';
 const RUTAS=[process.env.CHROME,'/usr/bin/google-chrome','/usr/bin/chromium','C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
 export const espera=ms=>new Promise(r=>setTimeout(r,ms));
-export const navegador=async()=>{const exe=RUTAS.find(x=>x&&fs.existsSync(x));if(!exe)throw Error('No encontré Chrome ni Edge. Indica su ruta en CHROME');
-const ud=fs.mkdtempSync(path.join(os.tmpdir(),'alforja-')),p=spawn(exe,['--headless=new','--remote-debugging-pipe','--no-first-run','--disable-extensions','--disable-gpu',...(process.env.CI?['--no-sandbox']:[]),'--user-data-dir='+ud,'about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
+// idi: el idioma del teléfono
+export const navegador=async(idi='es-CL')=>{const exe=RUTAS.find(x=>x&&fs.existsSync(x));if(!exe)throw Error('No encontré Chrome ni Edge. Indica su ruta en CHROME');
+const ud=fs.mkdtempSync(path.join(os.tmpdir(),'alforja-')),p=spawn(exe,['--headless=new','--remote-debugging-pipe','--no-first-run','--lang='+idi,'--accept-lang='+idi,'--disable-extensions','--disable-gpu',...(process.env.CI?['--no-sandbox']:[]),'--user-data-dir='+ud,'about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
 let n=0,buf='';const W=new Map,oye=new Set;p.stdio[4].on('data',d=>{buf+=d;let i;while((i=buf.indexOf('\0'))>=0){const m=JSON.parse(buf.slice(0,i));buf=buf.slice(i+1);if(m.id){const[a,b]=W.get(m.id);W.delete(m.id);m.error?b(Error(JSON.stringify(m.error))):a(m.result)}else oye.forEach(f=>f(m))}});
 const manda=(method,params={},sessionId)=>new Promise((a,b)=>{const id=++n;W.set(id,[a,b]);p.stdio[3].write(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})})+'\0')});
 const abre=async(url,{w=390,h=844}={})=>{const{targetId}=await manda('Target.createTarget',{url:'about:blank'}),{sessionId:s}=await manda('Target.attachToTarget',{targetId,flatten:true}),c=(m,q)=>manda(m,q,s),err=[];

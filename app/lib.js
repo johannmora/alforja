@@ -1,9 +1,12 @@
 // Cálculos puros, sin interfaz. Se prueban con: node test.mjs
 import{canon}from'./sync.js';
-const N0=new Intl.NumberFormat('es-CL',{maximumFractionDigits:0,useGrouping:'always'}),N1=new Intl.NumberFormat('es-CL',{maximumFractionDigits:1,useGrouping:'always'});
+import{EN,LOC,IDI}from'./idioma.js';
+const N0=new Intl.NumberFormat(LOC,{maximumFractionDigits:0,useGrouping:'always'}),n1=l=>new Intl.NumberFormat(l,{maximumFractionDigits:1,useGrouping:'always'}),N1=n1(LOC),NG=n1('es-CL');
 export const f0=x=>N0.format(Math.round(x||0)+0),f1=x=>N1.format(x||0);
-export const num=s=>{s=String(s??'').replace(/\s/g,'');if(!s)return NaN;if(/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');return Number(s.replace(',','.'))};
-export const inp=x=>x==null||!isFinite(x)?'':String(+(+x).toFixed(2)).replace('.',',');
+// Un número dentro de un texto que se guarda o se comparte va siempre con coma decimal
+export const f1g=x=>NG.format(x||0);
+export const num=s=>{s=String(s??'').replace(/\s/g,'');if(!s)return NaN;if(EN&&/^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s))return Number(s.replace(/,/g,''));if(EN)return Number(s.replace(',','.'));if(/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');return Number(s.replace(',','.'))};
+export const inp=x=>x==null||!isFinite(x)?'':String(+(+x).toFixed(2)).replace('.',EN?'.':',');
 export const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 export const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 
@@ -56,7 +59,7 @@ if(a[10]){const ings=its(a[10][2]),serv=a[10][0],cooked=a[10][1];if(!ings||!nn(s
 // Open Food Facts a alimento propio. miss lista los valores que el producto no informa
 export const fromOFF=p=>{const m=p.nutriments||{},v=x=>{const y=Number(m[x+'_100g']);return m[x+'_100g']!=null&&m[x+'_100g']!==''&&isFinite(y)&&y>=0?+y.toFixed(2):null};
 let k=v('energy-kcal');if(k==null&&v('energy')!=null)k=Math.round(v('energy')/4.184);const b=Array.isArray(p.brands)?p.brands[0]:String(p.brands||'').split(',')[0];const sq=Number(p.serving_quantity);
-return{n:str(p.product_name_es||p.product_name||'',80),b:str(b||'',60),u:/^(ml|l|cl)$/i.test(p.product_quantity_unit||'')?'ml':'g',k,p:v('proteins'),c:v('carbohydrates'),f:v('fat'),por:sq>0&&sq<2000?[{n:'porción',g:sq}]:[],code:String(p.code||'')}};
+return{n:str(p['product_name_'+IDI]||p.product_name||'',80),b:str(b||'',60),u:/^(ml|l|cl)$/i.test(p.product_quantity_unit||'')?'ml':'g',k,p:v('proteins'),c:v('carbohydrates'),f:v('fat'),por:sq>0&&sq<2000?[{n:'porción',g:sq}]:[],code:String(p.code||'')}};
 
 // Los ids salen de la posición: agregar alimentos solo al final
 export const CAT=`Arroz blanco cocido|g|130|2.7|28|0.3|taza:160

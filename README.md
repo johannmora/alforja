@@ -4,17 +4,17 @@
 
 # Alforja
 
-A food diary and meal planner for one or two people. It runs on Android and iPhone from one codebase, with no account. The interface is in Spanish.
+A food diary and meal planner for one or two people. It runs on Android and iPhone from one codebase, with no account, in English or Spanish.
 
 https://github.com/user-attachments/assets/d527206b-3de4-4ef1-a6d6-db39afd0568f
 
-The video runs 84 seconds and shows the app in Spanish. There is also a [Spanish version on YouTube](https://youtu.be/ggj_v1iHKcQ).
+The video runs 84 seconds. There is also a [Spanish version on YouTube](https://youtu.be/ggj_v1iHKcQ).
 
 <p align="center">
-  <img src="docs/img/today.png" width="24%" alt="Today: calories left, macros and the meals of the day">
-  <img src="docs/img/week.png" width="24%" alt="Plan: the menu for two people, with calories and protein for each one">
-  <img src="docs/img/dish.png" width="24%" alt="A dish split into two portions, with the raw amounts to cook">
-  <img src="docs/img/shopping.png" width="24%" alt="Shopping list built from the menu">
+  <img src="docs/img/en/today.png" width="24%" alt="Today: calories left, macros and the meals of the day">
+  <img src="docs/img/en/week.png" width="24%" alt="Plan: the menu for two people, with calories and protein for each one">
+  <img src="docs/img/en/dish.png" width="24%" alt="A dish split into two portions, with the raw amounts to cook">
+  <img src="docs/img/en/shopping.png" width="24%" alt="Shopping list built from the menu">
 </p>
 
 The screenshots use sample data.
@@ -28,6 +28,7 @@ The screenshots use sample data.
 - Load a supermarket receipt from a PDF or a photo
 - Ask an AI model for dishes you can cook with what you have at home, if you want to use AI
 - Connect two phones that share the menu, recipes, stock and shopping list
+- Use the app in English or Spanish, each person on their own phone
 - Log weight, exercise, water and progress photos, with charts by day or week
 
 ## Set up your own copy
@@ -43,7 +44,7 @@ After that, the [tutorial with screenshots](docs/tutorial.md) shows how to use t
 
 ## AI is optional
 
-Alforja respects your right to a 100% AI-free experience. Two features use AI, dishes from your stock and receipt photos. They run only when you ask for them, and one switch in **Perfil** turns both off.
+Alforja respects your right to a 100% AI-free experience. Two features use AI, dishes from your stock and receipt photos. They run only when you ask for them, and one switch in **Profile** turns both off.
 
 With AI off, Alforja sends nothing to an AI model and hides both features. Receipts still load from a PDF, and planning, logging, scanning, shopping lists and connected phones work the same.
 
@@ -51,9 +52,9 @@ With AI off, Alforja sends nothing to an AI model and hides both features. Recei
 
 <p align="center">
   <img src="docs/img/receipt-photo.png" width="24%" alt="A blurry, tilted photo of a made-up receipt">
-  <img src="docs/img/receipt-reading.png" width="24%" alt="Alforja reading the receipt">
-  <img src="docs/img/receipt-result.png" width="24%" alt="Seven products found, with package sizes and quantities">
-  <img src="docs/img/home.png" width="24%" alt="The products stored at home">
+  <img src="docs/img/en/receipt-reading.png" width="24%" alt="Alforja reading the receipt">
+  <img src="docs/img/en/receipt-result.png" width="24%" alt="Seven products found, with package sizes and quantities">
+  <img src="docs/img/en/home.png" width="24%" alt="The products stored at home">
 </p>
 
 Take a photo or pick a PDF. Alforja finds the food, matches each item with a product, and works out package sizes and quantities. Detergent and other non-food items stay out. You check the list before saving it to your stock. PDFs are read on the phone; photos need [your own copy](#set-up-your-own-copy) of the service.
@@ -63,15 +64,15 @@ The menu then takes ingredients from that stock, and the shopping list shows onl
 ## More features
 
 <p align="center">
-  <img src="docs/img/ideas.png" width="24%" alt="Dinner ideas for the calories and protein left">
-  <img src="docs/img/scanner.png" width="24%" alt="Barcode scanner adding a bag of rice">
-  <img src="docs/img/month.png" width="24%" alt="Four weeks at a glance, with a dot for each planned meal">
-  <img src="docs/img/exercise.png" width="24%" alt="Calories burned in the last seven days">
+  <img src="docs/img/en/ideas.png" width="24%" alt="Dinner ideas for the calories and protein left">
+  <img src="docs/img/en/scanner.png" width="24%" alt="Barcode scanner adding a bag of rice">
+  <img src="docs/img/en/month.png" width="24%" alt="Four weeks at a glance, with a dot for each planned meal">
+  <img src="docs/img/en/exercise.png" width="24%" alt="Calories burned in the last seven days">
 </p>
 
-- **¿Qué como?** suggests meals for the calories and protein you have left, starting with what you eat often. It works for today or any planned day
-- **Crear con lo que hay en Casa** proposes up to three dishes from your stock, with steps. It takes into account the calories and macros you have left for that meal. Alforja works out the calories, adjusts the amounts and drops any dish that uses something you do not have. It uses AI, which is [optional](#ai-is-optional), and needs [your own copy](#set-up-your-own-copy) of the service
-- If you ate something else, **Comí otra cosa** swaps the planned dish for what you had
+- **What to eat?** suggests meals for the calories and protein you have left, starting with what you eat often. It works for today or any planned day
+- **Create from what's at home** proposes up to three dishes from your stock, with steps. It takes into account the calories and macros you have left for that meal. Alforja works out the calories, adjusts the amounts and drops any dish that uses something you do not have. It uses AI, which is [optional](#ai-is-optional), and needs [your own copy](#set-up-your-own-copy) of the service
+- If you ate something else, **I ate something else** swaps the planned dish for what you had
 - The scanner adds one product after another without closing the camera
 - The plan can be viewed by day, by meal or by month
 - Charts show each day's total next to your goal, and the calories you burned
@@ -107,7 +108,7 @@ You need Node.js 22 or later and Python 3.
 node web/servidor_sync.mjs
 ```
 
-Open `http://127.0.0.1:8780/index.html?dev`, or `http://127.0.0.1:8780/dos` to see two phones side by side. Run the tests with `node app/test.mjs`, `node web/test_sync.mjs`, `node web/test_pantallas.mjs` and `node web/test_casos.mjs`. The last two open the app in Chrome or Edge. `node web/capturas.mjs` rebuilds the screenshots.
+Open `http://127.0.0.1:8780/index.html?dev`, or `http://127.0.0.1:8780/dos` to see two phones side by side. Run the tests with `node app/test.mjs`, `node app/test_en.mjs`, `node web/test_sync.mjs`, `node web/test_pantallas.mjs` and `node web/test_casos.mjs`. The last two open the app in Chrome or Edge. `node web/capturas.mjs` rebuilds the screenshots, and `node web/capturas.mjs docs/img/en/en en` the ones in this page.
 
 To build the APK, install a JDK, Android build-tools 35 and platform 35, then run `python android/armar_apk.py https://your-project.pages.dev`. Use the address of [your own copy](#set-up-your-own-copy). Without it, the APK cannot connect phones, read receipt photos or propose dishes. The first run creates a signing key in `~/.android/alforja`. Back it up, because Android rejects updates signed with a different key.
 

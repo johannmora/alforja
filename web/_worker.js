@@ -49,15 +49,32 @@ Escribe cada preparación así, sin nada antes ni después:
 NOMBRE: nombre
 ALIMENTOS: nombre exacto = cantidad; nombre exacto = cantidad
 PASOS: paso | paso | paso`;
+// El mismo pedido para quien usa la app en inglés
+const COME={des:'breakfast',col:'a light snack between meals',alm:'lunch',onc:'tea, the Chilean evening meal of tea and bread',cen:'dinner'};
+const PREPE=(m,l,no,t,ac=l.some(x=>/(?<!\b(in|with|without|no) (\w+ )?)\boils?\b/.test(llano(x[0]))))=>`You are a home cook. Suggest 4 different dishes for ${COME[m]}, for one person, using only these foods available at home:
+${l.map(x=>`- ${x[0]}: ${Math.round(x[1])} ${x[2]}`).join('\n')}
+
+Rules:
+- Use only foods from the list, with the exact name from the list. You may also use water, tea, salt and dried seasonings, which are not written down.
+- Every food you name in the steps must be in FOODS${ac?', including oil':''}.
+${ac?'':'- There is no oil in this home. Do not use it or name it. Cook in a non-stick pan, in the oven or boiled.\n'}- Quantities are in grams or ml, never in units, and refer to the food as it appears in the list (already cooked if it says cooked). One egg weighs 50.
+${t?`- Each dish should come close to ${t[0]} kcal, with ${t[1]} g of protein, ${t[2]} g of carbs and ${t[3]} g of fat in total. Choose the foods and quantities for that, kcal and protein first.\n${ac?'- Oil goes only in savory dishes. Never with oats, yogurt, milk or fruit.\n':''}`:''}- Normal portions for one person. From 1 to 7 foods per dish. You do not have to use everything.
+- Simple home cooking, with foods that go well together and suit ${COME[m]}.
+- Short name in English, with no advertising adjectives.
+- From 2 to 5 short steps, in the imperative (cut, mash, cook, serve). If the food says cooked or boiled, start by cooking it.${no.length?`\n- Do not repeat these: ${no.join('; ')}.`:''}
+Write each dish like this, with nothing before or after:
+NAME: name
+FOODS: exact name = quantity; exact name = quantity
+STEPS: step | step | step`;
 const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 // Lo que el modelo puede usar sin que esté en la lista. Si lo anota con cantidad, se ignora
-const LIBRE=/^(sal|agua|te|pimienta|oregano|comino|merken|aji de color|paprika|canela|laurel|tomillo|romero|curcuma|condimentos|especias)( (de mar|fina|caliente|hervida|negra|molida|secos?))*$/;
+const LIBRE=/^(sal|agua|te|pimienta|oregano|comino|merken|aji de color|paprika|canela|laurel|tomillo|romero|curcuma|condimentos|especias)( (de mar|fina|caliente|hervida|negra|molida|secos?))*$/,LIBRE_EN=/^((sea|fine|hot|boiling|black|ground|dried|dry) )*(salt|water|tea|pepper|oregano|cumin|merken|paprika|cinnamon|bay lea(f|ves)|thyme|rosemary|turmeric|seasonings?|spices?|herbs?)( powder)?$/;
 // Lee la respuesta. Descarta la preparación que use algo que no está en la lista
-const leePrep=(t,l)=>{const N=l.map(x=>llano(x[0])),campo=(b,k)=>lin(b.match(new RegExp('(?:^|\\n)[\\s*#-]*'+k+'[\\s*]*:[\\s*]*([^\\n]+)','i'))?.[1],2e3);
-return t.split(/\n(?=[\s*#\d.-]*NOMBRE)/i).map(b=>{b=b.replace(/^[\s*#\d.-]+(?=NOMBRE)/i,'');const n=lin(campo(b,'NOMBRE').replace(/\*/g,''),80),i=campo(b,'ALIMENTOS').split(';').filter(x=>x.trim()).map(x=>{const m=x.match(/^(.+?)\s*[=:]\s*(\d+(?:[.,]\d+)?)\s*(?:g|gr|ml)?\.?\s*$/i);const j=m?N.indexOf(llano(m[1])):-1;return m?j<0&&LIBRE.test(llano(m[1]))?null:[j+1,+m[2].replace(',','.')]:N.includes(llano(x.split(/[=:]/)[0]))?[0,0]:null}).filter(Boolean),p=campo(b,'PASOS').split('|').map(x=>lin(x,240)).filter(Boolean);return{n,i,p}}).filter(x=>x.n&&x.p.length&&x.i.length&&x.i.length<13&&x.i.every(([j,g])=>j>0&&g>0)).slice(0,5)};
+const leePrep=(t,l,en)=>{const[KN,KA,KP]=en?['NAME','FOODS','STEPS']:['NOMBRE','ALIMENTOS','PASOS'],LI=en?LIBRE_EN:LIBRE,N=l.map(x=>llano(x[0])),campo=(b,k)=>lin(b.match(new RegExp('(?:^|\\n)[\\s*#-]*'+k+'[\\s*]*:[\\s*]*([^\\n]+)','i'))?.[1],2e3);
+return t.split(new RegExp(`\\n(?=[\\s*#\\d.-]*${KN})`,'i')).map(b=>{b=b.replace(new RegExp(`^[\\s*#\\d.-]+(?=${KN})`,'i'),'');const n=lin(campo(b,KN).replace(/\*/g,''),80),i=campo(b,KA).split(';').filter(x=>x.trim()).map(x=>{const m=x.match(/^(.+?)\s*[=:]\s*(\d+(?:[.,]\d+)?)\s*(?:g|gr|ml)?\.?\s*$/i);const j=m?N.indexOf(llano(m[1])):-1;return m?j<0&&LI.test(llano(m[1]))?null:[j+1,+m[2].replace(',','.')]:N.includes(llano(x.split(/[=:]/)[0]))?[0,0]:null}).filter(Boolean),p=campo(b,KP).split('|').map(x=>lin(x,240)).filter(Boolean);return{n,i,p}}).filter(x=>x.n&&x.p.length&&x.i.length&&x.i.length<13&&x.i.every(([j,g])=>j>0&&g>0)).slice(0,5)};
 export const propone=async(o,env,dia=Math.floor(Date.now()/864e5))=>{const l=Array.isArray(o?.l)&&o.l.length<=60?o.l.map(x=>Array.isArray(x)&&lin(x[0],80)&&x[1]>0&&x[1]<=1e6?[lin(x[0],80),x[1],x[2]==='ml'?'ml':'g']:null):[];if(!Object.hasOwn(COM,o?.m)||l.length<2||l.includes(null)||!txt(o.c,20,30)||!txt(o.k,40,50))return[400,{e:'formato'}];if(!env.AI)return[503,{e:'ia'}];
-const no=(Array.isArray(o.no)?o.no:[]).slice(-12).map(x=>lin(x,80)).filter(Boolean),me=Array.isArray(o.t)&&o.t.length===4&&o.t.every(x=>Number.isFinite(x)&&x>=0&&x<=1e4)?o.t.map(Math.round):null,[c,t]=await conIA(o,env,'uso_ideas',+env.MAX_IDEAS||IDEAS,dia,{messages:[{role:'user',content:PREP(o.m,l,no,me)}],max_tokens:1800,temperature:.7});if(c!==200)return[c,t];
-const r=leePrep(t,l);return r.length?[200,{r}]:[502,{e:'ia'}]};
+const en=o.i==='en',no=(Array.isArray(o.no)?o.no:[]).slice(-12).map(x=>lin(x,80)).filter(Boolean),me=Array.isArray(o.t)&&o.t.length===4&&o.t.every(x=>Number.isFinite(x)&&x>=0&&x<=1e4)?o.t.map(Math.round):null,[c,t]=await conIA(o,env,'uso_ideas',+env.MAX_IDEAS||IDEAS,dia,{messages:[{role:'user',content:(en?PREPE:PREP)(o.m,l,no,me)}],max_tokens:1800,temperature:.7});if(c!==200)return[c,t];
+const r=leePrep(t,l,en);return r.length?[200,{r}]:[502,{e:'ia'}]};
 
 // Pide algo al modelo por una casa vigente, dentro del tope diario de su tabla. Devuelve [200, texto] o el error
 const conIA=async(o,env,tabla,max,dia,q)=>{if((await env.DB.prepare('SELECT tok FROM casas WHERE id=?1').bind(o.c).first())?.tok!==await sha(o.k))return[404,{e:'casa'}];

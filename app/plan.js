@@ -1,5 +1,6 @@
 // Menú y porciones para una o dos personas, sin interfaz. Se prueba con: node test.mjs
 import{CAT,calc,sum,cleanFood}from'./lib.js';
+import{EN,$u,$c,$n}from'./idioma.js';
 // Pasos de una preparación
 const pasos=l=>(Array.isArray(l)?l:[]).filter(x=>typeof x==='string'&&x.trim()).slice(0,8).map(x=>x.trim().slice(0,240));
 const POR=Object.fromEntries(CAT.map(x=>[x.n,x]));
@@ -61,18 +62,21 @@ export const deCombo=c=>({id:'c:'+c.id,n:c.n,t:[],ings:c.items.map(x=>{const z=1
 
 // Preparación que propone la inteligencia artificial, con los alimentos de l: [{f, g}], g lo que hay. No pasa si usa algo que no está en l o si sus pasos nombran un alimento que no lleva
 const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),VAGAS=/^(pechuga|lomo|posta|molida|magra|cocid|crud|enter|blanc|natural|azucar|agua|escurrid|conserva|descremad|semidescremad|oliva|hojuelas|griego|molde|integral|salsa|verdes|polvo|suero|casero|clara|grasa|unidad|marca|light|seco|laminad|rallad|picad|molid|fresc|congelad)/,
+// Lo mismo para los nombres y pasos en inglés
+VAGE=/^(breast|loin|round|ground|lean|cooked|boiled|raw|whole|white|natural|plain|sugar|water|drained|canned|skim|low|semi|olive|rolled|roll|greek|sliced|wheat|sauce|green|black|sweet|powder|whey|protein|homemade|pound|fat|unit|brand|light|dry|dried|flour|grated|chopped|minced|fresh|frozen|free|and|with|without|for|the|in|no)$/,DOBE=/^(mix|mixture|paste|cream|tortilla|puree|mash|soup|salad|toast|smoothie|broth|batter)$/,
+uno=w=>w.replace(/ies$/,'y').replace(/(o|x|ch|sh|ss)es$/,'$1').replace(/([^s])s$/,'$1'),simple=s=>EN?llano(s).replace(/yoghurt/g,'yogurt').replace(/[a-zñ]+/g,uno):llano(s).replace(/yogurt/g,'yogur'),
 // También son un verbo o un plato (mezcla, pasa por la sartén, tortilla de papa): no bastan para saber que se usa el alimento
 DOBLES=/^(mezcla|mix|pasa|crema|tortilla|pure|sopa|ensalada|tostada|batido|caldo)s?$/;
-const claves=n=>{const p=llano(n).replace(/yogurt/g,'yogur').split(/[^a-zñ]+/).filter((w,i)=>w.length>3&&!VAGAS.test(w)&&(w!=='aceite'||!i)),u=p.filter(w=>!DOBLES.test(w)).map(w=>w.replace(/e?s$/,''));return u.length?u.includes('quesillo')?[...u,'queso']:u:p};
+const claves=n=>{if(EN){const t=simple($n(n)),p=t.split(/[^a-zñ]+/).filter(w=>w.length>2&&!VAGE.test(w)&&(w!=='oil'||!/\b(in|with|without|no) (\w+ )?oil/.test(t))),u=p.filter(w=>!DOBE.test(w));return u.length?u:p}const p=llano(n).replace(/yogurt/g,'yogur').split(/[^a-zñ]+/).filter((w,i)=>w.length>3&&!VAGAS.test(w)&&(w!=='aceite'||!i)),u=p.filter(w=>!DOBLES.test(w)).map(w=>w.replace(/e?s$/,''));return u.length?u.includes('quesillo')?[...u,'queso']:u:p};
 // Qué tan lejos queda un plato de lo que falta para esa comida. Pesan más las kcal y la proteína que falta
 export const lejos=(m,t)=>2*Math.abs(m.k-t.k)/Math.max(100,t.k)+(m.p<t.p?1.5:.3)*Math.abs(m.p-t.p)/Math.max(15,t.p)+.5*Math.abs(m.c-t.c)/Math.max(20,t.c)+.5*Math.abs(m.f-t.f)/Math.max(10,t.f);
 // Mueve cada cantidad entre 0,6 y 1,6 veces la propuesta, sin pasar de lo que hay, para acercar el plato a esa meta
 const cuadra=(ings,t,hay)=>{const o=ings.map(x=>x.g);for(let n=0;n<200;n++){let e=lejos(aporte(ings),t)-1e-6,q=null;ings.forEach((x,i)=>{for(const g of[x.g-x.s,x.g+x.s]){if(g<Math.max(x.s,o[i]*.6)||g>Math.min(600,hay[i],o[i]*1.6))continue;const y=lejos(aporte(ings.map((z,j)=>j===i?{...z,g}:z)),t);if(y<e){e=y;q=[i,g]}}});if(!q)break;ings[q[0]]={...ings[q[0]],g:q[1]}}return ings};
 export const dePropuesta=(r,l,meta)=>{const n=String(r?.n||'').trim().slice(0,80),t=new Map;for(const[j,g]of Array.isArray(r?.i)?r.i:[]){if(!l[j-1]||!(g>0)||t.has(j))return null;t.set(j,g)}
-const pa=pasos(r?.p),dice=llano([n,...pa].join(' ')).replace(/yogurt/g,'yogur'),usa=[...t.keys()].map(j=>claves(l[j-1].f.n)).flat(),resto=[...t.keys()].reduce((s,j)=>s.replaceAll(llano(l[j-1].f.n).replace(/yogurt/g,'yogur'),' '),dice);
+const pa=pasos(r?.p),dice=simple([n,...pa].join(' ')),usa=[...t.keys()].map(j=>claves(l[j-1].f.n)).flat(),resto=[...t.keys()].reduce((s,j)=>s.replaceAll(simple($n(l[j-1].f.n)),' '),dice);
 // Un chorrito de aceite que solo está en los pasos se anota, para que sus kcal cuenten. Cualquier otro alimento sin anotar descarta la preparación
-for(const[j,x]of l.entries()){if(t.has(j+1))continue;const w=claves(x.f.n).find(w=>!usa.includes(w)&&new RegExp(`\\b${w}(e?s)?\\b`).test(resto));if(w==='aceite'){t.set(j+1,5);usa.push(w)}else if(w)return null}
-const ings=[...t].map(([j,g])=>{const{f,g:hay}=l[j-1],s=PASO[f.n]<=hay?PASO[f.n]:Math.min(g,hay)<20?1:5;return{f:cleanFood(f),r:'',g:Math.min(600,Math.max(s,Math[g>=hay?'floor':'round'](Math.min(g,hay)/s)*s)),s,mx:Math.floor(hay*100)/100}});if(meta)cuadra(ings,meta,[...t.keys()].map(j=>l[j-1].g));const k=aporte(ings).k,min=x=>l.reduce((s,y)=>s.replaceAll(y.f.n,y.f.n.toLowerCase()),x).replace(/^\p{L}/u,c=>c.toUpperCase());return n&&pa.length&&ings.length&&k>=30&&k<=1800?{n,ings,pa:pa.map(min)}:null};
+for(const[j,x]of l.entries()){if(t.has(j+1))continue;const w=claves(x.f.n).find(w=>!usa.includes(w)&&new RegExp(`\\b${w}(e?s)?\\b`).test(resto));if(w===(EN?'oil':'aceite')){t.set(j+1,5);usa.push(w)}else if(w)return null}
+const ings=[...t].map(([j,g])=>{const{f,g:hay}=l[j-1],s=PASO[f.n]<=hay?PASO[f.n]:Math.min(g,hay)<20?1:5;return{f:cleanFood(f),r:'',g:Math.min(600,Math.max(s,Math[g>=hay?'floor':'round'](Math.min(g,hay)/s)*s)),s,mx:Math.floor(hay*100)/100}});if(meta)cuadra(ings,meta,[...t.keys()].map(j=>l[j-1].g));const k=aporte(ings).k,min=x=>l.reduce((s,y)=>s.replaceAll($n(y.f.n),$n(y.f.n).toLowerCase()),x).replace(/^\p{L}/u,c=>c.toUpperCase());return n&&pa.length&&ings.length&&k>=30&&k<=1800?{n,ings,pa:pa.map(min)}:null};
 
 // Comidas que se repiten. dias: [{d, items}] de una misma comida, del más reciente al más antiguo.
 // Dos días son la misma comida si comparten al menos el 60 % de los alimentos. Devuelve el día más reciente de cada grupo y cuántos días suma
@@ -116,7 +120,7 @@ export const cocinar=platos=>{const t={};platos.flat().forEach(x=>{const c=CRUDO
 
 // Gramos en medida casera (2 huevos, ½ taza), solo si calza con enteros o medios. Si no, devuelve vacío y se muestran los gramos
 const plural=w=>/ón$/.test(w)?w.slice(0,-2)+'ones':/[aeiouáéíóú]$/i.test(w)?w+'s':w+'es';
-export const medida=(f,g)=>{for(const p of[...(f.por||[]),...(POR[f.n]?.por||[])]){if(!(p.g>1)||p.n==='media'||!/^[a-záéíóúñü ]+$/i.test(p.n))continue;const q=Math.round(g/p.g*2)/2;if(q<.5||q>12||Math.abs(q*p.g-g)>g*.05)continue;const n=p.n.replace(/^unidad( mediana)?/,f.n.split(/[ ,]/)[0].toLowerCase()),e=Math.floor(q);return`${e||''}${q%1?'½':''} ${q>1?n.split(' ').map(plural).join(' '):n}`}return''};
+export const medida=(f,g)=>{for(const p of[...(f.por||[]),...(POR[f.n]?.por||[])]){if(!(p.g>1)||p.n==='media'||!/^[a-záéíóúñü ]+$/i.test(p.n))continue;const q=Math.round(g/p.g*2)/2;if(q<.5||q>12||Math.abs(q*p.g-g)>g*.05)continue;if(EN){const e=Math.floor(q);return`${e||''}${q%1?'½':''} ${/^unidad/.test(p.n)?$c(f.n,q>1?2:1):$u(p.n,q>1?2:1)}`}const n=p.n.replace(/^unidad( mediana)?/,f.n.split(/[ ,]/)[0].toLowerCase()),e=Math.floor(q);return`${e||''}${q%1?'½':''} ${q>1?n.split(' ').map(plural).join(' '):n}`}return''};
 
 // Validación del menú que llega en un respaldo
 const id=x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x),ref=x=>typeof x==='string'&&/^(h\d{1,3}|[rcx]:[\w-]{1,64}|u:\d{4}-\d\d-\d\d:[\w-]{1,20})$/.test(x),TT=['dos','once','cena'],nn=(x,m)=>typeof x==='number'&&x>=0&&x<=m;

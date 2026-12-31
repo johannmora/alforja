@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: 24
       - name: Unit tests
-        run: node test.mjs
+        run: node test.mjs && node test_en.mjs
         working-directory: app
       - name: Sync tests
         run: node web/test_sync.mjs

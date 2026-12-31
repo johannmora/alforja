@@ -4,7 +4,7 @@ Requiere el SDK de Android (build-tools 35, platform 35) y un JDK 11 o superior.
 La llave de firma vive en ~/.android/alforja y se crea la primera vez. Respáldala: sin ella no hay actualizaciones."""
 import os,re,sys,subprocess,shutil,secrets,zipfile,pathlib,tempfile
 A=pathlib.Path(__file__).resolve().parent;APP=A.parent/'app';H=pathlib.Path.home()
-V=(12,'1.5')  # subir los dos en cada versión nueva
+V=(13,'1.6')  # subir los dos en cada versión nueva
 test='prueba' in sys.argv
 srv=next((x.rstrip('/') for x in sys.argv[1:] if '://' in x),'')
 if srv and not re.fullmatch(r'https://[a-z0-9.-]+',srv):sys.exit('La dirección debe ser como https://tu-proyecto.pages.dev, sin nada después')
@@ -19,7 +19,7 @@ try:
     res=T/'res';shutil.copytree(A/'res',res);(res/'drawable-nodpi').mkdir(exist_ok=True);shutil.copy(APP/'icons/maskable-512.png',res/'drawable-nodpi/logo.png')
     for d in list(res.iterdir()):
         if not any(d.iterdir()):d.rmdir()
-    as_=T/'assets';shutil.copytree(APP,as_,ignore=shutil.ignore_patterns('test.mjs','package.json','sw.js','__pycache__'))
+    as_=T/'assets';shutil.copytree(APP,as_,ignore=shutil.ignore_patterns('test.mjs','test_en.mjs','package.json','sw.js','__pycache__'))
     if srv:
         for f,a,b in(('app.js',"const SERVIDOR='';",f"const SERVIDOR='{srv}';"),('index.html',"connect-src 'self'",f"connect-src 'self' {srv}")):
             t=(as_/f).read_text(encoding='utf-8')

@@ -1,5 +1,6 @@
 // Comida casa y compras, sin interfaz. Se prueba con: node test.mjs
 import{CAT,fold,f0,f1}from'./lib.js';
+import{EN,$u}from'./idioma.js';
 export const SECC=['Carnes y pescados','Refrigerados','Verduras y frutas','Panadería','Despensa','Otros'];
 
 // Productos que se compran para las comidas de la app. La clave no se cambia, porque identifica el stock ya guardado.
@@ -88,12 +89,12 @@ if(f.rec?.ings?.length){const w=f.rec.cooked>0?f.rec.cooked:f.rec.ings.reduce((a
 const p=busca(f);if(p){pon(p,f.n,f.u,g);return N}
 const b=USA.get(f.n);if(b)pon(b[0],PID[b[0]].n,PID[b[0]].u,g*b[1]);else pon(slug(f.n,f.b),f.n,f.u,g);return N};
 
-const mult=/[aeiouáéíóú]$/i,plu=(w,n)=>n===1?w:mult.test(w)?w+'s':w.replace(/ón$/,'on')+'es';
+const mult=/[aeiouáéíóú]$/i,plu=(w,n)=>EN?$u(w,n):n===1?w:mult.test(w)?w+'s':w.replace(/ón$/,'on')+'es';
 // Cantidad para leer: unidades si se cuenta por unidad, kilos o litros desde 1.000
-export const cant=(p,g)=>p.pz?`${f1(Math.round(g/p.pz*2)/2)} un.`:g>=1000?`${f1(g/1000)} ${p.u==='ml'?'L':'kg'}`:`${f0(g)} ${p.u}`;
-export const formato=(p,g=p.fm)=>`${p.fl||'paquete'}${p.pz&&g===p.pz?'':' de '+cant(p,g)}`;
+export const cant=(p,g)=>p.pz?`${f1(Math.round(g/p.pz*2)/2)} ${EN?Math.round(g/p.pz*2)===2?'pc':'pcs':'un.'}`:g>=1000?`${f1(g/1000)} ${p.u==='ml'?'L':'kg'}`:`${f0(g)} ${p.u}`;
+export const formato=(p,g=p.fm)=>EN?`${p.pz&&g===p.pz?'':cant(p,g)+' '}${$u(p.fl||'paquete')}`:`${p.fl||'paquete'}${p.pz&&g===p.pz?'':' de '+cant(p,g)}`;
 // Lo mismo, en envases cuando calza: 2 bandejas de 500 g
-export const envases=(p,g)=>{const n=p.fm&&p.fl?g/p.fm:0;return n>=1&&Math.abs(n-Math.round(n))<.01?`${f0(n)} ${plu(p.fl,Math.round(n))}${p.pz===p.fm?'':' de '+cant(p,p.fm)}`:cant(p,g)};
+export const envases=(p,g)=>{const n=p.fm&&p.fl?g/p.fm:0;return n>=1&&Math.abs(n-Math.round(n))<.01?`${f0(n)} ${plu(p.fl,Math.round(n))}${p.pz===p.fm?'':(EN?' of ':' de ')+cant(p,p.fm)}`:cant(p,g)};
 // Cuánto comprar para cubrir lo que falta, según cómo se vende
 export const compra=(p,g)=>{const m=p.fm||p.pz||(g===1?1000:100);return Math.max(1,Math.ceil(g/m-(p.pz&&!p.fl?.15:.03)))*m};
 export const falta=(g,hay,p)=>g-hay>Math.max(2,g*.03,p?.pz&&!p.fl?p.pz*.15:0)?g-hay:0;

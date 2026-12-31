@@ -140,7 +140,7 @@ public class Main extends Activity {
 
   @Override public void onRequestPermissionsResult(int c, String[] p, int[] g) {
     boolean si = g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED;
-    if (c == FOTO) { if (si) foto(); else { elegida(null); android.widget.Toast.makeText(this, "Permite la cámara en los ajustes del teléfono, o elige una foto guardada", 1).show(); } }
+    if (c == FOTO) { if (si) foto(); else { elegida(null); android.widget.Toast.makeText(this, "es".equals(java.util.Locale.getDefault().getLanguage()) ? "Permite la cámara en los ajustes del teléfono, o elige una foto guardada" : "Allow the camera in your phone settings, or choose a saved photo", 1).show(); } }
     if (c != CAM || cam == null) return;
     if (si) grant(cam); else cam.deny();
     cam = null;

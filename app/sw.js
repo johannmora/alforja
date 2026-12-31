@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que abra sin internet. web/armar_web.py cambia V por una huella de los archivos, así cada versión reemplaza a la anterior
-const V='alforja-dev',F=['./','app.css','app.js','lib.js','plan.js','casa.js','boleta.js','sync.js','scan.js','manifest.webmanifest','icons/logo.svg','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
+const V='alforja-dev',F=['./','app.css','app.js','lib.js','plan.js','casa.js','boleta.js','sync.js','scan.js','idioma.js','en.js','manifest.webmanifest','icons/logo.svg','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'}))))));
 // La versión nueva espera a que la persona la acepte o cierre la app
 self.addEventListener('message',e=>{if(e.data==='activa')self.skipWaiting()});
