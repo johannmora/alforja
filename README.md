@@ -22,9 +22,15 @@ The screenshots use sample data.
 - Scan a barcode, search Open Food Facts, or keep your own foods and recipes
 - Track what you have at home and get a shopping list for the menu
 - Load a supermarket receipt from a PDF or a photo
-- Ask an AI model for dishes you can cook with what you have at home
+- Ask an AI model for dishes you can cook with what you have at home, if you want to use AI
 - Connect two phones that share the menu, recipes, stock and shopping list
 - Log weight, exercise, water and progress photos, with charts by day or week
+
+## AI is optional
+
+Alforja respects your right to a 100% AI-free experience. Two features use AI, dishes from your stock and receipt photos. They run only when you ask for them, and one switch in **Perfil** turns both off.
+
+With AI off, Alforja sends nothing to an AI model and hides both features. Receipts still load from a PDF, and planning, logging, scanning, shopping lists and connected phones work the same.
 
 ## Scan a supermarket receipt
 
@@ -49,7 +55,7 @@ The menu then takes ingredients from that stock, and the shopping list shows onl
 </p>
 
 - **¿Qué como?** suggests meals for the calories and protein you have left, starting with what you eat often. It works for today or any planned day
-- **Crear con lo que hay en Casa** proposes up to three dishes from your stock, with steps. Alforja works out the calories and drops any dish that uses something you do not have. It needs [your own copy](#set-up-your-own-copy) of the service
+- **Crear con lo que hay en Casa** proposes up to three dishes from your stock, with steps. It takes into account the calories and macros you have left for that meal. Alforja works out the calories, adjusts the amounts and drops any dish that uses something you do not have. It uses AI, which is [optional](#ai-is-optional), and needs [your own copy](#set-up-your-own-copy) of the service
 - If you ate something else, **Comí otra cosa** swaps the planned dish for what you had
 - The scanner adds one product after another without closing the camera
 - The plan can be viewed by day, by meal or by month
@@ -66,7 +72,7 @@ Meals, weight and photos stay in the phone's storage. Alforja has no ads or trac
 | Product search and barcode | The name or code goes to Open Food Facts |
 | Receipt as PDF | Nothing |
 | Receipt as photo | The photo goes to Cloudflare Workers AI. Your copy of the service does not store it. The app asks for permission the first time and leaves an encrypted copy of your menu, recipes, stock, shopping list and daily totals there, which you can delete |
-| Dishes from your stock | The foods you have, their amounts and which meal it is go to Cloudflare Workers AI. Your copy of the service does not store them. The app asks for permission the first time and leaves the same encrypted copy as receipt photos |
+| Dishes from your stock | The foods you have, their amounts, which meal it is and the calories and macros left for it go to Cloudflare Workers AI. Your copy of the service does not store them. The app asks for permission the first time and leaves the same encrypted copy as receipt photos |
 | Connected phones | Menu, recipes, stock, shopping list, and daily calories and protein, encrypted on the phone. Anyone holding the invitation can read them. The service sees how many records there are, their size and when they sync |
 
 ## Folders
@@ -86,7 +92,7 @@ You need Node.js 22 or later and Python 3.
 node web/servidor_sync.mjs
 ```
 
-Open `http://127.0.0.1:8780/index.html?dev`, or `http://127.0.0.1:8780/dos` to see two phones side by side. Run the tests with `node app/test.mjs`, `node web/test_sync.mjs` and `node web/test_pantallas.mjs`. The last one opens the app in Chrome or Edge. `node web/capturas.mjs` rebuilds the screenshots.
+Open `http://127.0.0.1:8780/index.html?dev`, or `http://127.0.0.1:8780/dos` to see two phones side by side. Run the tests with `node app/test.mjs`, `node web/test_sync.mjs`, `node web/test_pantallas.mjs` and `node web/test_casos.mjs`. The last two open the app in Chrome or Edge. `node web/capturas.mjs` rebuilds the screenshots.
 
 To build the APK, install a JDK, Android build-tools 35 and platform 35, then run `python android/armar_apk.py https://your-project.pages.dev`. Use the address of your own copy from the next section. Without it, the APK cannot connect phones, read receipt photos or propose dishes. The first run creates a signing key in `~/.android/alforja`. Back it up, because Android rejects updates signed with a different key.
 

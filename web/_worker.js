@@ -31,16 +31,16 @@ const PIDE='Transcribe esta boleta de supermercado chilena. Copia cada línea im
 export const leeFoto=async(o,env,dia=Math.floor(Date.now()/864e5))=>{if(typeof o?.f!=='string'||o.f.length>MAX_CUERPO||!/^data:image\/jpeg;base64,[\w+/]{100,}={0,2}$/.test(o.f)||!txt(o.c,20,30)||!txt(o.k,40,50))return[400,{e:'formato'}];if(!env.AI)return[503,{e:'ia'}];
 const[c,t]=await conIA(o,env,'uso',+env.MAX_FOTOS||FOTOS,dia,{messages:[{role:'user',content:[{type:'text',text:PIDE},{type:'image_url',image_url:{url:o.f}}]}],max_tokens:3000,temperature:0});return c===200?[200,{t:t.slice(0,2e4)}]:[c,t]};
 
-// Propone preparaciones con los alimentos de una casa. Recibe solo nombres y cantidades, y no los guarda. Las kcal las calcula el teléfono
+// Propone preparaciones con los alimentos de una casa. Recibe nombres, cantidades y, si vienen, las kcal y macros que faltan para esa comida. No los guarda. Las kcal las calcula el teléfono
 const COM={des:'el desayuno',col:'un snack liviano entre comidas',alm:'el almuerzo',onc:'la once, que es la comida chilena de la tarde con té y pan',cen:'la cena'},lin=(x,n)=>typeof x==='string'?x.replace(/\s+/g,' ').trim().slice(0,n):'';
-const PREP=(m,l,no)=>`Eres cocinero en una casa chilena. Propón 4 preparaciones distintas para ${COM[m]}, para una persona, usando solo estos alimentos que hay en casa:
+const PREP=(m,l,no,t)=>`Eres cocinero en una casa chilena. Propón 4 preparaciones distintas para ${COM[m]}, para una persona, usando solo estos alimentos que hay en casa:
 ${l.map(x=>`- ${x[0]}: ${Math.round(x[1])} ${x[2]}`).join('\n')}
 
 Reglas:
 - Usa solo alimentos de la lista, con el nombre exacto de la lista. También puedes usar agua, té, sal y condimentos secos, que no se anotan.
 - Todo alimento que nombres en los pasos tiene que estar en ALIMENTOS, también el aceite.
 - Las cantidades van en gramos o ml, nunca en unidades, y son del alimento tal como aparece en la lista (ya cocido si dice cocido). Un huevo pesa 50.
-- Porciones normales para una persona. De 1 a 7 alimentos por preparación. No es obligatorio usar todo.
+${t?`- Cada preparación debe acercarse a ${t[0]} kcal, con ${t[1]} g de proteína, ${t[2]} g de carbohidratos y ${t[3]} g de grasas en total. Elige los alimentos y las cantidades para eso, primero por las kcal y la proteína.\n- El aceite va solo en preparaciones saladas. Nunca va con avena, yogur, leche ni fruta.\n`:''}- Porciones normales para una persona. De 1 a 7 alimentos por preparación. No es obligatorio usar todo.
 - Comidas caseras chilenas, que combinen bien y sean propias de ${COM[m]}.
 - Nombre corto en español de Chile, sin adjetivos de propaganda.
 - De 2 a 5 pasos breves, en imperativo de tú (corta, muele, cocina, sirve). Si el alimento dice cocido, parte por cocerlo.${no.length?`\n- No repitas estas: ${no.join('; ')}.`:''}
@@ -55,7 +55,7 @@ const LIBRE=/^(sal|agua|te|pimienta|oregano|comino|merken|aji de color|paprika|c
 const leePrep=(t,l)=>{const N=l.map(x=>llano(x[0])),campo=(b,k)=>lin(b.match(new RegExp('(?:^|\\n)[\\s*#-]*'+k+'[\\s*]*:[\\s*]*([^\\n]+)','i'))?.[1],2e3);
 return t.split(/\n(?=[\s*#\d.-]*NOMBRE)/i).map(b=>{b=b.replace(/^[\s*#\d.-]+(?=NOMBRE)/i,'');const n=lin(campo(b,'NOMBRE').replace(/\*/g,''),80),i=campo(b,'ALIMENTOS').split(';').filter(x=>x.trim()).map(x=>{const m=x.match(/^(.+?)\s*[=:]\s*(\d+(?:[.,]\d+)?)\s*(?:g|gr|ml)?\.?\s*$/i);const j=m?N.indexOf(llano(m[1])):-1;return m?j<0&&LIBRE.test(llano(m[1]))?null:[j+1,+m[2].replace(',','.')]:N.includes(llano(x.split(/[=:]/)[0]))?[0,0]:null}).filter(Boolean),p=campo(b,'PASOS').split('|').map(x=>lin(x,240)).filter(Boolean);return{n,i,p}}).filter(x=>x.n&&x.p.length&&x.i.length&&x.i.length<13&&x.i.every(([j,g])=>j>0&&g>0)).slice(0,5)};
 export const propone=async(o,env,dia=Math.floor(Date.now()/864e5))=>{const l=Array.isArray(o?.l)&&o.l.length<=60?o.l.map(x=>Array.isArray(x)&&lin(x[0],80)&&x[1]>0&&x[1]<=1e6?[lin(x[0],80),x[1],x[2]==='ml'?'ml':'g']:null):[];if(!Object.hasOwn(COM,o?.m)||l.length<2||l.includes(null)||!txt(o.c,20,30)||!txt(o.k,40,50))return[400,{e:'formato'}];if(!env.AI)return[503,{e:'ia'}];
-const no=(Array.isArray(o.no)?o.no:[]).slice(-12).map(x=>lin(x,80)).filter(Boolean),[c,t]=await conIA(o,env,'uso_ideas',+env.MAX_IDEAS||IDEAS,dia,{messages:[{role:'user',content:PREP(o.m,l,no)}],max_tokens:1800,temperature:.7});if(c!==200)return[c,t];
+const no=(Array.isArray(o.no)?o.no:[]).slice(-12).map(x=>lin(x,80)).filter(Boolean),me=Array.isArray(o.t)&&o.t.length===4&&o.t.every(x=>Number.isFinite(x)&&x>=0&&x<=1e4)?o.t.map(Math.round):null,[c,t]=await conIA(o,env,'uso_ideas',+env.MAX_IDEAS||IDEAS,dia,{messages:[{role:'user',content:PREP(o.m,l,no,me)}],max_tokens:1800,temperature:.7});if(c!==200)return[c,t];
 const r=leePrep(t,l);return r.length?[200,{r}]:[502,{e:'ia'}]};
 
 // Pide algo al modelo por una casa vigente, dentro del tope diario de su tabla. Devuelve [200, texto] o el error

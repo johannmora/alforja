@@ -23,6 +23,8 @@ jobs:
         run: node web/test_sync.mjs
       - name: Browser tests
         run: node web/test_pantallas.mjs
+      - name: Case tests
+        run: node web/test_casos.mjs
       - name: Web package
         run: python3 web/armar_web.py
       - name: Android package, signed with a throwaway key

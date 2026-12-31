@@ -57,18 +57,22 @@ Cazuela de pollo|alm|Pechuga de pollo cocida p130;Papa cocida c150;Choclo cocido
 export const deReceta=f=>({id:'r:'+f.id,n:f.n,t:[],ings:[{f,r:'',g:f.por[0].g,s:5}]});
 // Alimentos que se sirven por unidad o media unidad, como huevos y pan
 const PASO={};PLATOS.forEach(p=>p.ings.forEach(x=>{if(x.s>=25)PASO[x.f.n]=x.s}));
-export const deCombo=c=>({id:'c:'+c.id,n:c.n,t:[],ings:c.items.map(x=>{const z=100/x.g;return{f:{n:x.n,b:x.b,u:x.u,k:x.k*z,p:x.p*z,c:x.c*z,f:x.f*z},r:'',g:x.g,s:PASO[x.n]&&x.g%PASO[x.n]===0?PASO[x.n]:x.g<20?1:5}})});
+export const deCombo=c=>({id:'c:'+c.id,n:c.n,t:[],ings:c.items.map(x=>{const z=100/x.g;return{f:{n:x.n,b:x.b,u:x.u,k:x.k*z,p:x.p*z,c:x.c*z,f:x.f*z,...(x.fid?{fid:x.fid}:{})},r:'',g:x.g,s:PASO[x.n]&&x.g%PASO[x.n]===0?PASO[x.n]:x.g<20?1:5}})});
 
 // Preparación que propone la inteligencia artificial, con los alimentos de l: [{f, g}], g lo que hay. No pasa si usa algo que no está en l o si sus pasos nombran un alimento que no lleva
 const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),VAGAS=/^(pechuga|lomo|posta|molida|magra|cocid|crud|enter|blanc|natural|azucar|agua|escurrid|conserva|descremad|semidescremad|oliva|hojuelas|griego|molde|integral|salsa|verdes|polvo|suero|casero|clara|grasa|unidad|marca|light|seco|laminad|rallad|picad|molid|fresc|congelad)/,
 // También son un verbo o un plato (mezcla, pasa por la sartén, tortilla de papa): no bastan para saber que se usa el alimento
 DOBLES=/^(mezcla|mix|pasa|crema|tortilla|pure|sopa|ensalada|tostada|batido|caldo)s?$/;
 const claves=n=>{const p=llano(n).replace(/yogurt/g,'yogur').split(/[^a-zñ]+/).filter((w,i)=>w.length>3&&!VAGAS.test(w)&&(w!=='aceite'||!i)),u=p.filter(w=>!DOBLES.test(w)).map(w=>w.replace(/e?s$/,''));return u.length?u.includes('quesillo')?[...u,'queso']:u:p};
-export const dePropuesta=(r,l)=>{const n=String(r?.n||'').trim().slice(0,80),t=new Map;for(const[j,g]of Array.isArray(r?.i)?r.i:[]){if(!l[j-1]||!(g>0)||t.has(j))return null;t.set(j,g)}
+// Qué tan lejos queda un plato de lo que falta para esa comida. Pesan más las kcal y la proteína que falta
+export const lejos=(m,t)=>2*Math.abs(m.k-t.k)/Math.max(100,t.k)+(m.p<t.p?1.5:.3)*Math.abs(m.p-t.p)/Math.max(15,t.p)+.5*Math.abs(m.c-t.c)/Math.max(20,t.c)+.5*Math.abs(m.f-t.f)/Math.max(10,t.f);
+// Mueve cada cantidad entre 0,6 y 1,6 veces la propuesta, sin pasar de lo que hay, para acercar el plato a esa meta
+const cuadra=(ings,t,hay)=>{const o=ings.map(x=>x.g);for(let n=0;n<200;n++){let e=lejos(aporte(ings),t)-1e-6,q=null;ings.forEach((x,i)=>{for(const g of[x.g-x.s,x.g+x.s]){if(g<Math.max(x.s,o[i]*.6)||g>Math.min(600,hay[i],o[i]*1.6))continue;const y=lejos(aporte(ings.map((z,j)=>j===i?{...z,g}:z)),t);if(y<e){e=y;q=[i,g]}}});if(!q)break;ings[q[0]]={...ings[q[0]],g:q[1]}}return ings};
+export const dePropuesta=(r,l,meta)=>{const n=String(r?.n||'').trim().slice(0,80),t=new Map;for(const[j,g]of Array.isArray(r?.i)?r.i:[]){if(!l[j-1]||!(g>0)||t.has(j))return null;t.set(j,g)}
 const pa=pasos(r?.p),dice=llano([n,...pa].join(' ')).replace(/yogurt/g,'yogur'),usa=[...t.keys()].map(j=>claves(l[j-1].f.n)).flat(),resto=[...t.keys()].reduce((s,j)=>s.replaceAll(llano(l[j-1].f.n).replace(/yogurt/g,'yogur'),' '),dice);
 // Un chorrito de aceite que solo está en los pasos se anota, para que sus kcal cuenten. Cualquier otro alimento sin anotar descarta la preparación
 for(const[j,x]of l.entries()){if(t.has(j+1))continue;const w=claves(x.f.n).find(w=>!usa.includes(w)&&new RegExp(`\\b${w}(e?s)?\\b`).test(resto));if(w==='aceite'){t.set(j+1,5);usa.push(w)}else if(w)return null}
-const ings=[...t].map(([j,g])=>{const{f,g:hay}=l[j-1],s=PASO[f.n]||(g<20?1:5);return{f:cleanFood(f),r:'',g:Math.min(600,Math.max(s,Math[g>=hay?'floor':'round'](Math.min(g,hay)/s)*s)),s}}),k=aporte(ings).k;const min=x=>l.reduce((s,y)=>s.replaceAll(y.f.n,y.f.n.toLowerCase()),x).replace(/^\p{L}/u,c=>c.toUpperCase());return n&&pa.length&&ings.length&&k>=30&&k<=1800?{n,ings,pa:pa.map(min)}:null};
+const ings=[...t].map(([j,g])=>{const{f,g:hay}=l[j-1],s=PASO[f.n]<=hay?PASO[f.n]:Math.min(g,hay)<20?1:5;return{f:cleanFood(f),r:'',g:Math.min(600,Math.max(s,Math[g>=hay?'floor':'round'](Math.min(g,hay)/s)*s)),s,mx:Math.floor(hay*100)/100}});if(meta)cuadra(ings,meta,[...t.keys()].map(j=>l[j-1].g));const k=aporte(ings).k,min=x=>l.reduce((s,y)=>s.replaceAll(y.f.n,y.f.n.toLowerCase()),x).replace(/^\p{L}/u,c=>c.toUpperCase());return n&&pa.length&&ings.length&&k>=30&&k<=1800?{n,ings,pa:pa.map(min)}:null};
 
 // Comidas que se repiten. dias: [{d, items}] de una misma comida, del más reciente al más antiguo.
 // Dos días son la misma comida si comparten al menos el 60 % de los alimentos. Devuelve el día más reciente de cada grupo y cuántos días suma
@@ -80,10 +84,11 @@ export const fija=pl=>pl?.hab?{...pl,ings:pl.ings.map(x=>({...x,r:'='}))}:pl;
 
 const lim=(x,a,b)=>Math.min(b,Math.max(a,x)),red=(g,s,min=s)=>Math.max(min,Math.round(g/s)*s);
 export const aporte=l=>sum(l.map(x=>calc(x.f,x.g)));
-const esPrincipal=pl=>pl.ings.some(x=>x.r==='p');
+export const esPrincipal=pl=>pl.ings.some(x=>x.r==='p');
 // Topes de una porción servida, para no proponer platos que nadie comería
 const MIN_P=50,MAX_P=250,MIN_C=50,MAX_C=350;
-const escala=(pl,k)=>{const fijo=aporte(pl.ings.filter(x=>x.r==='=')).k,v=aporte(pl.ings.filter(x=>x.r!=='=')).k,z=v?lim((k-fijo)/v,.5,2):1;return pl.ings.map(x=>({f:x.f,g:x.r==='='?x.g:red(x.g*z,x.s)}))};
+const tope=x=>x.mx?Math.max(Math.min(x.s,x.mx),Math.floor(x.mx/x.s+1e-9)*x.s):1/0;
+const escala=(pl,k)=>{const fijo=aporte(pl.ings.filter(x=>x.r==='=')).k,v=aporte(pl.ings.filter(x=>x.r!=='=')).k,z=v?lim((k-fijo)/v,.5,2):1;return pl.ings.map(x=>({f:x.f,g:x.r==='='?x.g:Math.min(tope(x),red(x.g*z,x.s))}))};
 const resuelve=(pl,k,p)=>{const P=pl.ings.find(x=>x.r==='p'),C=pl.ings.find(x=>x.r==='c'),F=aporte(pl.ings.filter(x=>x.r==='=')),K=k-F.k,Q=p-F.p,a=[P.f.k/100,P.f.p/100],b=[C.f.k/100,C.f.p/100],D=a[0]*b[1]-b[0]*a[1];
 const mp=Math.max(MIN_P,P.g*.6);let x=lim(D?(K*b[1]-b[0]*Q)/D:P.g,mp,MAX_P),y=(K-x*a[0])/b[0];if(y<MIN_C){y=MIN_C;x=lim((K-y*b[0])/a[0],mp,x)}
 x=red(x,P.s);y=lim((K-x*a[0])/b[0],MIN_C,Math.min(MAX_C,C.g*2));y=red(y,C.s);return pl.ings.map(i=>({f:i.f,g:i===P?x:i===C?y:i.g}))};
@@ -116,8 +121,9 @@ export const medida=(f,g)=>{for(const p of[...(f.por||[]),...(POR[f.n]?.por||[])
 // Validación del menú que llega en un respaldo
 const id=x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x),ref=x=>typeof x==='string'&&/^(h\d{1,3}|[rcx]:[\w-]{1,64}|u:\d{4}-\d\d-\d\d:[\w-]{1,20})$/.test(x),TT=['dos','once','cena'],nn=(x,m)=>typeof x==='number'&&x>=0&&x<=m;
 // Contenido de un plato que viene de otro teléfono. a es quien lo come seguido, para mantener su cantidad
-export const cleanPlato=x=>{if(!x||typeof x!=='object'||!Array.isArray(x.ings)||!x.ings.length||x.ings.length>60)return null;const n=String(x.n||'').trim().slice(0,80),ings=x.ings.map(i=>{const f=cleanFood(i?.f);return f&&nn(i.g,2e4)&&i.g>0?{f,g:Math.round(i.g*100)/100,s:nn(i.s,500)&&i.s>0?i.s:5,r:/^[a-z=]{0,3}$/.test(i.r)?i.r:''}:null});return!n||ings.includes(null)?null:{n,ings,...(id(x.a)?{a:x.a}:{}),...(pasos(x.pa).length?{pa:pasos(x.pa)}:{})}};
-export const cleanSlot=s=>{if(!s||!id(s.id)||!ref(s.pl))return null;const x=cleanPlato(s.x);return{id:s.id,pl:s.pl,n:String(s.n||'').slice(0,80),...(x?{x}:{})}};
+export const cleanPlato=x=>{if(!x||typeof x!=='object'||!Array.isArray(x.ings)||!x.ings.length||x.ings.length>60)return null;const n=String(x.n||'').trim().slice(0,80),ings=x.ings.map(i=>{const f=cleanFood(i?.f);return f&&nn(i.g,2e4)&&i.g>0?{f,g:Math.round(i.g*100)/100,s:nn(i.s,500)&&i.s>0?i.s:5,r:/^[a-z=]{0,3}$/.test(i.r)?i.r:'',...(nn(i.mx,2e4)&&i.mx>0?{mx:i.mx}:{})}:null});return!n||ings.includes(null)?null:{n,ings,...(id(x.a)?{a:x.a}:{}),...(pasos(x.pa).length?{pa:pasos(x.pa)}:{})}};
+// ad: el plato se eligió cuando esa comida ya tenía algo comido, así que se suma en vez de darse por reemplazado
+export const cleanSlot=s=>{if(!s||!id(s.id)||!ref(s.pl))return null;const x=cleanPlato(s.x);return{id:s.id,pl:s.pl,n:String(s.n||'').slice(0,80),...(x?{x}:{}),...(s.ad?{ad:1}:{})}};
 const slot=s=>cleanSlot(s)?{...cleanSlot(s),...(s.su&&nn(s.su.k,1e4)&&nn(s.su.p,1e3)?{su:{k:s.su.k,p:s.su.p}}:{})}:null;
 const lista=(o,nulos)=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).slice(0,12).map(([k,v])=>[k,v===null&&nulos?null:slot(v)||undefined]).filter(([k,v])=>id(k)&&v!==undefined));
 export const cleanMenu=x=>({d:x.d,t:TT.includes(x.t)?x.t:'dos',m:lista(x.m),yo:{...(TT.includes(x.yo?.t)?{t:x.yo.t}:{}),m:lista(x.yo?.m,true)},...(x.ex&&nn(x.ex.k,1e4)&&nn(x.ex.p,1e3)?{ex:{k:x.ex.k,p:x.ex.p}}:{})});

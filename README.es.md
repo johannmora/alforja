@@ -22,9 +22,15 @@ Las capturas usan datos de ejemplo.
 - Escanear un código de barras, buscar en Open Food Facts o guardar tus propios alimentos y recetas
 - Llevar lo que tienes en casa y obtener la lista de compras del menú
 - Cargar una boleta de supermercado desde un PDF o una foto
-- Pedir preparaciones con lo que hay en casa, propuestas por una inteligencia artificial
+- Pedir preparaciones con lo que hay en casa, propuestas por una inteligencia artificial, si quieres usarla
 - Conectar dos teléfonos que comparten el menú, las recetas, lo que hay en casa y las compras
 - Registrar peso, ejercicio, agua y fotos de avance, con gráficos por día o por semana
+
+## La IA es opcional
+
+Alforja respeta tu derecho a una experiencia 100 % sin IA. Dos funciones usan inteligencia artificial, las preparaciones con lo que hay en casa y la foto de la boleta. Funcionan solo cuando las pides, y un interruptor en **Perfil** apaga las dos.
+
+Con la IA apagada, Alforja no envía nada a una inteligencia artificial y oculta ambas funciones. La boleta se carga desde un PDF, y planificar, registrar, escanear, armar las compras y conectar teléfonos funciona igual.
 
 ## Lee una boleta de supermercado
 
@@ -49,7 +55,7 @@ El menú descuenta los ingredientes de Casa, y la lista de compras muestra solo 
 </p>
 
 - **¿Qué como?** sugiere comidas para las calorías y la proteína que te quedan, y parte por lo que comes seguido. Sirve para hoy o para cualquier día del plan
-- **Crear con lo que hay en Casa** propone hasta tres preparaciones con sus pasos. Alforja calcula las calorías y descarta las que usan algo que no tienes. Necesita [tu propia copia](#configura-tu-propia-copia) del servicio
+- **Crear con lo que hay en Casa** propone hasta tres preparaciones con sus pasos. Considera las calorías y los macros que te quedan para esa comida. Alforja calcula las calorías, ajusta las cantidades y descarta las que usan algo que no tienes. Usa IA, que es [opcional](#la-ia-es-opcional), y necesita [tu propia copia](#configura-tu-propia-copia) del servicio
 - **Comí otra cosa** cambia el plato planificado por lo que comiste
 - **Escáner** agrega un producto tras otro sin cerrar la cámara
 - **Plan** muestra el menú por día, por comida o por mes
@@ -66,7 +72,7 @@ Tus comidas, tu peso y tus fotos quedan en el teléfono. Alforja no tiene public
 | Búsqueda de productos y código de barras | El nombre o el código va a Open Food Facts |
 | Boleta en PDF | Nada |
 | Boleta en foto | La foto va a Cloudflare Workers AI. Tu copia del servicio no la guarda. La app pide permiso la primera vez y deja ahí una copia cifrada de tu menú, recetas, Casa, Compras y totales de cada día, que puedes borrar |
-| Crear con lo que hay en Casa | Los alimentos de Casa, sus cantidades y qué comida es van a Cloudflare Workers AI. Tu copia del servicio no los guarda. La app pide permiso la primera vez y deja la misma copia cifrada que la foto |
+| Crear con lo que hay en Casa | Los alimentos de Casa, sus cantidades, qué comida es y las calorías y los macros que quedan para ella van a Cloudflare Workers AI. Tu copia del servicio no los guarda. La app pide permiso la primera vez y deja la misma copia cifrada que la foto |
 | Teléfonos conectados | El menú, las recetas, Casa, Compras y las calorías y proteína de cada día, cifrados en el teléfono. Quien tenga la invitación puede leerlos. El servicio ve cuántos registros hay, su tamaño y cuándo se sincronizan |
 
 ## Carpetas
@@ -93,6 +99,7 @@ Abre `http://127.0.0.1:8780/index.html?dev`, o `http://127.0.0.1:8780/dos` para 
 | `node app/test.mjs` | Prueba los cálculos |
 | `node web/test_sync.mjs` | Prueba la sincronización |
 | `node web/test_pantallas.mjs` | Abre la app en Chrome o Edge y prueba las pantallas |
+| `node web/test_casos.mjs` | Revisa que las pantallas y dos teléfonos digan lo mismo, también con acciones al azar |
 | `node web/capturas.mjs` | Genera las capturas otra vez |
 
 Para armar el APK, instala un JDK, las build-tools 35 y la platform 35 de Android. Después ejecuta este comando con la dirección de tu propia copia, que obtienes en la sección siguiente.

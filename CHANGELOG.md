@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.4
+
+- La inteligencia artificial es opcional. Un interruptor en **Perfil** apaga las preparaciones con lo que hay en Casa y la foto de la boleta, y el resto funciona igual
+- **Crear con lo que hay en Casa** considera las kcal y los macros que te quedan para esa comida, y no pide más de lo que hay. Para eso, el pedido incluye esas kcal y macros
+- Un pajarito busca comida mientras llegan los resultados de una búsqueda
+- **Ya lo comí** registra la porción que ves, también si la comida tiene un agregado, y Deshacer devuelve todo a como estaba
+- Un plato elegido para una comida en la que ya comiste algo se ve en Hoy y cuenta en el plan
+- Los días futuros muestran las kcal planificadas
+- **Comí otra cosa** deja el alimento como comido
+- Con teléfonos conectados, agregar un alimento que aún no comes conserva el plato en el otro teléfono
+- Repetir una semana conserva lo que ya comió la otra persona
+- Compras incluye los ingredientes de una receta que está dentro de otra comida
+- Corregir un día pasado no cambia el menú que viene
+- Un alimento que cambias de comida sale una sola vez en Plan
+- La cantidad que editas al pasar la medianoche se guarda en el día que estabas viendo
+- El botón para pedir preparaciones responde aunque cierres la hoja durante la búsqueda
+
 ## 1.3.1
 
 - **Crear con lo que hay en Casa** muestra tres preparaciones también cuando tienes productos como mezcla de frutos secos, crema o tortillas
