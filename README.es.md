@@ -6,6 +6,8 @@
 
 Diario de comidas y planificador de menú para una o dos personas. Funciona en Android y iPhone con el mismo código y no pide crear una cuenta.
 
+[Mira el video](https://youtu.be/ggj_v1iHKcQ), dura 84 segundos.
+
 <p align="center">
   <img src="docs/img/today.png" width="24%" alt="Hoy, con las calorías que quedan, los macros y las comidas del día">
   <img src="docs/img/week.png" width="24%" alt="Plan, con el menú para dos personas y las calorías y proteína de cada una">
