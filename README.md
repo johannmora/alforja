@@ -6,7 +6,9 @@
 
 A food diary and meal planner for one or two people. It runs on Android and iPhone from one codebase, with no account. The interface is in Spanish.
 
-[Watch the video](https://youtu.be/ggj_v1iHKcQ), 84 seconds, in Spanish.
+https://github.com/user-attachments/assets/07cfcc0e-72fb-4e5c-83ae-0b11cad66850
+
+The video is in Spanish and runs 84 seconds. You can also [watch it on YouTube](https://youtu.be/ggj_v1iHKcQ).
 
 <p align="center">
   <img src="docs/img/today.png" width="24%" alt="Today: calories left, macros and the meals of the day">
