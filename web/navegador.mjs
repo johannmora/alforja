@@ -33,7 +33,9 @@ for(let i=1;i<45;i++)S('days').put({d:L.add(L.today(),-i),w:1750,ex:[],items:[..
 S('days').put({d:L.today(),w:1250,ex:[{id:'e1',n:'Caminar rápido',min:40,k:170}],items:[...it('h0','des',1,0),...it('h23','alm',1.15,0),...it('h8','col',1,0)]});
 for(let i=0;i<60;i++)S('weights').put({d:L.add(L.today(),-i),kg:Math.round((79.2+i*.045+Math.sin(i*1.7)*.35)*10)/10});
 const W=[['h0','h23','h16','h31'],['h3','h38','h17','h24'],['h0','h27','h16','h35'],['h5','h42','h18','h33'],['h3','h29','h16','h31'],['h4','h30','h19','h41'],['h5','h39','h20','h40']],K=['des','alm','onc','cen'],m0=L.monday(L.today());
-for(let i=0;i<14;i++){const k=L.add(m0,i);S('menu').put({d:k,t:'dos',yo:{m:{}},m:Object.fromEntries(K.map((m,j)=>{const p=P.find(x=>x.id===W[i%7][j]);return[m,{id:'s'+i+m,pl:p.id,n:p.n}]}))})}
+const h0=(new Date(L.today()+'T12:00').getDay()+6)%7;
+// Hoy lleva siempre la misma fila, para que las pruebas no cambien según el día de la semana
+for(let i=0;i<14;i++){const k=L.add(m0,i);S('menu').put({d:k,t:'dos',yo:{m:{}},m:Object.fromEntries(K.map((m,j)=>{const p=P.find(x=>x.id===W[(i-h0+9)%7][j]);return[m,{id:'s'+i+m,pl:p.id,n:p.n}]}))})}
 const F=(id,n,o)=>S('foods').put({id,n,b:'',u:'g',k:110,p:8,c:12,f:3,por:[],at:Date.now(),use:1,...o});F('f1','Yogur de la casa',{por:[{n:'pote',g:125}],lq:1,lu:0});F('f2','Mezcla de frutos secos con pasas y semillas',{b:'Marca de ejemplo',k:560,p:16,c:30,f:42});
 const I=(n,g,k,p,c,f)=>({n,b:'',u:'g',g,k,p,c,f,q:''});F('r1','Charquicán de la casa',{por:[{n:'porción',g:380}],k:100,p:7,c:11,f:3,rec:{ings:[I('Papa cocida',800,696,15,160,1),I('Posta de vacuno magra cocida',400,740,116,0,28)],serv:4,cooked:0}});
 const Q=(id,n,c,q,o)=>S('casa').put({id,n,c,q,u:'g',al:{},d:L.add(L.today(),-1),...o});Q('pollo','Pechuga de pollo',0,1000,{fm:1000,fl:'bandeja'});Q('arroz','Arroz',4,1000,{fm:1000,fl:'bolsa'});Q('huevo','Huevos',1,600,{pz:50,fm:600,fl:'bandeja'});Q('palta','Paltas',2,150,{pz:150});
