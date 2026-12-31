@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1
+
+- El gráfico de kcal de **Progreso** suma el ejercicio a la meta de cada día, igual que Hoy
+- **Copiar de ayer** conserva lo que quedó en Aún no. En un día futuro, o si la comida tiene un plato pendiente, todo queda por comer
+- **Hoy** avisa cuando lo que sigue supera tu meta en más de 80 kcal, o en más de 5 % si la meta pasa de 1.600 kcal. **Plan** avisa lo mismo aunque quede una comida sin plato
+
 ## 1.4
 
 - La inteligencia artificial es opcional. Un interruptor en **Perfil** apaga las preparaciones con lo que hay en Casa y la foto de la boleta, y el resto funciona igual
