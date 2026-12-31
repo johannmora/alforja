@@ -6,7 +6,7 @@
 
 A food diary and meal planner for one or two people. It runs on Android and iPhone from one codebase, with no account, in English or Spanish.
 
-https://github.com/user-attachments/assets/d527206b-3de4-4ef1-a6d6-db39afd0568f
+https://github.com/user-attachments/assets/85db9836-f791-4091-82f6-6696b64aea1a
 
 The video runs 84 seconds. There is also a [Spanish version on YouTube](https://youtu.be/ggj_v1iHKcQ).
 
