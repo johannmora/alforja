@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2
+
+- **Crear con lo que hay en Casa** propone recetas sin aceite cuando no tienes aceite en Casa. Requiere subir el zip a tu copia de Cloudflare
+
 ## 1.4.1
 
 - El gráfico de kcal de **Progreso** suma el ejercicio a la meta de cada día, igual que Hoy

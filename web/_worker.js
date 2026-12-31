@@ -33,14 +33,15 @@ const[c,t]=await conIA(o,env,'uso',+env.MAX_FOTOS||FOTOS,dia,{messages:[{role:'u
 
 // Propone preparaciones con los alimentos de una casa. Recibe nombres, cantidades y, si vienen, las kcal y macros que faltan para esa comida. No los guarda. Las kcal las calcula el teléfono
 const COM={des:'el desayuno',col:'un snack liviano entre comidas',alm:'el almuerzo',onc:'la once, que es la comida chilena de la tarde con té y pan',cen:'la cena'},lin=(x,n)=>typeof x==='string'?x.replace(/\s+/g,' ').trim().slice(0,n):'';
-const PREP=(m,l,no,t)=>`Eres cocinero en una casa chilena. Propón 4 preparaciones distintas para ${COM[m]}, para una persona, usando solo estos alimentos que hay en casa:
+// Si no hay aceite en Casa, el pedido lo dice. De lo contrario el modelo lo anota igual y esa preparación se descarta
+const PREP=(m,l,no,t,ac=l.some(x=>/(?<!\b(en|al|con|sin) )\baceites?\b/.test(llano(x[0]))))=>`Eres cocinero en una casa chilena. Propón 4 preparaciones distintas para ${COM[m]}, para una persona, usando solo estos alimentos que hay en casa:
 ${l.map(x=>`- ${x[0]}: ${Math.round(x[1])} ${x[2]}`).join('\n')}
 
 Reglas:
 - Usa solo alimentos de la lista, con el nombre exacto de la lista. También puedes usar agua, té, sal y condimentos secos, que no se anotan.
-- Todo alimento que nombres en los pasos tiene que estar en ALIMENTOS, también el aceite.
-- Las cantidades van en gramos o ml, nunca en unidades, y son del alimento tal como aparece en la lista (ya cocido si dice cocido). Un huevo pesa 50.
-${t?`- Cada preparación debe acercarse a ${t[0]} kcal, con ${t[1]} g de proteína, ${t[2]} g de carbohidratos y ${t[3]} g de grasas en total. Elige los alimentos y las cantidades para eso, primero por las kcal y la proteína.\n- El aceite va solo en preparaciones saladas. Nunca va con avena, yogur, leche ni fruta.\n`:''}- Porciones normales para una persona. De 1 a 7 alimentos por preparación. No es obligatorio usar todo.
+- Todo alimento que nombres en los pasos tiene que estar en ALIMENTOS${ac?', también el aceite':''}.
+${ac?'':'- En esta casa no hay aceite. No lo uses ni lo nombres. Cocina en sartén antiadherente, al horno o hervido.\n'}- Las cantidades van en gramos o ml, nunca en unidades, y son del alimento tal como aparece en la lista (ya cocido si dice cocido). Un huevo pesa 50.
+${t?`- Cada preparación debe acercarse a ${t[0]} kcal, con ${t[1]} g de proteína, ${t[2]} g de carbohidratos y ${t[3]} g de grasas en total. Elige los alimentos y las cantidades para eso, primero por las kcal y la proteína.\n${ac?'- El aceite va solo en preparaciones saladas. Nunca va con avena, yogur, leche ni fruta.\n':''}`:''}- Porciones normales para una persona. De 1 a 7 alimentos por preparación. No es obligatorio usar todo.
 - Comidas caseras chilenas, que combinen bien y sean propias de ${COM[m]}.
 - Nombre corto en español de Chile, sin adjetivos de propaganda.
 - De 2 a 5 pasos breves, en imperativo de tú (corta, muele, cocina, sirve). Si el alimento dice cocido, parte por cocerlo.${no.length?`\n- No repitas estas: ${no.join('; ')}.`:''}
