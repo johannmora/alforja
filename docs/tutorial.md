@@ -1,5 +1,9 @@
 # Cómo usar Alforja
 
+¿Aún no la tienes en tu teléfono? Sigue los pasos para [iPhone](instalar.md#iphone), [Android](instalar.md#android) o [Android con APK](instalar.md#android-con-apk).
+
+Las funciones que dicen "la copia en Cloudflare" usan la que creó una de las dos personas. Si instalaste Alforja desde esa copia, ya las tienes.
+
 Las capturas usan datos inventados.
 
 ## 1. Define tu meta
@@ -42,7 +46,7 @@ Al tocar proteína, carbos y grasas, cambian entre gramos y porcentaje.
 
 Toca **¿Qué como?** en **Hoy** o en **Plan** y elige la comida. La lista parte por tu menú y lo que comes seguido. Cada idea muestra sus calorías y proteína, y qué productos te faltan. Puedes planificarla o registrarla.
 
-Si en **Casa** hay al menos tres alimentos con sus calorías, **Crear con lo que hay en Casa** propone hasta tres preparaciones según las kcal y los macros que te quedan para esa comida. Son aproximados, porque dependen de lo que hay en Casa. Abre una para ver las cantidades y los pasos. **Mostrar otras** pide un grupo nuevo. Necesita [tu copia en Cloudflare](conectar-cloudflare.md), y la primera vez la app pide permiso para enviar los alimentos de Casa con sus cantidades y las kcal y macros de la comida. Las propone una inteligencia artificial, así que revisa los pasos antes de cocinar. Es una función opcional, y el interruptor **Inteligencia artificial** de Perfil la apaga junto con la foto de la boleta. El resto de la app funciona igual.
+Si en **Casa** hay al menos tres alimentos con sus calorías, **Crear con lo que hay en Casa** propone hasta tres preparaciones según las kcal y los macros que te quedan para esa comida. Son aproximados, porque dependen de lo que hay en Casa. Abre una para ver las cantidades y los pasos. **Mostrar otras** pide un grupo nuevo. Necesita [la copia en Cloudflare](conectar-cloudflare.md), y la primera vez la app pide permiso para enviar los alimentos de Casa con sus cantidades y las kcal y macros de la comida. Las propone una inteligencia artificial, así que revisa los pasos antes de cocinar. Es una función opcional, y el interruptor **Inteligencia artificial** de Perfil la apaga junto con la foto de la boleta. El resto de la app funciona igual.
 
 ## 6. Carga la boleta del supermercado
 
@@ -55,7 +59,7 @@ Si en **Casa** hay al menos tres alimentos con sus calorías, **Crear con lo que
 
 Los artículos que no son comida, como el detergente, aparecen en **Quedan fuera**. Puedes sumarlos con **+**.
 
-El PDF se lee en el teléfono. La foto necesita [tu copia en Cloudflare](conectar-cloudflare.md) y sale del teléfono para leerse. La primera vez, la app pide permiso y abre la cámara. Para usar el servicio también queda ahí una copia cifrada de tu menú, recetas, Casa, Compras y las kcal y proteína de cada día. Puedes borrarla en **Plan**, **Agregar persona**.
+El PDF se lee en el teléfono. La foto necesita [la copia en Cloudflare](conectar-cloudflare.md) y sale del teléfono para leerse. La primera vez, la app pide permiso y abre la cámara. Para usar el servicio también queda ahí una copia cifrada de tu menú, recetas, Casa, Compras y las kcal y proteína de cada día. Puedes borrarla en **Plan**, **Agregar persona** o, si los teléfonos están conectados, en **Perfil**, **Come contigo**, **Dejar de compartir**.
 
 ## 7. Escanea productos
 
@@ -73,10 +77,13 @@ Para corregir lo que hay, toca el producto en **Casa**. Cambia la cantidad con m
 
 ## 9. Conecta dos teléfonos
 
-1. En el primer teléfono entra a **Plan**, **Agregar persona**, **Invitar** y envía la invitación.
-2. En el segundo entra a **Plan**, **Agregar persona**, **Tengo una invitación** y pega el mensaje.
+1. Instalen Alforja en los dos teléfonos, desde la misma copia. Sigan los pasos para [iPhone](instalar.md#iphone), [Android](instalar.md#android) o [Android con APK](instalar.md#android-con-apk). Pueden tener teléfonos distintos.
+2. Quien invita abre **Plan**, baja hasta el final y toca **Agregar persona**. Elige **Invitar** y toca **Enviar invitación**.
+3. Quien recibe copia el mensaje completo. En **Plan**, baja hasta el final, toca **Agregar persona** y elige **Tengo una invitación**. Si el mensaje no aparece, toca **Pegar**. Después toca **Conectar**.
 
-Comparten el menú, las recetas, el stock y la lista de compras. También ven las calorías y la proteína del día de cada uno. El peso y las fotos no se comparten. Necesitas [tu copia en Cloudflare](conectar-cloudflare.md).
+Las [capturas de cada pantalla](instalar.md#conecta-los-dos-teléfonos) están en la guía de instalación. Si cambias de teléfono, [pasa tus datos](instalar.md#pasa-tus-datos-a-otro-teléfono) al nuevo.
+
+Comparten el menú, las recetas, el stock y la lista de compras. También ven las calorías y la proteína del día de cada uno. El peso y las fotos no se comparten. Necesitan [la copia en Cloudflare](conectar-cloudflare.md), que crea solo una de las dos personas.
 
 ## 10. Revisa tu progreso
 

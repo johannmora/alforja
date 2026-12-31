@@ -26,6 +26,17 @@ The screenshots use sample data.
 - Connect two phones that share the menu, recipes, stock and shopping list
 - Log weight, exercise, water and progress photos, with charts by day or week
 
+## Set up your own copy
+
+This project does not run a shared server or offer a public address to install the app from. Each household creates its own free copy in its own Cloudflare account. No coding needed. The guides are in Spanish.
+
+1. **One person creates the copy.** It takes a computer and about 20 minutes. [Connect Alforja to your Cloudflare](docs/conectar-cloudflare.md)
+2. **Each person installs it on their phone**, from the address of that copy. The second person needs no account and no computer. [Steps for iPhone](docs/instalar.md#iphone) and [steps for Android](docs/instalar.md#android)
+3. **Connect the two phones** with an invitation. [How to invite and accept](docs/instalar.md#conecta-los-dos-teléfonos)
+4. **Limit who uses your copy.** Your address is public, and this setting keeps other people from using your quota. [How to limit it](docs/conectar-cloudflare.md#9-limita-quién-usa-tu-copia)
+
+After that, the [tutorial with screenshots](docs/tutorial.md) shows how to use the app. If you will use it on your own, skip step 3.
+
 ## AI is optional
 
 Alforja respects your right to a 100% AI-free experience. Two features use AI, dishes from your stock and receipt photos. They run only when you ask for them, and one switch in **Perfil** turns both off.
@@ -81,7 +92,7 @@ Meals, weight and photos stay in the phone's storage. Alforja has no ads or trac
 |---|---|
 | `app/` | The whole app in plain JavaScript, with no dependencies or build step |
 | `web/` | The sync, receipt and dish ideas service, security headers and the script that packs the site for Cloudflare Pages |
-| `docs/` | The tutorial, the Cloudflare guide and the screenshots |
+| `docs/` | The tutorial, the Cloudflare and install guides, and the screenshots |
 | `android/` | A small Java WebView shell and the script that builds the APK without Gradle |
 
 ## Run it on your computer
@@ -94,13 +105,7 @@ node web/servidor_sync.mjs
 
 Open `http://127.0.0.1:8780/index.html?dev`, or `http://127.0.0.1:8780/dos` to see two phones side by side. Run the tests with `node app/test.mjs`, `node web/test_sync.mjs`, `node web/test_pantallas.mjs` and `node web/test_casos.mjs`. The last two open the app in Chrome or Edge. `node web/capturas.mjs` rebuilds the screenshots.
 
-To build the APK, install a JDK, Android build-tools 35 and platform 35, then run `python android/armar_apk.py https://your-project.pages.dev`. Use the address of your own copy from the next section. Without it, the APK cannot connect phones, read receipt photos or propose dishes. The first run creates a signing key in `~/.android/alforja`. Back it up, because Android rejects updates signed with a different key.
-
-## Set up your own copy
-
-This project does not run a shared server. Connected phones, receipt photos and dish ideas need a copy in your own Cloudflare account, and the free plan is enough. You upload one zip, create a database and add two bindings in the dashboard.
-
-[Step-by-step guide, in Spanish](docs/conectar-cloudflare.md)
+To build the APK, install a JDK, Android build-tools 35 and platform 35, then run `python android/armar_apk.py https://your-project.pages.dev`. Use the address of [your own copy](#set-up-your-own-copy). Without it, the APK cannot connect phones, read receipt photos or propose dishes. The first run creates a signing key in `~/.android/alforja`. Back it up, because Android rejects updates signed with a different key.
 
 ## Known limits
 
