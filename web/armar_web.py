@@ -1,6 +1,6 @@
 """Arma el zip de Alforja para subirlo a Cloudflare Pages. Uso: python armar_web.py"""
 import hashlib,re,sys,zipfile,pathlib
-W=pathlib.Path(__file__).resolve().parent;APP=W.parent/'app';O=W.parent/'Alforja-web-1.4.2.zip'
+W=pathlib.Path(__file__).resolve().parent;APP=W.parent/'app';O=W.parent/'Alforja-web-1.5.zip'
 no={'test.mjs','package.json'}
 A={f.relative_to(APP).as_posix():f.read_bytes() for f in sorted(APP.rglob('*')) if f.is_file() and f.name not in no and '__pycache__' not in f.parts}
 # La app sin internet abre solo lo que está en la lista de sw.js. Si falta o sobra un archivo, no se arma

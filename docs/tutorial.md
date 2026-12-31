@@ -38,7 +38,7 @@ Si no comiste lo planificado, abre esa comida:
 
 Para algo fuera del menú, usa el **+** de la barra inferior. En la lista, el **+** de cada alimento suma la porción que se muestra y su nombre abre la cantidad. Ahí puedes elegir **Aún no** para dejarlo anotado sin sumar. El ícono de al lado escanea el código de barras.
 
-Al tocar proteína, carbos y grasas, cambian entre gramos y porcentaje.
+Toca las cifras de proteína, carbos y grasas para ver cuánto te queda de cada uno. Ahí puedes cambiar entre gramos y porcentaje.
 
 ## 5. Pregunta qué comer
 

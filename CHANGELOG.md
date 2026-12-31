@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5
+
+- Colores nuevos, con fondo negro y verde limón para las acciones. Los gráficos pasan a blanco y gris
+- Ícono nuevo, con el ave negra sobre limón. Una app ya instalada en el iPhone puede conservar el ícono anterior
+- **Hoy** muestra una sola barra, la de kcal, con las cifras de proteína, carbos y grasas debajo
+- Al tocar esas cifras se abre **Macros**, con lo que queda de cada uno en gramos o en porcentaje
+
 ## 1.4.2
 
 - **Crear con lo que hay en Casa** propone recetas sin aceite cuando no tienes aceite en Casa. Requiere subir el zip a tu copia de Cloudflare

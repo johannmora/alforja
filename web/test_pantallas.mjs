@@ -71,7 +71,7 @@ await a.toca('#app [data-v=meal][data-m=onc]');await a.toca('#pie [data-a=ya]');
 // Agua, con deshacer
 const w=(await dia()).w;await a.toca('.tri3 [data-a=ml]');assert.equal((await dia()).w,w+200);await a.toca('#toast button');await hasta(async()=>(await dia()).w===w,'deshace el agua');
 // Los macros alternan entre gramos y porcentaje
-await a.toca('[data-a=pct]');assert.match(await a.texto(),/%/);await a.toca('[data-a=pct]');
+await a.toca('[data-v=macros]');await a.toca('[data-a=pct]','Porcentaje');assert.match(await a.texto(),/%/);await a.toca('[data-a=pct]','Gramos');await a.toca('[data-a=back]');
 // Agregar con un toque suma la porción que se muestra
 const n=(await dia()).items.length;await a.toca('#cap [data-a=anadir]');const fila=await a.ev(`return document.querySelector('#res .fi').innerText`);await a.toca('#res [data-a=add1]');await hasta(async()=>(await dia()).items.length===n+1,'agrega');const it=(await dia()).items.at(-1);assert(fila.includes(it.n)&&fila.includes(String(Math.round(it.k))),'kcal de la porción: '+fila);await a.toca('#toast button');await hasta(async()=>(await dia()).items.length===n,'deshace');
 // La hoja de cantidad: número enfocado, más y menos, porciones y cierre con el gesto de volver
