@@ -1,6 +1,7 @@
 // Cálculos puros, sin interfaz. Se prueban con: node test.mjs
 import{canon}from'./sync.js';
 import{EN,LOC,IDI}from'./idioma.js';
+import{cleanPed}from'./delivery.js';
 const N0=new Intl.NumberFormat(LOC,{maximumFractionDigits:0,useGrouping:'always'}),n1=l=>new Intl.NumberFormat(l,{maximumFractionDigits:1,useGrouping:'always'}),N1=n1(LOC),NG=n1('es-CL');
 export const f0=x=>N0.format(Math.round(x||0)+0),f1=x=>N1.format(x||0);
 // Un número dentro de un texto que se guarda o se comparte va siempre con coma decimal
@@ -42,7 +43,7 @@ export const pn=n=>String(n??'').trim().replace(/^(1|una?)\s+(?=\p{L})/iu,'');
 export const cleanFood=o=>{if(!o||typeof o!=='object')return null;const n=str(o.n,80);if(!n||!nn(o.k,950)||![o.p,o.c,o.f].every(x=>nn(x,101)))return null;
 const r={n,b:str(o.b,60),u:o.u==='ml'?'ml':'g',k:o.k,p:o.p,c:o.c,f:o.f,por:(Array.isArray(o.por)?o.por:[]).map(x=>({n:pn(str(x?.n,30)),g:x?.g})).filter(x=>x.n&&nn(x.g,1e4)&&x.g>0).slice(0,12)};
 const code=str(o.code,14);if(/^\d{8,14}$/.test(code))r.code=code;return r};
-export const cleanItem=o=>{if(!o||typeof o!=='object')return null;const n=str(o.n,80);if(!n||!nn(o.g,2e4)||!o.g||!nn(o.k,3e4)||![o.p,o.c,o.f].every(x=>nn(x,5e3)))return null;return{n,b:str(o.b,60),u:o.u==='ml'?'ml':'g',g:o.g,k:o.k,p:o.p,c:o.c,f:o.f,q:str(o.q,40)}};
+export const cleanItem=o=>{if(!o||typeof o!=='object')return null;const n=str(o.n,80);if(!n||!nn(o.g,2e4)||!o.g||!nn(o.k,3e4)||![o.p,o.c,o.f].every(x=>nn(x,5e3)))return null;const pd=o.pd&&cleanPed(o.pd);return{n,b:str(o.b,60),u:o.u==='ml'?'ml':'g',g:o.g,k:o.k,p:o.p,c:o.c,f:o.f,q:str(o.q,40),...(pd?{pd}:{})}};
 
 // Compartir: el contenido viaja dentro del enlace, después del #
 const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');

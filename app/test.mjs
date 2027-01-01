@@ -90,3 +90,21 @@ assert.deepEqual(l.une(b,m,t),{d:'x',w:900,items:[i('a',true),i('m'),i('t')],ex:
 // Deshacer: vuelve lo mío y conserva lo que llegó después
 assert.deepEqual(l.une(m,b,{...m,w:600,items:[...m.items,i('z')]}),{d:'x',w:400,items:[i('a',false),i('b',false),i('z')]});
 assert.deepEqual(l.une({m:{alm:1},yo:{m:{}}},{m:{alm:1},yo:{m:{cen:null}}},{m:{alm:2,des:3},yo:{m:{}}}),{m:{alm:2,des:3},yo:{m:{cen:null}}});assert.deepEqual(l.une({q:5},{q:2},{q:9,n:'x'}),{q:6,n:'x'});console.log('Cambios simultáneos correctos')}
+// Pedimos delivery
+{const d=await import('./delivery.js'),c=await import('./cadenas.js'),{rol,ham,lad,esLado,piz}=await import('./dibujos.js'),F=(x,v)=>({...d.nuevo(x),p:[v]}),cerca=(n,[k,p,ca,g],z=.08)=>assert(Math.abs(4*p+4*ca+9*g-k)<=Math.max(12,k*z),`${n}: ${k} kcal y ${4*p+4*ca+9*g} por macros`);
+// Cada producto: las kcal calzan con sus macros, tiene dibujo y se puede guardar y volver a leer
+let n=0;for(const[t,l]of Object.entries(c.GRU))for(const x of l)for(const[q,,dib,v,o={}]of d.prods(x)){assert(o.i===undefined||Object.keys(v)[o.i],q);assert((esLado(dib)?lad(dib):ham(dib)).length>300,q);for(const[z,m]of Object.entries(v)){n++;cerca(x+' '+q+' '+z,m);const pd={t,c:x,B:{[q]:[z,2]}},r=d.registro(pd,5);assert.equal(r.k,2*m[0]);assert.deepEqual(l0(r).pd,{...pd,h:5})}}
+function l0(x){return l.cleanItem(JSON.parse(JSON.stringify(x)))}
+for(const x of Object.keys(c.TRO))for(const v of Object.keys(d.VAR))for(const tam of Object.keys(d.TAM))for(const masa of Object.keys(d.MAS)){const m=d.trozo({c:x,tam,masa},v);cerca(x+v,[m.k,m.p,m.c,m.f],.03);assert(m.k>120&&m.k<700)}
+assert.equal((piz(['Pepperoni']).match(/opacity="1"/g)||[]).length,1);
+// Sushi: el roll rinde lo mismo entero que por piezas, y lo de siempre acompaña a la envoltura
+const r=F('Panko','Pollo');r.b=d.base(r);assert.deepEqual(r.b,['Queso crema','Cebollín']);const s={t:'sushi',l:' Kenzo ',L:[r,{...F('Sésamo','Salmón'),m:4.5,n:9}],x:{'Salsa soya':2}},k=d.cuenta(s);assert.equal(k.k,Math.round(d.pieza(r).k*5)+Math.round(d.pieza(s.L[1]).k*4.5)+Math.round(d.extra('Salsa soya',2).k));for(const e of Object.keys(d.ENV))for(const p of Object.keys(d.PRO)){const x=d.pieza(F(e,p)).k;assert(x>22&&x<75,e+p+x);assert(rol({e,p:[p],b:[],t:Object.keys(d.TOP)}).startsWith('<svg'))}
+const[a,b]=d.rango(s);assert(a<k.k&&k.k<b);const g=d.registro(s);assert.deepEqual([g.n,g.q,g.fid],['Kenzo','9,5 piezas','delivery']);assert.equal(d.detalle(g.pd),'9,5 de 19 piezas. Panko y sésamo');
+// Mismo pedido aunque cambie lo que comió. Otro relleno es otro pedido
+const g2=d.registro({...s,L:s.L.map(x=>({...x,m:1}))});assert.equal(d.clavePed(g.pd),d.clavePed(g2.pd));assert.notEqual(d.clavePed(g.pd),d.clavePed(d.registro({...s,L:[F('Panko','Atún')]}).pd));
+assert.equal(d.detalle({t:'pollo',c:'KFC',B:{Strips:['',3],'Sándwich':['Clásico',2],'Papas fritas':['Medianas',2],Salsa:['BBQ',1]}}),'3 strips, 2 sándwiches clásicos, 2 porciones de papas fritas medianas y 1 cucharada de salsa BBQ');
+assert.equal(d.detalle({t:'hamb',c:'Burger King',B:{'Stacker Rodeo XL':['Doble',1],'Papas fritas':['Medianas',1]}}),'Stacker Rodeo XL doble y papas fritas medianas');assert.equal(d.detalle({t:'pizza',c:'Otra',l:'',tam:'XL',masa:'Delgada',Z:[['Queso',1]],y:{'Palito de ajo':2}}),'1 trozo de XL. Queso. 2 palitos de ajo');
+// Lo que llega dañado o de otra versión no rompe el registro: queda el alimento con sus kcal
+for(const x of[null,{},{t:'x'},{t:'hamb',c:'KFC',B:{Strips:['',1]}},{t:'hamb',c:'Burger King',B:{}},{t:'hamb',c:'constructor',B:{}},{t:'pizza',c:'Melt',tam:'toString',masa:'Delgada',Z:[['Queso',1]]},{t:'sushi',L:[{e:'__proto__',n:10,m:5}]}])assert.equal(d.cleanPed(x),null);
+const mal=l0({...g,pd:{t:'sushi',L:'x'}});assert.equal(mal.k,g.k);assert(!('pd'in mal));assert.deepEqual(d.cleanPed({t:'hamb',c:'Burger King',B:{Whopper:['Simple',1],Antiguo:['',1],Stacker:['Doble',-3]}}).B,{Whopper:['Simple',1]});
+console.log('Delivery correcto,',n,'valores de cadenas')}

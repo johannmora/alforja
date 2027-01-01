@@ -1,7 +1,7 @@
 // Idioma de la app. Se prueba con: node test.mjs
 // El español es el idioma base: los nombres de alimentos, platos y productos se guardan y se comparten en español, y se traducen al mostrarlos.
 // Así dos teléfonos en idiomas distintos entienden los mismos datos. Lo que la persona escribió se muestra tal cual.
-import{TEXTOS,NOMBRES,UNIDADES,CUENTA}from'./en.js';
+import{TEXTOS,NOMBRES,UNIDADES,CUENTA,PEDIDOS}from'./en.js';
 const CL='alforja-idioma',guardado=()=>{try{return localStorage.getItem(CL)}catch{return null}};
 // Parte en el idioma del teléfono. La elección hecha en Perfil queda en este teléfono y no se comparte
 export const elegido=()=>['es','en'].includes(guardado())?guardado():'';
@@ -23,6 +23,10 @@ return l.join(', ').replace(/\u0002(\d+)\u0002/g,(_,i)=>COMA[i])};
 export const $b=s=>EN&&$n(s)!==s?s+' '+$n(s):s;
 // Nombre para guardar
 export const $g=s=>{if(!EN||typeof s!=='string')return s;const t=s.trim();return NB.has(t)?t:AT.get(t.toLowerCase())||s};
+
+// Lo que se elige en Pedimos delivery. Va aparte de los alimentos para no mezclar sus nombres
+const PD=new Map(EN?pares(PEDIDOS):[]);
+export const $d=s=>PD.get(s)??s;
 
 // Medidas caseras en inglés: 1 cup, 2 cups. Una que escribió la persona solo cambia a plural
 export const UNID=[...UN.keys()];

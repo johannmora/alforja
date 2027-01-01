@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7
+
+- **Pedimos delivery** registra sushi, hamburguesas, pollo frito y pizza sin usar inteligencia artificial. Está bajo el buscador al agregar una comida
+- En el sushi eliges cómo venía cada roll, sus rellenos y cuántas piezas comiste. Alforja calcula las kcal y muestra el rango en que pueden variar
+- En hamburguesas y pollo frito eliges el producto de la carta de cinco cadenas que operan en Chile. En la pizza, la variedad, el tamaño, la masa y los trozos
+- Un pedido anterior se repite con un toque, y uno registrado se puede corregir
+- Los pedidos no se descuentan de Casa ni pasan a Compras
+- Las kcal son de referencia. Salen de tablas de las cadenas, de USDA y de un cálculo por ingredientes, y la porción de tu local puede variar
+
 ## 1.6
 
 - La app está en español e inglés. Parte en el idioma del teléfono y se cambia en **Perfil**, **Idioma**. Si ya la usabas, sigue en español

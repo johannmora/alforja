@@ -58,7 +58,7 @@ Cazuela de pollo|alm|Pechuga de pollo cocida p130;Papa cocida c150;Choclo cocido
 export const deReceta=f=>({id:'r:'+f.id,n:f.n,t:[],ings:[{f,r:'',g:f.por[0].g,s:5}]});
 // Alimentos que se sirven por unidad o media unidad, como huevos y pan
 const PASO={};PLATOS.forEach(p=>p.ings.forEach(x=>{if(x.s>=25)PASO[x.f.n]=x.s}));
-export const deCombo=c=>({id:'c:'+c.id,n:c.n,t:[],ings:c.items.map(x=>{const z=100/x.g;return{f:{n:x.n,b:x.b,u:x.u,k:x.k*z,p:x.p*z,c:x.c*z,f:x.f*z,...(x.fid?{fid:x.fid}:{})},r:'',g:x.g,s:PASO[x.n]&&x.g%PASO[x.n]===0?PASO[x.n]:x.g<20?1:5}})});
+export const deCombo=c=>({id:'c:'+c.id,n:c.n,t:[],ings:c.items.map(x=>{const z=100/x.g;return{f:{n:x.n,b:x.b,u:x.u,k:x.k*z,p:x.p*z,c:x.c*z,f:x.f*z,...(x.fid?{fid:x.fid}:{})},r:x.fid==='delivery'?'=':'',g:x.g,s:PASO[x.n]&&x.g%PASO[x.n]===0?PASO[x.n]:x.g<20?1:5}})});
 
 // Preparación que propone la inteligencia artificial, con los alimentos de l: [{f, g}], g lo que hay. No pasa si usa algo que no está en l o si sus pasos nombran un alimento que no lleva
 const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),VAGAS=/^(pechuga|lomo|posta|molida|magra|cocid|crud|enter|blanc|natural|azucar|agua|escurrid|conserva|descremad|semidescremad|oliva|hojuelas|griego|molde|integral|salsa|verdes|polvo|suero|casero|clara|grasa|unidad|marca|light|seco|laminad|rallad|picad|molid|fresc|congelad)/,

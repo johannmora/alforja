@@ -26,6 +26,7 @@ Las capturas usan datos de ejemplo.
 - Escanear un código de barras, buscar en Open Food Facts o guardar tus propios alimentos y recetas
 - Llevar lo que tienes en casa y obtener la lista de compras del menú
 - Cargar una boleta de supermercado desde un PDF o una foto
+- Registrar sushi, hamburguesas, pollo frito y pizza de delivery eligiendo lo que comiste
 - Pedir preparaciones con lo que hay en casa, propuestas por una inteligencia artificial, si quieres usarla
 - Conectar dos teléfonos que comparten el menú, las recetas, lo que hay en casa y las compras
 - Usar la app en español o inglés, cada persona en su teléfono
@@ -72,6 +73,7 @@ El menú descuenta los ingredientes de Casa, y la lista de compras muestra solo 
 
 - **¿Qué como?** sugiere comidas para las calorías y la proteína que te quedan, y parte por lo que comes seguido. Sirve para hoy o para cualquier día del plan
 - **Crear con lo que hay en Casa** propone hasta tres preparaciones con sus pasos. Considera las calorías y los macros que te quedan para esa comida. Alforja calcula las calorías, ajusta las cantidades y descarta las que usan algo que no tienes. Usa IA, que es [opcional](#la-ia-es-opcional), y necesita [tu propia copia](#configura-tu-propia-copia) del servicio
+- **Pedimos delivery** registra el sushi roll por roll, las hamburguesas y el pollo frito de cinco cadenas que operan en Chile, y la pizza por trozos. Funciona sin IA ni internet, y un pedido anterior se agrega otra vez con un toque
 - **Comí otra cosa** cambia el plato planificado por lo que comiste
 - **Escáner** agrega un producto tras otro sin cerrar la cámara
 - **Plan** muestra el menú por día, por comida o por mes
@@ -131,6 +133,7 @@ Sin esa dirección, el APK no conecta teléfonos, no lee fotos de boletas ni pro
 
 - Voluntarios mantienen Open Food Facts, así que revisa la etiqueta si un número parece equivocado.
 - El lector de boletas está pensado para supermercados chilenos.
+- Las kcal del delivery son valores de referencia, tomados de tablas de las cadenas, de USDA y de un cálculo por ingredientes. Algunas tablas son de Estados Unidos, así que la porción en Chile puede variar. Alforja no tiene relación con las cadenas.
 - La inteligencia artificial puede equivocarse, así que revisa los pasos y las cantidades antes de cocinar.
 
 ## Apoya a Alforja

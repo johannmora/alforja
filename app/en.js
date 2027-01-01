@@ -838,6 +838,68 @@ Hay una versión nueva de Alforja|There's a new version of Alforja
 Actualizar|Update
 Idioma|Language
 Secciones|Sections
+Pedimos delivery|We ordered in
+¿Qué pidieron?|What did you order?
+Hamburguesa|Burger
+Pollo frito|Fried chicken
+Por rolls y rellenos|By rolls and fillings
+Por trozos, de las cadenas o de otro local|By the slice, from a chain or another place
+Solo lo que comiste|Only what you ate
+Acompañamientos|Sides
+Alforja no tiene relación con las cadenas.|Alforja is not affiliated with these chains.
+1 trozo|1 slice
+{} trozos|{} slices
+Elige de qué era|Choose the kind
+¿De qué era?|What kind was it?
+Trozos que comiste|Slices you ate
+{} kcal por trozo|{} kcal per slice
+Tamaño|Size
+{} en 8 trozos.|{} cut in 8 slices.
+Masa|Crust
+También comiste|You also ate
+{} kcal por {}|{} kcal per {}
+Local|Place
+¿Dónde pidieron?|Where did you order?
+Lo último que pidieron|Your last order
+pieza|piece
+piezas|pieces
+¿Cómo venía cada roll?|How was each roll wrapped?
+Sumar un roll en {}|Add a roll in {}
+Sumar un roll en {}, llevas {}|Add a roll in {}, you have {}
+Quitar un roll en {}|Remove a roll in {}
+Elegir rellenos|Choose fillings
+Frito en {}|Fried in {}
+Envuelto en {}|Wrapped in {}
+{} kcal, {} piezas|{} kcal, {} pieces
+Roll {} de {}|Roll {} of {}
+kcal el roll|kcal per roll
+¿Con qué estaba relleno?|What was inside?
+Además|Also inside
+Encima|On top
+Piezas que trae|Pieces in the roll
+piezas del roll|pieces in the roll
+Siguiente roll|Next roll
+¿Qué salsa le pusiste?|Which sauces did you add?
+Solo lo tuyo, en cucharadas|Only yours, in tablespoons
+Ver mi parte|See my share
+Tu parte|Your share
+Pedido de {} piezas|Order of {} pieces
+Estimación. Puede ir de {} a {} kcal.|Estimate. It can range from {} to {} kcal.
+Piezas que comiste|Pieces you ate
+Corregir, {}|Edit, {}
+{} kcal, de {} piezas|{} kcal, of {} pieces
+Salsas y extras|Sauces and extras
+Sin salsas|No sauces
+{} y {}|{} and {}
+Hasta 12 rolls por pedido.|Up to 12 rolls per order.
+Agregar {} kcal|Add {} kcal
+Sumar, {}|Add, {}
+Quitar, {}|Remove, {}
+Siguiente|Next
+Sushi|Sushi
+Pizza|Pizza
+roll|roll
+rolls|rolls
 `;
 
 // Nombres que la app trae: comidas, alimentos, platos, productos, ejercicios y secciones
@@ -1088,4 +1150,141 @@ Huevo entero|egg
 Clara de huevo|egg white
 Betarraga cocida|beet
 Tortilla de trigo|tortilla
+`;
+// Lo que se elige en Pedimos delivery. Los nombres propios de productos quedan igual
+export const PEDIDOS=`
+Tocino, cheddar, aros de cebolla y BBQ|Bacon, cheddar, onion rings and BBQ
+Simple|Single
+Doble|Double
+Triple|Triple
+Cuádruple|Quadruple
+Aros de cebolla, cheddar y BBQ|Onion rings, cheddar and BBQ
+Carne de 2 oz, tocino y cheddar|2 oz patty, bacon and cheddar
+Carne grande, tocino y cheddar|Large patty, bacon and cheddar
+Lechuga, tomate, cebolla y mayonesa|Lettuce, tomato, onion and mayo
+Pollo apanado, palta, tomate y mayonesa|Breaded chicken, avocado, tomato and mayo
+Queso, pepinillos y kétchup|Cheese, pickles and ketchup
+Dos carnes, queso, lechuga y salsa|Two patties, cheese, lettuce and sauce
+Carne, queso, lechuga, tomate y mayonesa|Patty, cheese, lettuce, tomato and mayo
+Cuarto de Libra con Queso|Quarter Pounder with Cheese
+Carne, queso, cebolla y kétchup|Patty, cheese, onion and ketchup
+Triple con queso|Triple Cheeseburger
+Tres carnes y queso|Three patties and cheese
+Pollo apanado, palta y tomate|Breaded chicken, avocado and tomato
+Pollo apanado, lechuga y mayonesa|Breaded chicken, lettuce and mayo
+Carne de 4 oz, cheddar y verduras|4 oz patty, cheddar and vegetables
+Dos carnes de 4 oz, tocino y cheddar|Two 4 oz patties, bacon and cheddar
+Tocino, cebolla crispy, cheddar y BBQ|Bacon, crispy onion, cheddar and BBQ
+Cheddar, salsa de queso y pepinillos|Cheddar, cheese sauce and pickles
+Tiras de pechuga, cada una|Breast strips, each
+Alitas picantes|Spicy wings
+alita picante|spicy wing
+alitas picantes|spicy wings
+Cada una|Each
+Cada uno|Each
+Trutro corto|Drumstick
+trutro corto|drumstick
+trutros cortos|drumsticks
+Trutro largo|Thigh
+trutro largo|thigh
+trutros largos|thighs
+Presa crispy|Crispy piece
+Pechuga|Breast
+pechuga|breast
+pechugas|breasts
+Costilla|Rib piece
+costilla|rib piece
+costillas|rib pieces
+Sándwich|Sandwich
+sándwich|sandwich
+sándwiches|sandwiches
+Filete crispy en pan|Crispy fillet in a bun
+Clásico|Classic
+Italiano|Italian
+Strips en tortilla|Strips in a tortilla
+Trocitos de pollo|Bite-size chicken
+Regular|Regular
+Mediano|Medium
+Filetillos, cada uno|Tenderloins, each
+Pechuga apanada|Breaded breast
+pechuga apanada|breaded breast
+pechugas apanadas|breaded breasts
+4 unidades|4 pieces
+5 unidades|5 pieces
+6 unidades|6 pieces
+8 unidades|8 pieces
+10 unidades|10 pieces
+16 unidades|16 pieces
+Trocitos de pollo, 1 porción|Bite-size chicken, 1 serving
+Cuarto asado|Roast quarter
+cuarto de pollo asado|roast chicken quarter
+cuartos de pollo asado|roast chicken quarters
+Pollo a las brasas, sin apanar|Grilled chicken, no breading
+Papas fritas|French fries
+Chicas|Small
+Medianas|Medium
+Grandes|Large
+Chicos|Small
+Medianos|Medium
+Aros de cebolla|Onion rings
+Empanada de queso|Cheese empanada
+empanada de queso|cheese empanada
+empanadas de queso|cheese empanadas
+Bebida con azúcar|Regular soda
+bebida con azúcar|regular soda
+bebidas con azúcar|regular sodas
+Lata de 350 cc|350 ml can
+Salsa|Sauce
+1 cucharada|1 tablespoon
+Mayonesa|Mayo
+cucharada de salsa|tablespoon of sauce
+cucharadas de salsa|tablespoons of sauce
+Porción individual|Single serving
+Sésamo|Sesame
+Palta|Avocado
+Salmón|Salmon
+Queso crema|Cream cheese
+Ciboulette|Chives
+Atún|Tuna
+Camarón apanado|Breaded shrimp
+Camarón|Shrimp
+Pollo|Chicken
+Pollo apanado|Breaded chicken
+Kanikama|Crab stick
+Champiñón|Mushroom
+Palmito|Hearts of palm
+Carne|Beef
+Pulpo|Octopus
+Cebollín|Scallion
+Pimentón|Bell pepper
+Pepino|Cucumber
+Salsa teriyaki|Teriyaki sauce
+Salsa acevichada|Ceviche sauce
+Ceviche o tartar|Ceviche or tartare
+Papas o camote al hilo|Shoestring potatoes
+Salsa soya|Soy sauce
+Mayonesa spicy|Spicy mayo
+Salsa agridulce|Sweet and sour sauce
+Empanadita de queso|Small cheese empanada
+Queso|Cheese
+Jamón|Ham
+Todas las carnes|All the meats
+Suprema|Supreme
+Vegetariana|Veggie
+Pollo BBQ|BBQ chicken
+Doble pepperoni|Double pepperoni
+Napolitana|Ham and tomato
+Italiana|Italian
+Mediana|Medium
+Familiar|Large
+Tradicional|Traditional
+Delgada|Thin
+Borde de queso|Stuffed crust
+Palito de ajo|Garlic breadstick
+unidad|piece
+vaso de 200 cc|200 ml glass
+Presas según la tabla de KFC Chile, con pesos de referencia.|Chicken pieces based on KFC Chile's table, with reference weights.
+Valores de referencia de productos parecidos.|Reference values from similar products.
+Valores de referencia.|Reference values.
+Otra|Other
 `;

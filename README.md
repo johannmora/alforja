@@ -26,6 +26,7 @@ The screenshots use sample data.
 - Scan a barcode, search Open Food Facts, or keep your own foods and recipes
 - Track what you have at home and get a shopping list for the menu
 - Load a supermarket receipt from a PDF or a photo
+- Log takeout sushi, burgers, fried chicken and pizza by picking what you ate
 - Ask an AI model for dishes you can cook with what you have at home, if you want to use AI
 - Connect two phones that share the menu, recipes, stock and shopping list
 - Use the app in English or Spanish, each person on their own phone
@@ -72,6 +73,7 @@ The menu then takes ingredients from that stock, and the shopping list shows onl
 
 - **What to eat?** suggests meals for the calories and protein you have left, starting with what you eat often. It works for today or any planned day
 - **Create from what's at home** proposes up to three dishes from your stock, with steps. It takes into account the calories and macros you have left for that meal. Alforja works out the calories, adjusts the amounts and drops any dish that uses something you do not have. It uses AI, which is [optional](#ai-is-optional), and needs [your own copy](#set-up-your-own-copy) of the service
+- **We ordered in** logs sushi roll by roll, burgers and fried chicken from five chains in Chile, and pizza by the slice. It works without AI or internet, and a past order can be added again with one tap
 - If you ate something else, **I ate something else** swaps the planned dish for what you had
 - The scanner adds one product after another without closing the camera
 - The plan can be viewed by day, by meal or by month
@@ -116,6 +118,7 @@ To build the APK, install a JDK, Android build-tools 35 and platform 35, then ru
 
 - Open Food Facts depends on volunteers, so check the label when a number looks wrong.
 - The receipt reader targets Chilean supermarkets.
+- Takeout calories are reference values from chain nutrition tables, USDA data and ingredient estimates. Some tables are from the United States, so portions in Chile can differ. Alforja is not affiliated with any chain.
 - The AI model can make mistakes, so check the steps and amounts before cooking.
 
 ## Support Alforja

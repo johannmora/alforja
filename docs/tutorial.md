@@ -40,6 +40,18 @@ Para algo fuera del menú, usa el **+** de la barra inferior. En la lista, el **
 
 Toca las cifras de proteína, carbos y grasas para ver cuánto te queda de cada uno. Ahí puedes cambiar entre gramos y porcentaje.
 
+### Si pidieron delivery
+
+<p><img src="img/delivery.png" width="30%" alt="Pedimos delivery, con sushi, hamburguesa, pollo frito y pizza"> <img src="img/delivery-sushi.png" width="30%" alt="Un pedido de sushi, con la envoltura de cada roll"></p>
+
+Toca el **+** de la barra inferior y elige **Pedimos delivery**, bajo el buscador.
+
+- **Sushi.** Suma un roll por cada uno que venía, según su envoltura. Después elige los rellenos, la salsa y cuántas piezas comiste.
+- **Hamburguesa y pollo frito.** Elige la cadena y suma solo lo que comiste.
+- **Pizza.** Elige la cadena u **Otra**, de qué era, el tamaño, la masa y los trozos que comiste.
+
+Los pedidos anteriores aparecen en la lista bajo el buscador, para agregarlos otra vez con **+**. Para corregir uno, tócalo en la comida del día. Las kcal son de referencia, y un pedido no descuenta nada de **Casa**.
+
 ## 5. Pregunta qué comer
 
 <p><img src="img/ideas.png" width="30%" alt="Ideas de cena según las calorías y la proteína que quedan"></p>
