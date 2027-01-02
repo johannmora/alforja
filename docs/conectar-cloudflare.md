@@ -22,7 +22,7 @@ Los pasos 1 a 6 y el 9 se hacen en el computador. Los pasos 7 y 8, en los teléf
 
 ## 1. Descarga la app
 
-En tu computador, abre la [última versión publicada](https://github.com/johannmora/alforja/releases/latest). En **Assets**, elige `Alforja-web-1.7.zip` para descargarlo. No lo descomprimas y guárdalo, porque lo subirás de nuevo en los pasos 6 y 9.
+En tu computador, abre la [última versión publicada](https://github.com/johannmora/alforja/releases/latest). En **Assets**, elige `Alforja-web-1.8.zip` para descargarlo. No lo descomprimas y guárdalo, porque lo subirás de nuevo en los pasos 6 y 9.
 
 Si tu computador lo descomprime solo, como puede hacer Safari en Mac, descárgalo con otro navegador.
 

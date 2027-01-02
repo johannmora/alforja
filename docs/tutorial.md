@@ -42,7 +42,7 @@ Toca las cifras de proteína, carbos y grasas para ver cuánto te queda de cada 
 
 ### Si pidieron delivery
 
-<p><img src="img/delivery.png" width="30%" alt="Pedimos delivery, con sushi, hamburguesa, pollo frito y pizza"> <img src="img/delivery-sushi.png" width="30%" alt="Un pedido de sushi, con la envoltura de cada roll"></p>
+<p><img src="img/delivery.png" width="30%" alt="Pedimos delivery, con fuente de soda, sushi, hamburguesa, pollo frito y pizza"> <img src="img/delivery-sushi.png" width="30%" alt="Un pedido de sushi, con la envoltura de cada roll"></p>
 
 Toca el **+** de la barra inferior y elige **Pedimos delivery**, bajo el buscador.
 
@@ -51,6 +51,20 @@ Toca el **+** de la barra inferior y elige **Pedimos delivery**, bajo el buscado
 - **Pizza.** Elige la cadena u **Otra**, de qué era, el tamaño, la masa y los trozos que comiste.
 
 Los pedidos anteriores aparecen en la lista bajo el buscador, para agregarlos otra vez con **+**. Para corregir uno, tócalo en la comida del día. Las kcal son de referencia, y un pedido no descuenta nada de **Casa**.
+
+### Si comieron en una fuente de soda
+
+<p><img src="img/soda.png" width="30%" alt="Un completo italiano, con su tamaño y sus kcal"> <img src="img/soda-chorrillana.png" width="30%" alt="Una chorrillana para dos, con la mitad elegida"></p>
+
+Escribe lo que comiste en el buscador de **Agregar**, como "completo", "chacarero" o "empanada de mariscos". También está en **Pedimos delivery**, **Fuente de soda**.
+
+- **Tamaño.** Elige uno o escribe el largo en cm. Una tarjeta del banco mide 8,5 cm y sirve para comparar. En las empanadas se escribe el peso en gramos.
+- **¿Cómo venía?** Elige el estilo, o **Otro** para marcar los ingredientes. Si le pones nombre, queda guardado para la próxima vez.
+- **Para compartir.** En la chorrillana y las salchipapas eliges si comiste entera, la mitad, un tercio o un cuarto.
+- **Papas fritas.** Cuenta las porciones, o elige **Por peso** y escribe los gramos que comiste, ya fritas.
+- **Para tomar.** Marca la bebida, la cerveza o el vino y su envase.
+
+Las kcal son una estimación. Bajo el número está el rango en que pueden variar.
 
 ## 5. Pregunta qué comer
 

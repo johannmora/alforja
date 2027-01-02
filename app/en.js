@@ -839,6 +839,44 @@ Actualizar|Update
 Idioma|Language
 Secciones|Sections
 Pedimos delivery|We ordered in
+Completos, sándwiches, empanadas y chorrillanas|Chilean hot dogs, sandwiches, empanadas and loaded fries
+Fuente de soda|Chilean diner
+¿Qué comiste?|What did you have?
+Sigue lo que llevabas.|Picking up where you left off.
+Empezar de nuevo|Start over
+kcal este plato|kcal this item
+Relleno|Filling
+Pan|Bread
+Largo|Length
+Ancho del pan|Bun width
+Aproximado, de cada una|Approximate, each
+Por peso|By weight
+en gramos|in grams
+Pesadas ya fritas|Weighed once fried
+Una porción, {} g|One serving, {} g
+Porciones, {} g en total|Servings, {} g in total
+Peso de las papas fritas|French fries weight
+Una tarjeta del banco mide 8,5 cm|A bank card is 8.5 cm wide
+{} en gramos|{} in grams
+{} en centímetros|{} in centimeters
+Entre {} y {} {}.|Between {} and {} {}.
+¿Cómo venía?|How did it come?
+Otro|Other
+Sin agregados|Nothing added
+Vienesa|Frankfurter
+Lomo|Pork loin
+Carne|Beef
+{} g cocinados|{} g, cooked
+Queso con|Cheese with
+Para tomar|Drinks
+¿Cuánto comiste?|How much did you have?
+También comí otra cosa|I also had something else
+Opcional|Optional
+Toca para agregar o cambiar la cantidad.|Tap to add or change the amount.
+Tipo de mayo|Type of mayo
+Rodeo, para guardarlo|Rodeo, to save it
+Ya tienes un {}. Este queda en su lugar.|You already have one called {}. This one takes its place.
+Cambia solo este plato. El {} guardado sigue igual.|Only this item changes. Your saved {} stays the same.
 ¿Qué pidieron?|What did you order?
 Hamburguesa|Burger
 Pollo frito|Fried chicken
@@ -904,6 +942,102 @@ rolls|rolls
 
 // Nombres que la app trae: comidas, alimentos, platos, productos, ejercicios y secciones
 export const NOMBRES=`
+Fuente de soda|Chilean diner
+Completo italiano|Italian completo
+Completo tradicional|Classic completo
+Completo dinámico|Loaded completo
+Completo americano|American completo
+As italiano|Italian as
+As americano|American as
+As Barros Luco|Barros Luco as
+As dinámico|Loaded as
+As completo|Completo-style as
+Churrasco italiano|Italian churrasco
+Churrasco Barros Luco|Barros Luco churrasco
+Churrasco chacarero|Chacarero churrasco
+Churrasco brasileño|Brazilian churrasco
+Churrasco americano|American churrasco
+Churrasco completo|Completo-style churrasco
+Churrasco dinámico|Loaded churrasco
+Lomito italiano|Italian lomito
+Lomito Barros Luco|Barros Luco lomito
+Lomito chacarero|Chacarero lomito
+Lomito brasileño|Brazilian lomito
+Lomito americano|American lomito
+Lomito completo|Completo-style lomito
+Lomito dinámico|Loaded lomito
+Empanada de pino al horno|Beef and onion empanada, baked
+Empanada de pino frita|Beef and onion empanada, fried
+Empanada de pino frita de hoja|Beef and onion empanada, fried puff pastry
+Empanada de queso al horno|Cheese empanada, baked
+Empanada de queso frita|Cheese empanada, fried
+Empanada de queso frita de hoja|Cheese empanada, fried puff pastry
+Empanada de mechada queso al horno|Shredded beef and cheese empanada, baked
+Empanada de mechada queso frita|Shredded beef and cheese empanada, fried
+Empanada de mechada queso frita de hoja|Shredded beef and cheese empanada, fried puff pastry
+Empanada de pollo queso al horno|Chicken and cheese empanada, baked
+Empanada de pollo queso frita|Chicken and cheese empanada, fried
+Empanada de pollo queso frita de hoja|Chicken and cheese empanada, fried puff pastry
+Empanada de champiñón queso al horno|Mushroom and cheese empanada, baked
+Empanada de champiñón queso frita|Mushroom and cheese empanada, fried
+Empanada de champiñón queso frita de hoja|Mushroom and cheese empanada, fried puff pastry
+Empanada de espinaca queso al horno|Spinach and cheese empanada, baked
+Empanada de espinaca queso frita|Spinach and cheese empanada, fried
+Empanada de espinaca queso frita de hoja|Spinach and cheese empanada, fried puff pastry
+Empanada napolitana al horno|Ham, cheese and tomato empanada, baked
+Empanada napolitana frita|Ham, cheese and tomato empanada, fried
+Empanada napolitana frita de hoja|Ham, cheese and tomato empanada, fried puff pastry
+Empanada de pastelera de choclo al horno|Corn and chicken empanada, baked
+Empanada de pastelera de choclo frita|Corn and chicken empanada, fried
+Empanada de pastelera de choclo frita de hoja|Corn and chicken empanada, fried puff pastry
+Empanada de mariscos al horno|Shellfish empanada, baked
+Empanada de mariscos frita|Shellfish empanada, fried
+Empanada de mariscos frita de hoja|Shellfish empanada, fried puff pastry
+Empanada de camarón queso al horno|Shrimp and cheese empanada, baked
+Empanada de camarón queso frita|Shrimp and cheese empanada, fried
+Empanada de camarón queso frita de hoja|Shrimp and cheese empanada, fried puff pastry
+Empanada de ostión queso al horno|Scallop and cheese empanada, baked
+Empanada de ostión queso frita|Scallop and cheese empanada, fried
+Empanada de ostión queso frita de hoja|Scallop and cheese empanada, fried puff pastry
+Empanada de jaiba queso al horno|Crab and cheese empanada, baked
+Empanada de jaiba queso frita|Crab and cheese empanada, fried
+Empanada de jaiba queso frita de hoja|Crab and cheese empanada, fried puff pastry
+Empanada de macha queso al horno|Razor clam and cheese empanada, baked
+Empanada de macha queso frita|Razor clam and cheese empanada, fried
+Empanada de macha queso frita de hoja|Razor clam and cheese empanada, fried puff pastry
+Empanada de loco queso al horno|Abalone and cheese empanada, baked
+Empanada de loco queso frita|Abalone and cheese empanada, fried
+Empanada de loco queso frita de hoja|Abalone and cheese empanada, fried puff pastry
+Empanada de pulpo queso al horno|Octopus and cheese empanada, baked
+Empanada de pulpo queso frita|Octopus and cheese empanada, fried
+Empanada de pulpo queso frita de hoja|Octopus and cheese empanada, fried puff pastry
+Empanada de mariscos queso al horno|Shellfish and cheese empanada, baked
+Empanada de mariscos queso frita|Shellfish and cheese empanada, fried
+Empanada de mariscos queso frita de hoja|Shellfish and cheese empanada, fried puff pastry
+Mechada luco|Shredded beef and cheese sandwich
+Mechada italiana|Italian shredded beef sandwich
+Mechada chacarera|Chacarero shredded beef sandwich
+Mechada brasileña|Brazilian shredded beef sandwich
+Mechada a lo pobre|Shredded beef sandwich, a lo pobre
+Mechada dinámica|Loaded shredded beef sandwich
+Mechada|Shredded beef sandwich
+Ave palta|Chicken avocado sandwich
+Ave mayo|Chicken mayo sandwich
+Ave italiano|Italian chicken sandwich
+Ave Barros Luco|Chicken and cheese sandwich
+Ave chacarero|Chacarero chicken sandwich
+Ave brasileño|Brazilian chicken sandwich
+Ave|Chicken sandwich
+Chorrillana con longaniza|Chorrillana with sausage
+Chorrillana con queso|Chorrillana with cheese
+Salchipapas|Hot dog fries
+Salchipapas con cheddar|Hot dog fries with cheddar
+Papas fritas|French fries
+Bebida|Regular soda
+Bebida zero|Diet soda
+Cerveza|Beer
+Vino|Wine
+Para tomar|Drinks
 Desayuno|Breakfast
 Snack|Snack
 Almuerzo|Lunch
@@ -1287,4 +1421,94 @@ Presas según la tabla de KFC Chile, con pesos de referencia.|Chicken pieces bas
 Valores de referencia de productos parecidos.|Reference values from similar products.
 Valores de referencia.|Reference values.
 Otra|Other
+Dinámico|Loaded
+Brasileño|Brazilian
+Americano|American
+Tocino|Bacon
+Tomate|Tomato
+Lechuga|Lettuce
+Salsa BBQ|BBQ sauce
+Cebolla caramelizada|Caramelized onion
+Pepinillo|Pickles
+Huevo|Egg
+Choclo|Corn
+Aceitunas|Olives
+Porotos verdes|Green beans
+Chucrut|Sauerkraut
+Salsa americana|Pickle relish
+Cebolla morada|Red onion
+Ají|Chili pepper
+Cebolla crispy|Crispy onion
+Mostaza|Mustard
+Casera|Homemade
+Industrial|Store-bought
+Poca|Light
+Harta|Extra
+Poco|Light
+Harto|Extra
+Una|One
+Grande|Large
+Chica|Small
+Cóctel|Cocktail
+Horno|Baked
+Frita|Fried
+Frita de hoja|Fried puff pastry
+Frica|Round bun
+Molde|Sliced bread
+Sin pan|No bread
+Pino|Beef and onion
+Mechada queso|Shredded beef and cheese
+Pollo queso|Chicken and cheese
+Champiñón queso|Mushroom and cheese
+Espinaca queso|Spinach and cheese
+Pastelera de choclo|Corn and chicken
+Mariscos|Shellfish
+Camarón queso|Shrimp and cheese
+Ostión queso|Scallop and cheese
+Jaiba queso|Crab and cheese
+Macha queso|Razor clam and cheese
+Loco queso|Abalone and cheese
+Pulpo queso|Octopus and cheese
+Mariscos queso|Shellfish and cheese
+Mechada|Shredded beef
+Ave|Chicken
+Salchipapas|Hot dog fries
+Mayo|Mayo
+Clásica|Classic
+Con longaniza|With sausage
+Con queso|With cheese
+Con salsas|With sauces
+Con cheddar|With cheddar
+Cebolla frita|Fried onion
+Longaniza|Sausage
+Gorda|Thick
+Vegetariana|Veggie
+doble vienesa|double frankfurter
+vienesa gorda|thick frankfurter
+vienesa vegetariana|veggie frankfurter
+Zero|Diet
+Ostión|Scallop
+Jaiba|Crab
+Macha|Razor clam
+Loco|Abalone
+Pulpo|Octopus
+Espinaca|Spinach
+Entera|All of it
+La mitad|Half
+Un tercio|A third
+Un cuarto|A quarter
+Para 1|For 1
+Para 2|For 2
+Para 3|For 3
+Para 4|For 4
+Familiares|Family size
+Bebida|Regular soda
+Bebida zero|Diet soda
+Cerveza|Beer
+Vino|Wine
+Schop|Draft
+Botella|Bottle
+Lata|Can
+Vaso|Glass
+Copa|Glass
 `;

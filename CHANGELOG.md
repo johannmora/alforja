@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.8
+
+- **Fuente de soda**, en **Pedimos delivery**, registra completos, ases, churrascos, lomitos, mechadas, sándwiches de ave, empanadas, chorrillanas y salchipapas. Las kcal salen del tamaño y de los ingredientes, sin inteligencia artificial
+- El largo del completo se elige o se escribe en cm, y el peso de la empanada en gramos
+- **Otro** arma tu propia combinación de ingredientes, y un nombre la guarda para la próxima vez
+- Las empanadas tienen 16 rellenos, con pino de mariscos y queso con camarón, ostión, jaiba, macha, loco o pulpo
+- La chorrillana y las salchipapas se comparten. Eliges si comiste entera, la mitad, un tercio o un cuarto
+- Las papas fritas se registran por porciones o por los gramos que comiste
+- **Para tomar** suma bebida, bebida zero, cerveza y vino según su envase
+- El buscador de **Agregar** encuentra lo que escribes, como "churrasco italiano" o "empanada de mariscos", y lleva a sushi, pizza, hamburguesas y pollo frito
+- Las kcal son una estimación, y cada plato muestra el rango en que pueden variar
+
 ## 1.7
 
 - **Pedimos delivery** registra sushi, hamburguesas, pollo frito y pizza sin usar inteligencia artificial. Está bajo el buscador al agregar una comida
